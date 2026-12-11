@@ -32,6 +32,15 @@ function isPlansDestination(next: string) {
   return next.startsWith("/app?") && new URLSearchParams(next.slice("/app?".length)).has("plans");
 }
 
+/** A published bot's link: Bot templates opened at one shared template. */
+function isTemplateDestination(next: string) {
+  if (!next.startsWith("/app?")) return false;
+  const params = new URLSearchParams(next.slice("/app?".length));
+  return (
+    [...params.keys()].length === 1 && /^shared-[a-f0-9]{1,64}$/.test(params.get("templates") ?? "")
+  );
+}
+
 function isMcpConsentDestination(next: string) {
   return next.startsWith(`${BOT_MCP_CONSENT_PATH}?`);
 }
@@ -55,6 +64,7 @@ export function signInNext(next: string | null): string | null {
     // The agent-import email opens the import.
     next === "/app?import" ||
     isPlansDestination(next) ||
+    isTemplateDestination(next) ||
     isMcpConsentDestination(next) ||
     next.startsWith(`${MCP_OAUTH_CALLBACK_PATH}?`) ||
     next.startsWith(`${SLACK_INSTALL_CALLBACK_PATH}?`) ||

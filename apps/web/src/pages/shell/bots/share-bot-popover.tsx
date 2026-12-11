@@ -11,11 +11,19 @@ import {
   toast,
 } from "@rakazo/ui-web";
 import { useQuery } from "@tanstack/react-query";
-import { Lock, UserRound, Users, X } from "lucide-react";
-import { useState } from "react";
+import { Globe, Lock, UserRound, Users, X } from "lucide-react";
+import { Suspense, useState } from "react";
+import { copyBotTemplateLink } from "../../../components/bot-templates/share-bot-template-dialog";
+import { lazyOverlay } from "../../../components/ErrorBoundary";
 import { spaceQueries, useQueryUserId, useSave } from "../../../lib/query/query";
 import { errorText } from "../../../lib/query/user-error";
 import { useCopyInviteLink } from "../../../lib/spaces/use-copy-invite-link";
+
+const ShareBotTemplateDialog = lazyOverlay(() =>
+  import("../../../components/bot-templates/share-bot-template-dialog").then(
+    (module) => module.ShareBotTemplateDialog,
+  ),
+);
 
 const INTRO_DISMISSED_KEY = "canopy.share-bot-intro-dismissed";
 
@@ -46,7 +54,7 @@ export function useBotAccess(spaceId: string) {
 export function ShareBotPopover({
   bot,
 }: {
-  bot: Pick<Bot, "id" | "name" | "spaceId" | "color" | "avatarSet" | "status">;
+  bot: Pick<Bot, "id" | "name" | "spaceId" | "color" | "avatarSet" | "status" | "ownerId">;
 }) {
   const { t } = useLingui();
   const userId = useQueryUserId();
@@ -57,6 +65,15 @@ export function ShareBotPopover({
   const [email, setEmail] = useState("");
   const { copyLink } = useCopyInviteLink();
   const stale = () => [membersOptions.queryKey];
+  const scoped = spaceQueries(userId, bot.spaceId);
+  const me = useQuery(scoped.me.queryOptions()).data;
+  const canPublish = Boolean(me?.templateSharingEnabled && bot.ownerId === me.userId);
+  const publishing = useQuery({
+    ...scoped.bots.templateSharing.queryOptions({ input: { botId: bot.id } }),
+    enabled: canPublish && open,
+    staleTime: 0,
+  }).data;
+  const [publishOpen, setPublishOpen] = useState(false);
 
   const adding = useSave({
     save: (ask: { spaceId: string; userId: string }, client) => client.spaces.members.add(ask),
@@ -259,7 +276,68 @@ export function ShareBotPopover({
             })}
           </ul>
         ) : null}
+        {canPublish ? (
+          <div className="-mx-4 -mb-4 mt-1 rounded-b-2xl border-t border-border bg-muted/40 px-4 py-3">
+            <div className="flex items-center gap-2 text-body text-foreground">
+              <Globe
+                aria-hidden="true"
+                className="size-4 shrink-0 text-muted-foreground"
+                strokeWidth={1.75}
+              />
+              <Trans>Publish a copy</Trans>
+              {publishing?.listed ? (
+                <span className="ms-auto inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-body-sm text-emerald-700 dark:text-emerald-400">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+                  <Trans>Published</Trans>
+                </span>
+              ) : publishing?.latest?.status === "pending" ? (
+                <span className="ms-auto rounded-full bg-amber-500/10 px-2 py-0.5 text-body-sm text-amber-700 dark:text-amber-400">
+                  <Trans>In review</Trans>
+                </span>
+              ) : null}
+            </div>
+            <p className="mt-1 text-body-sm text-muted-foreground">
+              <Trans>
+                Send the link to anyone on Canopy Bots and they get their own copy. Your chats and
+                memory stay yours.
+              </Trans>
+            </p>
+            <div className="mt-2.5 flex items-center gap-2">
+              {publishing?.listed && publishing.templateId ? (
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    const id = publishing.templateId;
+                    if (id)
+                      void copyBotTemplateLink(id, t`Link copied`, t`Could not copy the link`);
+                  }}
+                >
+                  <Trans>Copy link</Trans>
+                </Button>
+              ) : null}
+              <Button
+                size="sm"
+                variant={publishing?.listed ? "outline" : "default"}
+                onClick={() => {
+                  setOpen(false);
+                  setPublishOpen(true);
+                }}
+              >
+                {publishing?.listed ? <Trans>Update or stop</Trans> : <Trans>Publish</Trans>}
+              </Button>
+            </div>
+          </div>
+        ) : null}
       </PopoverContent>
+      {publishOpen ? (
+        <Suspense fallback={null}>
+          <ShareBotTemplateDialog
+            botId={bot.id}
+            publishNow={Boolean(me?.templatePublishNow)}
+            onClose={() => setPublishOpen(false)}
+          />
+        </Suspense>
+      ) : null}
     </Popover>
   );
 }

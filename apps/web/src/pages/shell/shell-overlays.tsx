@@ -102,6 +102,7 @@ export function AppOverlays({
       ) : null}
       {overlay?.kind === "templates" ? (
         <BotTemplatesDialog
+          initialTemplateId={overlay.templateId}
           onClose={() => setOverlay(null)}
           onOpenBot={(bot) => {
             setOverlay(null);

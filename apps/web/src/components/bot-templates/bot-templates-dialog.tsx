@@ -80,9 +80,12 @@ function Sample({ text }: { text: string }) {
 
 /** Ready-made bots. Creating one opens it; its routines stay paused until the user turns them on. */
 export function BotTemplatesDialog({
+  initialTemplateId,
   onClose,
   onOpenBot,
 }: {
+  /** A template a shared link names, opened straight to its details. */
+  initialTemplateId?: string;
   onClose: () => void;
   onOpenBot: (bot: Bot) => void;
 }) {
@@ -92,7 +95,7 @@ export function BotTemplatesDialog({
   const cardId = useId();
   // Read afresh each time it opens: a template's bot may have been made or deleted since.
   const templates = useQuery({ ...queries.bots.templates.queryOptions(), staleTime: 0 });
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(initialTemplateId ?? null);
   const open = templates.data?.find((template) => template.id === openId);
 
   function content() {

@@ -25,6 +25,7 @@ import {
 } from "@rakazo/contracts";
 import { chatPreferencesSelect } from "@rakazo/db";
 import { isAdmin } from "../auth/admins.js";
+import { publishesTemplatesWithoutReview } from "../bots/bot-template-shares.js";
 import { effectiveSandboxProvider } from "../computers/computer-provider-config.js";
 import type { RouterDeps } from "../router.js";
 
@@ -99,6 +100,7 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
     computerSettingsEnabled: Boolean(deps.env.computerSettingsEnabled),
     // A shared bot waits for an admin, so a server without admins takes none.
     templateSharingEnabled: (deps.env.adminEmails ?? []).length > 0,
+    templatePublishNow: publishesTemplatesWithoutReview(),
     mcpStdioEnabled:
       admin &&
       mcpStdioAvailable({

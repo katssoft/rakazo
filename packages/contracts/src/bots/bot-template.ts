@@ -103,6 +103,8 @@ export const BotTemplateSharingSchema = z.object({
   fingerprint: z.string(),
   latest: BotTemplateShareSchema.nullable(),
   listed: z.boolean(),
+  /** The listing's id while a version is listed, for a link that opens it. */
+  templateId: z.string().nullable().optional(),
 });
 export type BotTemplateSharing = z.infer<typeof BotTemplateSharingSchema>;
 

@@ -51,6 +51,8 @@ export const MeSchema = z.object({
   computerSettingsEnabled: z.boolean().optional(),
   /** Whether a bot can be shared as a template: this server has admins to review it. */
   templateSharingEnabled: z.boolean().optional(),
+  /** Whether a shared bot is published at once, with no admin review. */
+  templatePublishNow: z.boolean().optional(),
   /** Whether this account can add stdio MCP servers here. Absent from older servers. */
   mcpStdioEnabled: z.boolean().default(false),
   avatarStyle: AvatarStyleSchema,

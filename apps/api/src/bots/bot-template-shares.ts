@@ -273,8 +273,17 @@ export async function botTemplateSharing(
           shareDto,
         )[0] ?? null,
       listed: rows.some((row) => row.status === "approved"),
+      templateId: rows.find((row) => row.status === "approved")?.templateId ?? null,
     };
   });
+}
+
+/**
+ * Whether a shared bot is listed at once, with no admin review. Set
+ * RAKAZO_PUBLISH_TEMPLATES_WITHOUT_REVIEW=true on a private company server where everyone is trusted.
+ */
+export function publishesTemplatesWithoutReview(env: NodeJS.ProcessEnv = process.env): boolean {
+  return /^(1|true|yes)$/i.test(env.RAKAZO_PUBLISH_TEMPLATES_WITHOUT_REVIEW?.trim() ?? "");
 }
 
 /**

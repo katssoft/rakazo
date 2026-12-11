@@ -659,7 +659,7 @@ export function BotSettings({
                   </DropdownMenuItem>
                   {me?.templateSharingEnabled && bot.ownerId === me.userId ? (
                     <DropdownMenuItem onClick={() => setSharing(true)}>
-                      <Trans>Share as template</Trans>
+                      <Trans>Publish a copy</Trans>
                     </DropdownMenuItem>
                   ) : null}
                   <DropdownMenuItem variant="destructive" onClick={onClear}>
@@ -1015,7 +1015,7 @@ export function BotSettings({
                   </DropdownMenuItem>
                   {me?.templateSharingEnabled && bot.ownerId === me.userId ? (
                     <DropdownMenuItem onClick={() => setSharing(true)}>
-                      <Trans>Share as template</Trans>
+                      <Trans>Publish a copy</Trans>
                     </DropdownMenuItem>
                   ) : null}
                   <DropdownMenuItem variant="destructive" onClick={onClear}>
@@ -1142,7 +1142,11 @@ export function BotSettings({
 
       {sharing ? (
         <Suspense fallback={null}>
-          <ShareBotTemplateDialog botId={bot.id} onClose={() => setSharing(false)} />
+          <ShareBotTemplateDialog
+            botId={bot.id}
+            publishNow={Boolean(me?.templatePublishNow)}
+            onClose={() => setSharing(false)}
+          />
         </Suspense>
       ) : null}
     </div>

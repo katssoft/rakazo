@@ -577,7 +577,7 @@ it("offers Share as template only to the member who made the bot", async () => {
   rpc.me.mockResolvedValue({ userId: "user-1", templateSharingEnabled: true });
   const offered = () =>
     [...document.querySelectorAll("button, [role='menuitem']")].some(
-      (item) => item.textContent?.trim() === "Share as template",
+      (item) => item.textContent?.trim() === "Publish a copy",
     );
 
   await renderSettings(

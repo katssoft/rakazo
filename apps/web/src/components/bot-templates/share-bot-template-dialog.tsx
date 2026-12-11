@@ -12,6 +12,8 @@ import {
   FieldLabel,
   Spinner,
   Textarea,
+  toast,
+  writeClipboard,
 } from "@rakazo/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { FormEvent } from "react";
@@ -21,8 +23,31 @@ import { errorCode, errorDetails } from "../../lib/query/user-error";
 import { ErrorNotice } from "../ErrorNotice";
 import { Notice } from "../Notice";
 
-/** Asks this server's admins to list a bot in Bot templates. Only its configuration is shared. */
-export function ShareBotTemplateDialog({ botId, onClose }: { botId: string; onClose: () => void }) {
+/** The link that opens a listed bot in Bot templates, where anyone here can make their own copy. */
+export function botTemplateLink(templateId: string): string {
+  return `${window.location.origin}/app?templates=${encodeURIComponent(templateId)}`;
+}
+
+/** Copies a published bot's link and says so. */
+export async function copyBotTemplateLink(templateId: string, copied: string, failed: string) {
+  const ok = await writeClipboard(botTemplateLink(templateId));
+  toast(ok ? copied : failed);
+}
+
+/**
+ * Lists a bot in Bot templates so others can make their own copy. Only its configuration is
+ * shared. An admin's own bot is published at once; anyone else's waits for an admin's review.
+ */
+export function ShareBotTemplateDialog({
+  botId,
+  publishNow = false,
+  onClose,
+}: {
+  botId: string;
+  /** Whether sending lists it at once (the sender is an admin), so the wording says Publish. */
+  publishNow?: boolean;
+  onClose: () => void;
+}) {
   const { t } = useLingui();
   const queries = useSpaceQueries();
   const sharing = useQuery({
@@ -39,16 +64,24 @@ export function ShareBotTemplateDialog({ botId, onClose }: { botId: string; onCl
         if (!next) onClose();
       }}
     >
-      <DialogContent data-testid="share-bot-template-dialog">
+      <DialogContent data-testid="share-bot-template-dialog" className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>
-            <Trans>Share as template</Trans>
+            {publishNow ? <Trans>Publish this Bot</Trans> : <Trans>Share as template</Trans>}
           </DialogTitle>
           <DialogDescription>
-            <Trans>
-              Shares its name, description, instructions, routines and skills. Chats, memory, files
-              and connections stay private. An admin reviews it first.
-            </Trans>
+            {publishNow ? (
+              <Trans>
+                Anyone on Canopy Bots can open the link and get their own copy. Shares its name,
+                description, instructions, routines and skills. Chats, memory, files and connections
+                stay private.
+              </Trans>
+            ) : (
+              <Trans>
+                Shares its name, description, instructions, routines and skills. Chats, memory,
+                files and connections stay private. An admin reviews it first.
+              </Trans>
+            )}
           </DialogDescription>
         </DialogHeader>
         {sharing.error ? (
@@ -64,7 +97,12 @@ export function ShareBotTemplateDialog({ botId, onClose }: { botId: string; onCl
             <Spinner className="size-5 text-muted-foreground" aria-label={t`Loading…`} />
           </div>
         ) : (
-          <ShareForm botId={botId} sharing={sharing.data} onClose={onClose} />
+          <ShareForm
+            botId={botId}
+            sharing={sharing.data}
+            publishNow={publishNow}
+            onClose={onClose}
+          />
         )}
       </DialogContent>
     </Dialog>
@@ -74,17 +112,19 @@ export function ShareBotTemplateDialog({ botId, onClose }: { botId: string; onCl
 function ShareForm({
   botId,
   sharing,
+  publishNow,
   onClose,
 }: {
   botId: string;
   sharing: BotTemplateSharing;
+  publishNow: boolean;
   onClose: () => void;
 }) {
   const { t } = useLingui();
   const queries = useSpaceQueries();
   const ids = useId();
   const queryClient = useQueryClient();
-  const { fingerprint, latest, listed } = sharing;
+  const { fingerprint, latest, listed, templateId } = sharing;
   const [summary, setSummary] = useState(latest?.template.summary ?? "");
   const stale = [queries.bots.templateSharing.key(), queries.bots.templates.key()];
   const share = useSave({
@@ -118,7 +158,11 @@ function ShareForm({
         </Notice>
       ) : listed ? (
         <Notice tone="success">
-          <Trans>Listed in Bot templates.</Trans>
+          {publishNow ? (
+            <Trans>Published. Copy the link and send it to anyone who should get a copy.</Trans>
+          ) : (
+            <Trans>Listed in Bot templates.</Trans>
+          )}
         </Notice>
       ) : null}
       <Field>
@@ -136,7 +180,7 @@ function ShareForm({
         />
       </Field>
       {error ? <ErrorNotice error={errorDetails(error, t`Could not share this bot`)} /> : null}
-      <DialogFooter>
+      <DialogFooter className="flex-wrap">
         {latest || listed ? (
           <Button
             type="button"
@@ -149,10 +193,31 @@ function ShareForm({
           </Button>
         ) : null}
         <Button type="button" variant="ghost" disabled={pending} onClick={onClose}>
-          <Trans>Cancel</Trans>
+          {listed ? <Trans>Close</Trans> : <Trans>Cancel</Trans>}
         </Button>
+        {listed && templateId ? (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() =>
+              void copyBotTemplateLink(templateId, t`Link copied`, t`Could not copy the link`)
+            }
+          >
+            <Trans>Copy link</Trans>
+          </Button>
+        ) : null}
         <Button type="submit" disabled={pending || !summary.trim()}>
-          {share.pending ? <Trans>Sending…</Trans> : <Trans>Send for review</Trans>}
+          {share.pending ? (
+            <Trans>Sending…</Trans>
+          ) : publishNow ? (
+            listed ? (
+              <Trans>Publish update</Trans>
+            ) : (
+              <Trans>Publish</Trans>
+            )
+          ) : (
+            <Trans>Send for review</Trans>
+          )}
         </Button>
       </DialogFooter>
     </form>

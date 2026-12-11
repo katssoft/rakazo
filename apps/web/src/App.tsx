@@ -541,7 +541,9 @@ function SessionApp() {
                           ? `${hasSignedInBefore() ? "/sign-in" : "/sign-up"}?next=${encodeURIComponent(pathname + search)}`
                           : `/sign-in?next=${encodeURIComponent(
                               // A team-chat conversation's page keeps the Space it is in.
-                              pathname.startsWith(CONVERSATION_ASKS_PREFIX)
+                              // A published bot's link keeps the template it opens.
+                              pathname.startsWith(CONVERSATION_ASKS_PREFIX) ||
+                                (pathname === "/app" && searchParams.has("templates"))
                                 ? pathname + search
                                 : pathname,
                             )}`

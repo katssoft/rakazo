@@ -4,6 +4,7 @@ import { requireAdmin } from "../auth/admins.js";
 import {
   botTemplateSharing,
   listBotTemplateShares,
+  publishesTemplatesWithoutReview,
   reviewBotTemplateShare,
   shareBotTemplate,
   unshareBotTemplate,
@@ -36,11 +37,15 @@ export function botTemplateRoutes(ctx: RouterContext) {
       botTemplateSharing(deps.prisma, context.actor, input.botId),
     ),
     shareTemplate: authed.bots.shareTemplate.handler(async ({ context, input }) => {
-      const share = await shareBotTemplate(
+      const sent = await shareBotTemplate(
         { prisma: deps.prisma, adminEmails: deps.env.adminEmails ?? [] },
         context.actor,
         input,
       );
+      // On a server that skips review, a shared bot is published at once so its link works now.
+      const share = publishesTemplatesWithoutReview()
+        ? await reviewBotTemplateShare(deps.prisma, { id: sent.id, decision: "approve" })
+        : sent;
       await deps.events.publishSpaceChange?.(deploymentModelChangesScope, "botTemplates");
       return share;
     }),
