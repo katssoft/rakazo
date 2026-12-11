@@ -1,20 +1,23 @@
 import { BotAvatarValueSchema, isBotAvatarFileUrl, parseBotAvatarValue } from "@rakazo/contracts";
 import { lightTokens } from "@rakazo/ui-tokens";
-import type { AvatarEyes } from "./avatar-shape.js";
+import type { AvatarFace } from "./avatar-face.js";
 import {
-  avatarEyeRects,
+  AVATAR_BODY_ROUNDING,
+  AVATAR_EYE_TILT,
+  avatarBodyTilt,
+  avatarFaceEyeInk,
+  avatarFaceEyes,
+  ORGANIC_AVATAR_FACE,
+  SHIPPED_AVATAR_FACE,
+} from "./avatar-face.js";
+import {
   avatarIdentitySeed,
-  ORGANIC_AVATAR_EYES,
   ORGANIC_AVATAR_VIEWBOX,
   organicAvatarEyeTilt,
   organicAvatarPath,
 } from "./avatar-shape.js";
-import { botEyeInk, resolvePersonaColorDef } from "./bot-avatar-colors.js";
-import {
-  SHIPPED_BOT_AVATAR_EYES,
-  SHIPPED_BOT_AVATAR_VIEWBOX,
-  shippedBotAvatarShapePath,
-} from "./bot-avatar-shapes.js";
+import { resolvePersonaColorDef } from "./bot-avatar-colors.js";
+import { SHIPPED_BOT_AVATAR_VIEWBOX, shippedBotAvatarShapePath } from "./bot-avatar-shapes.js";
 import {
   LOGO_AVATAR_BODY_Y,
   LOGO_AVATAR_EYES,
@@ -39,12 +42,18 @@ export function notificationAvatarSource(bot: {
     bot.id,
     parsed && "color" in parsed ? parsed.color : bot.color,
   ).hex;
-  // A push has no page behind cut-out eyes, so the eyes are inked as on a light page.
   let viewBox: string;
   let body: string;
   if (parsed?.kind === "shape") {
     viewBox = SHIPPED_BOT_AVATAR_VIEWBOX;
-    body = `<path d="${shippedBotAvatarShapePath(parsed.shapeIndex)}" fill="${color}"/>${barEyes(SHIPPED_BOT_AVATAR_EYES, botEyeInk(color, lightTokens))}`;
+    const seed = avatarIdentitySeed(bot.id);
+    body = mascot(
+      shippedBotAvatarShapePath(parsed.shapeIndex),
+      color,
+      SHIPPED_AVATAR_FACE,
+      seed,
+      0,
+    );
   } else if (bot.avatarSet === "rakazo") {
     const fill = logoAvatarTraits(bot.id, color).color;
     const { width, height, leftCx, rightCx, cy } = LOGO_AVATAR_EYES;
@@ -56,17 +65,26 @@ export function notificationAvatarSource(bot: {
   } else {
     const seed = avatarIdentitySeed(bot.id);
     viewBox = ORGANIC_AVATAR_VIEWBOX;
-    body = `<path d="${organicAvatarPath(seed)}" fill="${color}"/><g transform="rotate(${organicAvatarEyeTilt(seed)})">${barEyes(ORGANIC_AVATAR_EYES, botEyeInk(color, lightTokens))}</g>`;
+    body = mascot(
+      organicAvatarPath(seed),
+      color,
+      ORGANIC_AVATAR_FACE,
+      seed,
+      organicAvatarEyeTilt(seed),
+    );
   }
   return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="${viewBox}">${body}</svg>`)}`;
 }
 
-function barEyes(eyes: AvatarEyes, fill: string): string {
-  const rects = avatarEyeRects(eyes)
+/** The chat mascot as static markup: tilted, soft-cornered body and Grok-style pill eyes. */
+function mascot(path: string, color: string, face: AvatarFace, seed: number, eyeTilt: number) {
+  const eyes = avatarFaceEyes(face);
+  const rects = eyes.rects
     .map(
       ({ x, y, width, height, rx }) =>
         `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}"/>`,
     )
     .join("");
-  return `<g fill="${fill}">${rects}</g>`;
+  const stroke = face.diameter * AVATAR_BODY_ROUNDING;
+  return `<g transform="rotate(${avatarBodyTilt(seed)} ${face.cx} ${face.cy})"><path d="${path}" fill="${color}" stroke="${color}" stroke-width="${stroke}" stroke-linejoin="round"/></g><g transform="rotate(${AVATAR_EYE_TILT + eyeTilt} ${eyes.cx} ${eyes.cy})"><g fill="${avatarFaceEyeInk(color)}">${rects}</g></g>`;
 }

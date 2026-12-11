@@ -1,20 +1,23 @@
 import type { BotAvatarSet, BotColorDef } from "@rakazo/contracts";
 import { BOT_COLOR_LIST, BOT_COLORS, isBotAvatarFileUrl } from "@rakazo/contracts";
-import type { AvatarEyes, LogoAvatarActivity } from "@rakazo/core";
+import type { AvatarFace, AvatarFaceEyes, LogoAvatarActivity } from "@rakazo/core";
 import {
-  avatarEyeRects,
+  AVATAR_BODY_ROUNDING,
+  AVATAR_EYE_TILT,
+  avatarBodyTilt,
+  avatarFaceEyeInk,
+  avatarFaceEyes,
   avatarIdentitySeed,
   avatarPhaseMs,
   avatarSharedTimeMs,
-  botEyeTone,
   DEFAULT_BOT_AVATAR_COLOR,
   isRunWorking,
-  ORGANIC_AVATAR_EYES,
+  ORGANIC_AVATAR_FACE,
   ORGANIC_AVATAR_VIEWBOX,
   organicAvatarEyeTilt,
   organicAvatarPath,
   resolvePersonaColorDef,
-  SHIPPED_BOT_AVATAR_EYES,
+  SHIPPED_AVATAR_FACE,
   SHIPPED_BOT_AVATAR_SHAPE_KEYS,
   SHIPPED_BOT_AVATAR_SHAPES,
   SHIPPED_BOT_AVATAR_VIEWBOX,
@@ -186,7 +189,7 @@ export const BotAvatar = memo(function BotAvatar({
       seed={avatarIdentitySeed(effectiveId)}
       body={shippedBotAvatarShapePath(shapeIndex)}
       viewBox={VIEWBOX}
-      eyes={SHIPPED_BOT_AVATAR_EYES}
+      face={SHIPPED_AVATAR_FACE}
       size={size}
       isWorking={isWorking}
       className={cn("rakazo-shape-avatar", className)}
@@ -224,7 +227,7 @@ function OrganicAvatar({
       body={organicAvatarPath(seed)}
       morph={organicAvatarPath(seed, 0.42)}
       viewBox={ORGANIC_AVATAR_VIEWBOX}
-      eyes={ORGANIC_AVATAR_EYES}
+      face={ORGANIC_AVATAR_FACE}
       eyeTilt={organicAvatarEyeTilt(seed)}
       className={cn("rakazo-organic-avatar", className)}
     />
@@ -238,7 +241,7 @@ function MascotAvatar({
   body,
   morph,
   viewBox,
-  eyes,
+  face,
   eyeTilt = 0,
   size,
   isWorking,
@@ -249,7 +252,7 @@ function MascotAvatar({
   body: string;
   morph?: string;
   viewBox: string;
-  eyes: AvatarEyes;
+  face: AvatarFace;
   eyeTilt?: number;
   size: number;
   isWorking: boolean;
@@ -280,8 +283,11 @@ function MascotAvatar({
     svg.unpauseAnimations?.();
     svg.setCurrentTime?.(((avatarSharedTimeMs() + phaseMs) % morphMs) / 1000);
   }, [ref, visible, isWorking, reducedMotion, morphMs, phaseMs]);
-  const eyeOrigin = `${(eyes.leftCx + eyes.rightCx) / 2}px ${eyes.cy}px`;
+  const eyes = avatarFaceEyes(face);
+  const eyeOrigin = `${eyes.cx}px ${eyes.cy}px`;
   const unit = viewBoxWidth(viewBox) / viewBoxWidth(ORGANIC_AVATAR_VIEWBOX);
+  // Grok-style: every body sits at its own slight angle and has soft, rounded corners.
+  const bodyTilt = avatarBodyTilt(seed);
 
   return (
     <svg
@@ -303,47 +309,53 @@ function MascotAvatar({
         } as CSSProperties
       }
     >
-      {(["idle", "working"] as const).map((mode) => (
-        <path
-          key={mode}
-          className={`rakazo-mascot-avatar-body rakazo-mascot-avatar-body-${mode}`}
-          data-avatar-gaze={mode === "idle" ? "head" : undefined}
-          d={body}
-          fill={color}
-          style={
-            {
-              "--rakazo-mascot-path": `path("${body}")`,
-              filter:
-                mode === "working"
-                  ? `drop-shadow(0 0 ${Math.round(size * 0.16 * unit)}px ${color})`
-                  : "drop-shadow(0 calc(2 * var(--rakazo-mascot-unit)) calc(3 * var(--rakazo-mascot-unit)) rgba(0,0,0,.34))",
-            } as CSSProperties
-          }
-        >
-          {/* Only a working body morphs, on the svg clock the effect above sets. */}
-          {morph && !reducedMotion && mode === "working" && isWorking ? (
-            <animate
-              attributeName="d"
-              values={`${body};${morph};${body}`}
-              dur={`${morphMs}ms`}
-              repeatCount="indefinite"
-            />
-          ) : null}
-        </path>
-      ))}
+      <g transform={`rotate(${bodyTilt} ${face.cx} ${face.cy})`}>
+        {(["idle", "working"] as const).map((mode) => (
+          <path
+            key={mode}
+            className={`rakazo-mascot-avatar-body rakazo-mascot-avatar-body-${mode}`}
+            data-avatar-gaze={mode === "idle" ? "head" : undefined}
+            d={body}
+            fill={color}
+            stroke={color}
+            strokeWidth={face.diameter * AVATAR_BODY_ROUNDING}
+            strokeLinejoin="round"
+            style={
+              {
+                "--rakazo-mascot-path": `path("${body}")`,
+                filter:
+                  mode === "working"
+                    ? `drop-shadow(0 0 ${Math.round(size * 0.16 * unit)}px ${color})`
+                    : undefined,
+              } as CSSProperties
+            }
+          >
+            {/* Only a working body morphs, on the svg clock the effect above sets. */}
+            {morph && !reducedMotion && mode === "working" && isWorking ? (
+              <animate
+                attributeName="d"
+                values={`${body};${morph};${body}`}
+                dur={`${morphMs}ms`}
+                repeatCount="indefinite"
+              />
+            ) : null}
+          </path>
+        ))}
+      </g>
       <g
         className="rakazo-mascot-avatar-gaze"
         data-avatar-gaze="eyes"
         style={{ transformOrigin: eyeOrigin }}
       >
-        <g transform={`rotate(${eyeTilt})`}>
+        <g transform={`rotate(${AVATAR_EYE_TILT + eyeTilt} ${eyes.cx} ${eyes.cy})`}>
           {(["idle", "working"] as const).map((mode) => (
             <g
               key={mode}
-              className={`rakazo-mascot-avatar-eyes rakazo-mascot-avatar-eyes-${mode} ${eyeFill(color)}`}
+              className={`rakazo-mascot-avatar-eyes rakazo-mascot-avatar-eyes-${mode}`}
+              fill={avatarFaceEyeInk(color)}
               style={{ transformOrigin: eyeOrigin }}
             >
-              <BarEyes eyes={eyes} />
+              <PillEyes eyes={eyes} />
             </g>
           ))}
         </g>
@@ -356,16 +368,10 @@ function viewBoxWidth(viewBox: string): number {
   return Number(viewBox.split(" ")[2]);
 }
 
-function BarEyes({ eyes }: { eyes: AvatarEyes }) {
-  return avatarEyeRects(eyes).map((rect) => <rect key={rect.x} {...rect} />);
-}
+type AvatarFaceEyesProps = { eyes: AvatarFaceEyes };
 
-/** Eyes are cut-outs in the page color unless the body is nearly white or black. */
-function eyeFill(bodyHex: string): string {
-  const tone = botEyeTone(bodyHex);
-  if (tone === "dark") return "fill-foreground dark:fill-background";
-  if (tone === "light") return "fill-background dark:fill-foreground";
-  return "fill-background";
+function PillEyes({ eyes }: AvatarFaceEyesProps) {
+  return eyes.rects.map((rect) => <rect key={rect.x} {...rect} />);
 }
 
 const reducedMotionMedia = "(prefers-reduced-motion: reduce)";
@@ -419,9 +425,18 @@ export function BotShapePreview({
         <BotAvatar color={color} identity={identity} size={32} />
       ) : (
         <svg viewBox={VIEWBOX} className="size-8 overflow-visible" aria-hidden="true">
-          <path d={shippedBotAvatarShapePath(shapeIndex)} fill={colorDef.hex} />
-          <g className={eyeFill(colorDef.hex)}>
-            <BarEyes eyes={SHIPPED_BOT_AVATAR_EYES} />
+          <path
+            d={shippedBotAvatarShapePath(shapeIndex)}
+            fill={colorDef.hex}
+            stroke={colorDef.hex}
+            strokeWidth={SHIPPED_AVATAR_FACE.diameter * AVATAR_BODY_ROUNDING}
+            strokeLinejoin="round"
+          />
+          <g
+            fill={avatarFaceEyeInk(colorDef.hex)}
+            transform={`rotate(${AVATAR_EYE_TILT} ${avatarFaceEyes(SHIPPED_AVATAR_FACE).cx} ${avatarFaceEyes(SHIPPED_AVATAR_FACE).cy})`}
+          >
+            <PillEyes eyes={avatarFaceEyes(SHIPPED_AVATAR_FACE)} />
           </g>
         </svg>
       )}

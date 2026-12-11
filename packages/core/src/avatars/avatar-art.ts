@@ -4,6 +4,16 @@
  */
 export { BOT_COLOR_LIST, parseBotAvatarValue } from "@rakazo/contracts";
 export { botLookWithShape, newBotLook } from "../bots/bot-look.js";
+export type { AvatarFace, AvatarFaceEyes } from "./avatar-face.js";
+export {
+  AVATAR_BODY_ROUNDING,
+  AVATAR_EYE_TILT,
+  avatarBodyTilt,
+  avatarFaceEyeInk,
+  avatarFaceEyes,
+  ORGANIC_AVATAR_FACE,
+  SHIPPED_AVATAR_FACE,
+} from "./avatar-face.js";
 export {
   avatarEyeRects,
   avatarIdentitySeed,
