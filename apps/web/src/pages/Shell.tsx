@@ -870,6 +870,7 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
           active ? (
             <ComputerPanel
               {...computerControls.panelProps(active)}
+              compact
               sandboxProvider={bootstrapMe?.sandboxProvider}
               onRecovered={(sandboxProvider) => {
                 setBootstrapMe((prev) => (prev ? { ...prev, sandboxProvider } : prev));
@@ -889,6 +890,8 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
         modelFocusRequest={modelFocusRequest}
         onClearBot={(bot) => dialogs.setClearTarget({ kind: "bot", chat: bot })}
         onOpenSkills={() => setOverlay({ kind: "skills" })}
+        onOpenIntegrations={() => setOverlay({ kind: "integrations" })}
+        onOpenVault={() => openSettings("vault")}
       />
 
       <Suspense fallback={null}>

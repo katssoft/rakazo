@@ -34,6 +34,7 @@ import {
   Lock,
   MoreHorizontal,
   Plus,
+  Settings,
   Users,
   X,
 } from "lucide-react";
@@ -114,6 +115,9 @@ export function BotSettings({
   onExport,
   onClear,
   onOpenSkills,
+  onOpenIntegrations,
+  onOpenVault,
+  onFullPageChange,
   focusModel = 0,
 }: {
   bot: Bot;
@@ -147,6 +151,10 @@ export function BotSettings({
   onClear: () => void;
   /** Opens the skills library, to browse packs or add from GitHub. */
   onOpenSkills?: () => void;
+  onOpenIntegrations?: () => void;
+  onOpenVault?: () => void;
+  /** Tells the panel host when the settings page should cover the chat. */
+  onFullPageChange?: (open: boolean) => void;
 }) {
   const { t } = useLingui();
   const ids = useId();
@@ -158,7 +166,7 @@ export function BotSettings({
     if (focusModel && view === "settings") {
       modelFocusPending.current = true;
       setTab("general");
-      setSettingsOpen(true);
+      setPage(true);
     }
   }, [view, focusModel]);
   const [name, setName] = useState(bot.name);
@@ -221,8 +229,16 @@ export function BotSettings({
     Object.entries(changed).some(([key, on]) => on !== changedBefore[key as keyof typeof changed])
   )
     setChangedBefore(changed);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  // The gear opens the bot's settings as a full page over the chat; the panel shows its activity.
+  const [page, setPageState] = useState(false);
+  const setPage = (open: boolean) => {
+    setPageState(open);
+    onFullPageChange?.(open);
+  };
+  useEffect(() => () => onFullPageChange?.(false), []);
+  const settingsOpen = page;
   const [tab, setTab] = useState<ProfileTab>("general");
+  const [sideTab, setSideTab] = useState<"activity" | "library">("activity");
   const [skillCreateRequest, setSkillCreateRequest] = useState(0);
   const [sharing, setSharing] = useState(false);
   useEffect(() => {
@@ -611,62 +627,417 @@ export function BotSettings({
       {view === "pages" ? <PagesList botId={bot.id} /> : null}
       {/* Stays mounted so drafts and the open sections survive a visit to a whole list. */}
       <div hidden={view !== "settings"}>
-        <div
-          data-testid="bot-profile-banner"
-          className="relative -mx-5 h-28 bg-gradient-to-br from-muted via-muted/70 to-muted/30 md:h-36"
-        >
-          <div className="absolute end-4 top-3 flex items-center gap-2">
-            {bot.canChangeConversationMode || conversationMode === "private" ? (
-              <span className="flex h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-body text-foreground">
-                {conversationMode === "private" ? (
-                  <Lock aria-hidden="true" className="size-4" strokeWidth={1.75} />
-                ) : (
-                  <Users aria-hidden="true" className="size-4" strokeWidth={1.75} />
-                )}
-                {conversationMode === "private" ? <Trans>Private</Trans> : <Trans>Shared</Trans>}
-              </span>
-            ) : null}
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={<Button variant="floating" size="icon-lg" aria-label={t`More actions`} />}
-              >
-                <MoreHorizontal className="size-4.5" strokeWidth={1.75} />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52">
-                {email && !email.address && !claimingEmail ? (
-                  <DropdownMenuItem onClick={() => setClaimingEmail(true)}>
-                    <Trans>Get an email address</Trans>
-                  </DropdownMenuItem>
-                ) : null}
-                <DropdownMenuItem
-                  onClick={() => {
-                    setError(null);
-                    onExport().catch((err: unknown) => setError(errorText(err)));
-                  }}
+        {/* Both stay mounted so drafts and open sections survive switching between them. */}
+        <div hidden={!page} data-testid="bot-settings-page">
+          <div
+            data-testid="bot-profile-banner"
+            className="relative -mx-5 h-28 bg-gradient-to-br from-muted via-muted/70 to-muted/30 md:h-36"
+          >
+            <div className="absolute end-4 top-3 flex items-center gap-2">
+              {bot.canChangeConversationMode || conversationMode === "private" ? (
+                <span className="flex h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-body text-foreground">
+                  {conversationMode === "private" ? (
+                    <Lock aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                  ) : (
+                    <Users aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                  )}
+                  {conversationMode === "private" ? <Trans>Private</Trans> : <Trans>Shared</Trans>}
+                </span>
+              ) : null}
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<Button variant="floating" size="icon-lg" aria-label={t`More actions`} />}
                 >
-                  <Trans>Export</Trans>
-                </DropdownMenuItem>
-                {me?.templateSharingEnabled && bot.ownerId === me.userId ? (
-                  <DropdownMenuItem onClick={() => setSharing(true)}>
-                    <Trans>Share as template</Trans>
+                  <MoreHorizontal className="size-4.5" strokeWidth={1.75} />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-52">
+                  {email && !email.address && !claimingEmail ? (
+                    <DropdownMenuItem onClick={() => setClaimingEmail(true)}>
+                      <Trans>Get an email address</Trans>
+                    </DropdownMenuItem>
+                  ) : null}
+                  <DropdownMenuItem
+                    onClick={() => {
+                      setError(null);
+                      onExport().catch((err: unknown) => setError(errorText(err)));
+                    }}
+                  >
+                    <Trans>Export</Trans>
                   </DropdownMenuItem>
+                  {me?.templateSharingEnabled && bot.ownerId === me.userId ? (
+                    <DropdownMenuItem onClick={() => setSharing(true)}>
+                      <Trans>Share as template</Trans>
+                    </DropdownMenuItem>
+                  ) : null}
+                  <DropdownMenuItem variant="destructive" onClick={onClear}>
+                    <Trans>Clear conversation</Trans>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <Button
+                variant="floating"
+                size="icon-lg"
+                aria-label={t`Close bot settings`}
+                onClick={() => setPage(false)}
+              >
+                <X className="size-4.5" strokeWidth={1.75} />
+              </Button>
+            </div>
+          </div>
+          <div className="mx-auto w-full max-w-[920px] md:px-4">
+            <div data-testid="bot-profile-header" className="flex flex-col items-start pb-2">
+              <div className="-mt-11 flex pb-3 md:-mt-12">
+                <AvatarStudioPopover
+                  value={color}
+                  identity={bot.id}
+                  status={bot.status}
+                  size={84}
+                  onGenerate={canGenerateAvatar ? askForPictures : undefined}
+                  avatarSet={avatarSet}
+                  onChange={(newColor, nextAvatarSet) => {
+                    setColor(newColor);
+                    if (nextAvatarSet !== undefined) setAvatarSet(nextAvatarSet);
+                    void enqueueSave({
+                      color: newColor,
+                      ...(nextAvatarSet !== undefined ? { avatarSet: nextAvatarSet } : {}),
+                    });
+                  }}
+                />
+              </div>
+              <InlineProfileField
+                label={t`Name`}
+                editLabel={t`Edit name`}
+                value={name}
+                maxLength={BOT_NAME_MAX_LENGTH}
+                className="-ms-2 text-heading1 font-semibold md:text-heading1"
+                onCommit={(value) => {
+                  if (!value.trim()) return;
+                  setName(value.trim());
+                  void enqueueSave({ name: value });
+                }}
+              />
+              <DescriptionLine
+                id={`${ids}-description`}
+                value={description}
+                onChange={setDescription}
+                onCommit={() => void enqueueSave()}
+              />
+              <div
+                data-testid="bot-privacy"
+                className="mt-2 flex items-center gap-1.5 text-body text-muted-foreground"
+              >
+                {conversationMode === "private" ? (
+                  <>
+                    <Lock aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                    <Trans>Private to each person</Trans>
+                  </>
+                ) : (
+                  <>
+                    <Users aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                    <Trans>Shared with your team</Trans>
+                  </>
+                )}
+              </div>
+              {email && (email.address || claimingEmail) ? (
+                <div data-testid="bot-email" className="mt-3 w-full max-w-sm text-left">
+                  <BotEmailAddressField
+                    bot={{ id: bot.id, name }}
+                    domain={email.domain}
+                    address={email.address}
+                  />
+                </div>
+              ) : null}
+            </div>
+            <div role="tablist" aria-label={t`Bot settings`} className="mt-4 mb-6 flex gap-1">
+              <ProfileTabButton selected={tab === "general"} onSelect={() => setTab("general")}>
+                <Trans>General</Trans>
+              </ProfileTabButton>
+              <ProfileTabButton selected={tab === "knowledge"} onSelect={() => setTab("knowledge")}>
+                <Trans>Knowledge</Trans>
+              </ProfileTabButton>
+            </div>
+            <div role="tabpanel" hidden={tab !== "general"} className="space-y-8">
+              {onOpenIntegrations || onOpenVault ? (
+                <section className="space-y-6" data-testid="bot-profile-access">
+                  {onOpenIntegrations ? (
+                    <ProfileLinkCard
+                      label={<Trans>Bot's connectors</Trans>}
+                      title={<Trans>Connectors</Trans>}
+                      detail={<Trans>Connect an app this bot can use</Trans>}
+                      onClick={onOpenIntegrations}
+                    />
+                  ) : null}
+                  {onOpenVault ? (
+                    <ProfileLinkCard
+                      label={<Trans>Bot's Vault</Trans>}
+                      title={<Trans>Vault logins</Trans>}
+                      detail={<Trans>Save a username and password</Trans>}
+                      onClick={onOpenVault}
+                    />
+                  ) : null}
+                </section>
+              ) : null}
+              <div data-testid="bot-settings-advanced" className="space-y-3">
+                <SectionHeading variant="label">
+                  <Trans>Settings</Trans>
+                </SectionHeading>
+                <div id={`${ids}-settings`} className="space-y-6">
+                  <SettingsCard>
+                    <ModelRow
+                      ids={ids}
+                      containerRef={modelRef}
+                      locked={lockedModelLabel}
+                      choices={modelChoices}
+                      value={shownKey}
+                      onModelChange={(key) => {
+                        const picked = pickedModelKey(key);
+                        if (picked === undefined) return;
+                        setModelKey(picked);
+                        setThinkingLevel("");
+                      }}
+                      thinkingOptions={thinkingOptions}
+                      thinkingLevel={(thinkingLevel || defaultThinkingLevel) as ThinkingLevel}
+                      onThinkingLevelChange={(level) =>
+                        setThinkingLevel(savedThinkingLevel(level as ThinkingLevel) ?? "")
+                      }
+                    />
+                    <SwitchRow
+                      id={`${ids}-notify-finish`}
+                      label={<Trans>Notifications</Trans>}
+                      checked={notifyOnFinish}
+                      onChange={(checked) => {
+                        setNotifyOnFinish(checked);
+                        void enqueueSave({ notifyOnFinish: checked });
+                      }}
+                    />
+                    <SwitchRow
+                      id={`${ids}-own-computer`}
+                      label={<Trans>Own computer</Trans>}
+                      checked={computerMode === "dedicated"}
+                      disabled={saving}
+                      onChange={(checked) => setComputerMode(checked ? "dedicated" : "team")}
+                    />
+                    {/* Read only once the settings are open: listing versions reads object storage. */}
+                    {settingsOpen ? <ComputerHomeVersions botId={bot.id} /> : null}
+                    {settingsOpen ? <BrowserRoutingSetting key={bot.id} botId={bot.id} /> : null}
+                    {changed.readAloud ? (
+                      <SwitchRow
+                        id={`${ids}-auto-speak`}
+                        label={<Trans>Read replies aloud</Trans>}
+                        checked={autoSpeak}
+                        onChange={setAutoSpeak}
+                      />
+                    ) : null}
+                    {changed.readAloud && voices?.length ? (
+                      <VoiceRow
+                        ids={ids}
+                        voices={voices}
+                        voiceId={voiceId}
+                        onVoiceIdChange={setVoiceId}
+                      />
+                    ) : null}
+                    {changed.dailyCheckIns ? (
+                      <SwitchRow
+                        id={`${ids}-daily-check-ins`}
+                        label={<Trans>Daily check-ins on unfinished work</Trans>}
+                        checked={dailyCheckIns}
+                        disabled={saving}
+                        onChange={(checked) => {
+                          setDailyCheckIns(checked);
+                          void enqueueSave({ dailyCheckIns: checked });
+                        }}
+                      />
+                    ) : null}
+                    {changed.crossSpaceCommunication ? (
+                      <SwitchRow
+                        id={`${ids}-cross-space`}
+                        label={<Trans>Allow cross-space bot communication</Trans>}
+                        checked={crossSpaceCommunication}
+                        disabled={saving}
+                        onChange={(checked) => {
+                          setCrossSpaceCommunication(checked);
+                          void enqueueSave({ crossSpaceCommunication: checked });
+                        }}
+                      />
+                    ) : null}
+                    {changed.fleetManagement ? (
+                      <SwitchRow
+                        id={`${ids}-fleet-management`}
+                        label={<Trans>Manage other bots</Trans>}
+                        checked={fleetManagement}
+                        disabled={saving}
+                        onChange={(checked) => {
+                          setFleetManagement(checked);
+                          void enqueueSave({ fleetManagement: checked });
+                        }}
+                      />
+                    ) : null}
+                    {changed.replyMode || briefUpdatesLab ? (
+                      <SwitchRow
+                        id={`${ids}-brief-updates`}
+                        label={<Trans>Reply in short texts</Trans>}
+                        checked={replyMode === "messages"}
+                        disabled={saving}
+                        onChange={(checked) => {
+                          const next = checked ? "messages" : "chat";
+                          setReplyMode(next);
+                          void enqueueSave({ replyMode: next });
+                        }}
+                      />
+                    ) : null}
+                    {/* Only someone who can switch it sees a shared bot's choice; a private bot always says so. */}
+                    {bot.canChangeConversationMode || conversationMode === "private" ? (
+                      <ConversationModeRow
+                        ids={ids}
+                        mode={conversationMode}
+                        disabled={saving || !bot.canChangeConversationMode}
+                        onModeChange={(next) => {
+                          setConversationMode(next);
+                          void enqueueSave({ conversationMode: next });
+                        }}
+                      />
+                    ) : null}
+                  </SettingsCard>
+                  <InstructionSettings key={bot.id} bot={bot} />
+                  {changed.tools ? (
+                    <ToolsGroup
+                      ids={ids}
+                      disabledBuiltinTools={disabledBuiltinTools}
+                      onDisable={disableBuiltinTool}
+                      onEnable={(toolName) => {
+                        const next = disabledBuiltinTools.filter((entry) => entry !== toolName);
+                        setDisabledBuiltinTools(next);
+                        void enqueueSave({ disabledBuiltinTools: next });
+                      }}
+                    />
+                  ) : null}
+                </div>
+              </div>
+            </div>
+            <div role="tabpanel" hidden={tab !== "knowledge"} className="space-y-8">
+              <section data-testid="bot-profile-skills">
+                <div className="mb-3 flex min-h-8 items-center justify-between">
+                  <SectionHeading variant="label" className="text-body text-muted-foreground">
+                    <Trans>Skills</Trans>
+                  </SectionHeading>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger
+                      render={
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          data-testid="bot-skills-add"
+                          className="text-body text-foreground"
+                        />
+                      }
+                    >
+                      <Trans>Add</Trans>
+                      <ChevronDown aria-hidden="true" className="size-4" />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-56">
+                      <DropdownMenuItem
+                        onClick={() => {
+                          offerComposerText(
+                            composerDraftKey({ botId: bot.id }),
+                            t`Help me create a new skill for `,
+                          );
+                          onClose?.();
+                        }}
+                      >
+                        <Trans>Create in chat</Trans>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => setSkillCreateRequest((count) => count + 1)}>
+                        <Trans>Write manually</Trans>
+                      </DropdownMenuItem>
+                      {onOpenSkills ? (
+                        <DropdownMenuItem onClick={onOpenSkills}>
+                          <Trans>Browse skills</Trans>
+                        </DropdownMenuItem>
+                      ) : null}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+                {tab === "knowledge" ? (
+                  <ErrorBoundary fallback={<SectionLoadFailed />}>
+                    <Suspense fallback={null}>
+                      <AgentSkills
+                        ownerName={name}
+                        hideCreateButton
+                        createRequest={skillCreateRequest}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
                 ) : null}
-                <DropdownMenuItem variant="destructive" onClick={onClear}>
-                  <Trans>Clear conversation</Trans>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            {headerButtons}
+              </section>
+              <ErrorBoundary fallback={<SectionLoadFailed />}>
+                <Suspense fallback={null}>
+                  <KnowledgeSection
+                    botId={bot.id}
+                    privateChats={bot.conversationMode === "private"}
+                    canEditBotMemory={
+                      Boolean(bot.canChangeConversationMode) || bot.conversationMode !== "private"
+                    }
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            </div>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[920px] md:px-4">
-          <div data-testid="bot-profile-header" className="flex flex-col items-start pb-2">
-            <div className="-mt-11 flex pb-3 md:-mt-12">
+        <div hidden={page}>
+          <PanelHeader>
+            <Button
+              variant="floating"
+              size="icon-lg"
+              aria-label={t`Bot settings`}
+              data-testid="bot-settings-open"
+              onClick={() => setPage(true)}
+            >
+              <Settings className="size-4.5" strokeWidth={1.75} />
+            </Button>
+            <div className="flex items-center gap-2">
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<Button variant="floating" size="icon-lg" aria-label={t`More actions`} />}
+                >
+                  <MoreHorizontal className="size-4.5" strokeWidth={1.75} />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-52">
+                  {email && !email.address && !claimingEmail ? (
+                    <DropdownMenuItem onClick={() => setClaimingEmail(true)}>
+                      <Trans>Get an email address</Trans>
+                    </DropdownMenuItem>
+                  ) : null}
+                  <DropdownMenuItem
+                    onClick={() => {
+                      setError(null);
+                      onExport().catch((err: unknown) => setError(errorText(err)));
+                    }}
+                  >
+                    <Trans>Export</Trans>
+                  </DropdownMenuItem>
+                  {me?.templateSharingEnabled && bot.ownerId === me.userId ? (
+                    <DropdownMenuItem onClick={() => setSharing(true)}>
+                      <Trans>Share as template</Trans>
+                    </DropdownMenuItem>
+                  ) : null}
+                  <DropdownMenuItem variant="destructive" onClick={onClear}>
+                    <Trans>Clear conversation</Trans>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              {headerButtons}
+            </div>
+          </PanelHeader>
+          <div
+            data-testid="bot-profile-header"
+            className="flex flex-col items-center pb-4 text-center"
+          >
+            <div className="flex justify-center pb-3">
               <AvatarStudioPopover
                 value={color}
                 identity={bot.id}
                 status={bot.status}
-                size={84}
+                size={76}
                 onGenerate={canGenerateAvatar ? askForPictures : undefined}
                 avatarSet={avatarSet}
                 onChange={(newColor, nextAvatarSet) => {
@@ -684,336 +1055,93 @@ export function BotSettings({
               editLabel={t`Edit name`}
               value={name}
               maxLength={BOT_NAME_MAX_LENGTH}
-              className="-ms-2 text-heading1 font-semibold md:text-heading1"
+              className="text-heading3 font-medium md:text-heading3"
               onCommit={(value) => {
                 if (!value.trim()) return;
                 setName(value.trim());
                 void enqueueSave({ name: value });
               }}
             />
-            <DescriptionLine
-              id={`${ids}-description`}
-              value={description}
-              onChange={setDescription}
-              onCommit={() => void enqueueSave()}
-            />
-            <div
-              data-testid="bot-privacy"
-              className="mt-2 flex items-center gap-1.5 text-body text-muted-foreground"
+          </div>
+          <div role="tablist" aria-label={t`Bot panel`} className="mb-5 flex justify-center gap-1">
+            <ProfileTabButton
+              selected={sideTab === "activity"}
+              onSelect={() => setSideTab("activity")}
             >
-              {conversationMode === "private" ? (
-                <>
-                  <Lock aria-hidden="true" className="size-4" strokeWidth={1.75} />
-                  <Trans>Private to each person</Trans>
-                </>
-              ) : (
-                <>
-                  <Users aria-hidden="true" className="size-4" strokeWidth={1.75} />
-                  <Trans>Shared with your team</Trans>
-                </>
-              )}
-            </div>
-            {email && (email.address || claimingEmail) ? (
-              <div data-testid="bot-email" className="mt-3 w-full max-w-sm text-left">
-                <BotEmailAddressField
-                  bot={{ id: bot.id, name }}
-                  domain={email.domain}
-                  address={email.address}
-                />
-              </div>
+              <Trans>Activity</Trans>
+            </ProfileTabButton>
+            <ProfileTabButton
+              selected={sideTab === "library"}
+              onSelect={() => setSideTab("library")}
+            >
+              <Trans>Library</Trans>
+            </ProfileTabButton>
+          </div>
+          <div role="tabpanel" hidden={sideTab !== "activity"} className="space-y-6">
+            {routines ? (
+              <PanelSection
+                label={
+                  routineCount > ROUTINE_PREVIEW_COUNT ? (
+                    <button
+                      type="button"
+                      onClick={() => onViewChange?.("routines")}
+                      className="flex items-center gap-1 rounded-sm outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <Trans>Routines</Trans>
+                      <ChevronRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+                    </button>
+                  ) : (
+                    <Trans>Routines</Trans>
+                  )
+                }
+                action={
+                  routineCount > 0 ? (
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      data-testid="routine-create-button"
+                      aria-label={t`Create routine`}
+                      onClick={routines.onCreate}
+                    >
+                      <Plus className="size-4" />
+                    </Button>
+                  ) : null
+                }
+              >
+                <div className="rounded-xl border border-border px-1.5 py-1">
+                  <RoutineList {...routines} preview />
+                </div>
+              </PanelSection>
+            ) : null}
+            {computer ? (
+              <PanelSection label={<Trans>Computer</Trans>}>{computer}</PanelSection>
+            ) : null}
+            {voices?.length ? (
+              <PanelSection label={<Trans>Voice chat</Trans>}>
+                <div className="rounded-xl border border-border px-4">
+                  <VoiceRow
+                    ids={ids}
+                    voices={voices}
+                    voiceId={voiceId}
+                    onVoiceIdChange={setVoiceId}
+                  />
+                </div>
+              </PanelSection>
             ) : null}
           </div>
-          <div role="tablist" aria-label={t`Bot profile`} className="mt-4 mb-6 flex gap-1">
-            {(
-              [
-                ["general", <Trans key="general">General</Trans>],
-                ["knowledge", <Trans key="knowledge">Knowledge</Trans>],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={tab === key}
-                onClick={() => setTab(key)}
-                className={`h-9 rounded-full px-3.5 text-body outline-none focus-visible:ring-2 focus-visible:ring-ring ${tab === key ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <div role="tabpanel" hidden={tab !== "general"}>
-            <div className="space-y-6">
-              {computer ? (
-                <PanelSection label={<Trans>Computer</Trans>}>{computer}</PanelSection>
-              ) : null}
-              {routines ? (
-                <PanelSection
-                  label={
-                    routineCount > ROUTINE_PREVIEW_COUNT ? (
-                      <button
-                        type="button"
-                        onClick={() => onViewChange?.("routines")}
-                        className="flex items-center gap-1 rounded-sm outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        <Trans>Routines</Trans>
-                        <ChevronRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
-                      </button>
-                    ) : (
-                      <Trans>Routines</Trans>
-                    )
-                  }
-                  action={
-                    routineCount > 0 ? (
-                      <Button
-                        variant="ghost"
-                        size="icon-xs"
-                        data-testid="routine-create-button"
-                        aria-label={t`Create routine`}
-                        onClick={routines.onCreate}
-                      >
-                        <Plus className="size-4" />
-                      </Button>
-                    ) : null
-                  }
-                >
-                  <RoutineList {...routines} preview />
-                </PanelSection>
-              ) : null}
-              <PagesList botId={bot.id} preview={{ onOpenAll: () => onViewChange?.("pages") }} />
-            </div>
+          <div role="tabpanel" hidden={sideTab !== "library"} className="space-y-6">
+            <PagesList botId={bot.id} preview={{ onOpenAll: () => onViewChange?.("pages") }} />
             <ErrorBoundary fallback={<SectionLoadFailed />}>
               <Suspense fallback={null}>
                 <ScratchpadSection botId={bot.id} conversationMode={bot.conversationMode} />
               </Suspense>
             </ErrorBoundary>
             <MemorySuggestionsSection key={bot.id} botId={bot.id} />
-            <ErrorBoundary fallback={<SectionLoadFailed />}>
-              <Suspense fallback={null}>
-                <ScratchpadSection botId={bot.id} conversationMode={bot.conversationMode} />
-              </Suspense>
-            </ErrorBoundary>
-            <MemorySuggestionsSection key={bot.id} botId={bot.id} />
-            <div className="mt-6" data-testid="bot-settings-advanced">
-              <SectionHeading variant="label" className="flex min-h-6 items-center">
-                <button
-                  type="button"
-                  aria-expanded={settingsOpen}
-                  aria-controls={`${ids}-settings`}
-                  onClick={() => setSettingsOpen((open) => !open)}
-                  className="-my-2 flex min-h-10 w-full items-center gap-1 rounded-sm outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <Trans>Settings</Trans>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={`size-3.5 transition-transform ${settingsOpen ? "rotate-180" : ""}`}
-                  />
-                </button>
-              </SectionHeading>
-              {/* Stays mounted so an instructions draft survives folding it away. */}
-              <div id={`${ids}-settings`} hidden={!settingsOpen} className="space-y-6 pt-2">
-                <SettingsCard>
-                  <ModelRow
-                    ids={ids}
-                    containerRef={modelRef}
-                    locked={lockedModelLabel}
-                    choices={modelChoices}
-                    value={shownKey}
-                    onModelChange={(key) => {
-                      const picked = pickedModelKey(key);
-                      if (picked === undefined) return;
-                      setModelKey(picked);
-                      setThinkingLevel("");
-                    }}
-                    thinkingOptions={thinkingOptions}
-                    thinkingLevel={(thinkingLevel || defaultThinkingLevel) as ThinkingLevel}
-                    onThinkingLevelChange={(level) =>
-                      setThinkingLevel(savedThinkingLevel(level as ThinkingLevel) ?? "")
-                    }
-                  />
-                  <SwitchRow
-                    id={`${ids}-notify-finish`}
-                    label={<Trans>Notifications</Trans>}
-                    checked={notifyOnFinish}
-                    onChange={(checked) => {
-                      setNotifyOnFinish(checked);
-                      void enqueueSave({ notifyOnFinish: checked });
-                    }}
-                  />
-                  <SwitchRow
-                    id={`${ids}-own-computer`}
-                    label={<Trans>Own computer</Trans>}
-                    checked={computerMode === "dedicated"}
-                    disabled={saving}
-                    onChange={(checked) => setComputerMode(checked ? "dedicated" : "team")}
-                  />
-                  {/* Read only once the settings are open: listing versions reads object storage. */}
-                  {settingsOpen ? <ComputerHomeVersions botId={bot.id} /> : null}
-                  {settingsOpen ? <BrowserRoutingSetting key={bot.id} botId={bot.id} /> : null}
-                  {changed.readAloud ? (
-                    <SwitchRow
-                      id={`${ids}-auto-speak`}
-                      label={<Trans>Read replies aloud</Trans>}
-                      checked={autoSpeak}
-                      onChange={setAutoSpeak}
-                    />
-                  ) : null}
-                  {changed.readAloud && voices?.length ? (
-                    <VoiceRow
-                      ids={ids}
-                      voices={voices}
-                      voiceId={voiceId}
-                      onVoiceIdChange={setVoiceId}
-                    />
-                  ) : null}
-                  {changed.dailyCheckIns ? (
-                    <SwitchRow
-                      id={`${ids}-daily-check-ins`}
-                      label={<Trans>Daily check-ins on unfinished work</Trans>}
-                      checked={dailyCheckIns}
-                      disabled={saving}
-                      onChange={(checked) => {
-                        setDailyCheckIns(checked);
-                        void enqueueSave({ dailyCheckIns: checked });
-                      }}
-                    />
-                  ) : null}
-                  {changed.crossSpaceCommunication ? (
-                    <SwitchRow
-                      id={`${ids}-cross-space`}
-                      label={<Trans>Allow cross-space bot communication</Trans>}
-                      checked={crossSpaceCommunication}
-                      disabled={saving}
-                      onChange={(checked) => {
-                        setCrossSpaceCommunication(checked);
-                        void enqueueSave({ crossSpaceCommunication: checked });
-                      }}
-                    />
-                  ) : null}
-                  {changed.fleetManagement ? (
-                    <SwitchRow
-                      id={`${ids}-fleet-management`}
-                      label={<Trans>Manage other bots</Trans>}
-                      checked={fleetManagement}
-                      disabled={saving}
-                      onChange={(checked) => {
-                        setFleetManagement(checked);
-                        void enqueueSave({ fleetManagement: checked });
-                      }}
-                    />
-                  ) : null}
-                  {changed.replyMode || briefUpdatesLab ? (
-                    <SwitchRow
-                      id={`${ids}-brief-updates`}
-                      label={<Trans>Reply in short texts</Trans>}
-                      checked={replyMode === "messages"}
-                      disabled={saving}
-                      onChange={(checked) => {
-                        const next = checked ? "messages" : "chat";
-                        setReplyMode(next);
-                        void enqueueSave({ replyMode: next });
-                      }}
-                    />
-                  ) : null}
-                  {/* Only someone who can switch it sees a shared bot's choice; a private bot always says so. */}
-                  {bot.canChangeConversationMode || conversationMode === "private" ? (
-                    <ConversationModeRow
-                      ids={ids}
-                      mode={conversationMode}
-                      disabled={saving || !bot.canChangeConversationMode}
-                      onModeChange={(next) => {
-                        setConversationMode(next);
-                        void enqueueSave({ conversationMode: next });
-                      }}
-                    />
-                  ) : null}
-                </SettingsCard>
-                <InstructionSettings key={bot.id} bot={bot} />
-                {changed.tools ? (
-                  <ToolsGroup
-                    ids={ids}
-                    disabledBuiltinTools={disabledBuiltinTools}
-                    onDisable={disableBuiltinTool}
-                    onEnable={(toolName) => {
-                      const next = disabledBuiltinTools.filter((entry) => entry !== toolName);
-                      setDisabledBuiltinTools(next);
-                      void enqueueSave({ disabledBuiltinTools: next });
-                    }}
-                  />
-                ) : null}
-              </div>
-            </div>
           </div>
-          <div role="tabpanel" hidden={tab !== "knowledge"} className="space-y-8">
-            <section data-testid="bot-profile-skills">
-              <div className="mb-3 flex min-h-8 items-center justify-between">
-                <SectionHeading variant="label" className="text-body text-muted-foreground">
-                  <Trans>Skills</Trans>
-                </SectionHeading>
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    render={
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        data-testid="bot-skills-add"
-                        className="text-body text-foreground"
-                      />
-                    }
-                  >
-                    <Trans>Add</Trans>
-                    <ChevronDown aria-hidden="true" className="size-4" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
-                    <DropdownMenuItem
-                      onClick={() => {
-                        offerComposerText(
-                          composerDraftKey({ botId: bot.id }),
-                          t`Help me create a new skill for `,
-                        );
-                        onClose?.();
-                      }}
-                    >
-                      <Trans>Create in chat</Trans>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => setSkillCreateRequest((count) => count + 1)}>
-                      <Trans>Write manually</Trans>
-                    </DropdownMenuItem>
-                    {onOpenSkills ? (
-                      <DropdownMenuItem onClick={onOpenSkills}>
-                        <Trans>Browse skills</Trans>
-                      </DropdownMenuItem>
-                    ) : null}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-              {tab === "knowledge" ? (
-                <ErrorBoundary fallback={<SectionLoadFailed />}>
-                  <Suspense fallback={null}>
-                    <AgentSkills
-                      ownerName={name}
-                      hideCreateButton
-                      createRequest={skillCreateRequest}
-                    />
-                  </Suspense>
-                </ErrorBoundary>
-              ) : null}
-            </section>
-            <ErrorBoundary fallback={<SectionLoadFailed />}>
-              <Suspense fallback={null}>
-                <KnowledgeSection
-                  botId={bot.id}
-                  privateChats={bot.conversationMode === "private"}
-                  canEditBotMemory={
-                    Boolean(bot.canChangeConversationMode) || bot.conversationMode !== "private"
-                  }
-                />
-              </Suspense>
-            </ErrorBoundary>
-          </div>
-          {error ? <p className="mt-2 text-body-sm text-destructive">{error}</p> : null}
         </div>
+        {error ? <p className="mt-2 text-body-sm text-destructive">{error}</p> : null}
       </div>
+
       {sharing ? (
         <Suspense fallback={null}>
           <ShareBotTemplateDialog botId={bot.id} onClose={() => setSharing(false)} />
@@ -1150,5 +1278,57 @@ function DescriptionLine({
     >
       {value.trim() || t`Add a one-line description`}
     </button>
+  );
+}
+
+function ProfileTabButton({
+  selected,
+  onSelect,
+  children,
+}: {
+  selected: boolean;
+  onSelect: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={selected}
+      onClick={onSelect}
+      className={`h-9 rounded-full px-3.5 text-body outline-none focus-visible:ring-2 focus-visible:ring-ring ${selected ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+/** A section of the settings page that opens where its items are managed. */
+function ProfileLinkCard({
+  label,
+  title,
+  detail,
+  onClick,
+}: {
+  label: ReactNode;
+  title: ReactNode;
+  detail: ReactNode;
+  onClick: () => void;
+}) {
+  return (
+    <div>
+      <SectionHeading variant="label" className="mb-2">
+        {label}
+      </SectionHeading>
+      <div className="flex items-center gap-3 rounded-xl border border-border px-4 py-3">
+        <div className="min-w-0 flex-1">
+          <div className="text-body text-foreground">{title}</div>
+          <div className="text-body-sm text-muted-foreground">{detail}</div>
+        </div>
+        <Button variant="secondary" size="sm" className="rounded-full" onClick={onClick}>
+          <Trans>Add</Trans>
+        </Button>
+      </div>
+    </div>
   );
 }

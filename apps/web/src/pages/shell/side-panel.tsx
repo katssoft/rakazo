@@ -3,7 +3,7 @@ import type { Bot, Group, ThreadSnapshot } from "@rakazo/contracts";
 import { Button } from "@rakazo/ui-web";
 import { X } from "lucide-react";
 import type { ComponentProps, Dispatch, ReactNode, SetStateAction } from "react";
-import { memo, Suspense } from "react";
+import { memo, Suspense, useState } from "react";
 import { ErrorBoundary, SectionLoadFailed } from "../../components/ErrorBoundary";
 import { lazyComponent } from "../../lib/platform/preload-recovery";
 import type { createSpaceRpc } from "../../lib/query/rpc";
@@ -56,6 +56,8 @@ export const ShellSidePanel = memo(function ShellSidePanel({
   onCoversChat,
   onOverlays,
   onOpenSkills,
+  onOpenIntegrations,
+  onOpenVault,
 }: {
   rpc: ReturnType<typeof createSpaceRpc>;
   panel: Panel;
@@ -81,10 +83,13 @@ export const ShellSidePanel = memo(function ShellSidePanel({
   onCoversChat: (covers: boolean) => void;
   onOverlays: (overlays: boolean) => void;
   onOpenSkills?: () => void;
+  onOpenIntegrations?: () => void;
+  onOpenVault?: () => void;
 }) {
   const { t } = useLingui();
   const open = Boolean(panel && (active || activeGroup));
   const botView = panel === "routines" || panel === "pages" || panel === "settings" ? panel : null;
+  const [botPage, setBotPage] = useState(false);
 
   async function createGroup(input: { name: string; botIds: string[] }) {
     const group = await rpc.groups.create(input);
@@ -100,7 +105,7 @@ export const ShellSidePanel = memo(function ShellSidePanel({
     <ResizableSidePanel
       open={open}
       panel={panel ?? "closed"}
-      fill={botView === "settings" && Boolean(active)}
+      fill={botView === "settings" && Boolean(active) && botPage}
       onCoversChat={onCoversChat}
       onOverlays={onOverlays}
       onEscape={panelClosesOnEscape(panel, computerOpen) ? () => setPanel(null) : undefined}
@@ -243,6 +248,9 @@ export const ShellSidePanel = memo(function ShellSidePanel({
                   }}
                   onClear={() => onClearBot(active)}
                   onOpenSkills={onOpenSkills}
+                  onOpenIntegrations={onOpenIntegrations}
+                  onOpenVault={onOpenVault}
+                  onFullPageChange={setBotPage}
                 />
               ) : null}
               {panel === "routine" && routineEditorProps ? (

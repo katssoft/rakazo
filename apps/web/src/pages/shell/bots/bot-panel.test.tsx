@@ -273,19 +273,30 @@ async function setDescription(value: string) {
 
 /** Flips Notifications, which saves the whole profile at once. */
 async function saveProfile() {
+  if (!container.querySelector('button[id$="-notify-finish"]')) await openSettings();
   await act(async () => {
     container.querySelector<HTMLButtonElement>('button[id$="-notify-finish"]')!.click();
   });
 }
 
+/** The gear opens the settings page; it is gone once the page is open. */
 async function openSettings() {
-  await act(async () => settingsButton().click());
+  const gear = container.querySelector<HTMLButtonElement>('[data-testid="bot-settings-open"]');
+  if (gear) await act(async () => gear.click());
 }
 
-function settingsButton() {
-  return container.querySelector<HTMLButtonElement>(
-    '[data-testid="bot-settings-advanced"] button',
-  )!;
+function settingsPage() {
+  return container.querySelector<HTMLElement>('[data-testid="bot-settings-page"]')!;
+}
+
+function visibleTabs() {
+  return [...container.querySelectorAll('[role="tab"]')]
+    .filter((tab) => !tab.closest("[hidden]"))
+    .map((tab) => tab.textContent);
+}
+
+function settingsSection() {
+  return container.querySelector<HTMLElement>('[data-testid="bot-settings-advanced"]');
 }
 
 async function openModelPicker() {
@@ -334,19 +345,15 @@ it("shows the profile and folds the settings away", async () => {
     "Ada",
   );
   expect(container.querySelector('input[aria-label="Name"]')).toBeNull();
-  expect([...container.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent)).toEqual([
-    "General",
-    "Knowledge",
-  ]);
+  expect(visibleTabs()).toEqual(["Activity", "Library"]);
   expect(
     [...container.querySelectorAll("button")].some((button) => button.textContent === "Save"),
   ).toBe(false);
-  const settings = document.getElementById(settingsButton().getAttribute("aria-controls")!)!;
-  expect(settingsButton().getAttribute("aria-expanded")).toBe("false");
-  expect(settings.hidden).toBe(true);
+  expect(settingsPage().hidden).toBe(true);
   await openSettings();
-  expect(settingsButton().getAttribute("aria-expanded")).toBe("true");
-  expect(settings.hidden).toBe(false);
+  expect(settingsPage().hidden).toBe(false);
+  expect(visibleTabs()).toEqual(["General", "Knowledge"]);
+  const settings = settingsSection()!.querySelector<HTMLElement>('[id$="-settings"]')!;
   expect(settings.querySelector('textarea[id$="-instructions"]')).not.toBeNull();
   expect(settings.querySelector('[data-testid="bot-settings-tools"]')).toBeNull();
   const card = settings.firstElementChild!;
@@ -401,6 +408,7 @@ describe("BotSettings model choices", () => {
   it("offers an email address under the name until the bot has one", async () => {
     vi.mocked(rpc.bots.emailAddress).mockResolvedValueOnce({ domain: "bots.test", address: null });
     await render();
+    await openSettings();
     const offer = [...document.querySelectorAll("button")].find(
       (button) => button.textContent === "Get an email address",
     );
@@ -416,6 +424,7 @@ describe("BotSettings model choices", () => {
     });
     queryClient.clear();
     await render();
+    await openSettings();
     expect(document.querySelector('[data-testid="bot-email"]')?.textContent).toContain(
       "scout@bots.test",
     );
@@ -831,7 +840,7 @@ it("cancels an inline name edit", async () => {
 
 it("focuses the model control for a model deep link", async () => {
   await render("", {}, 1);
-  expect(settingsButton().getAttribute("aria-expanded")).toBe("true");
+  expect(settingsPage().hidden).toBe(false);
   expect(document.activeElement?.id.endsWith("-model")).toBe(true);
 });
 

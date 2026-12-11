@@ -3,7 +3,7 @@ import { Trans } from "@lingui/react/macro";
 import type { Bot, ComputerStatus } from "@rakazo/contracts";
 import { computerPreviewPlaceholder } from "@rakazo/i18n/computer-preview";
 import { BotAvatar, Button } from "@rakazo/ui-web";
-import { HardDrive, Maximize2, X } from "lucide-react";
+import { HardDrive, Maximize2, Power, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { ComputersUnavailableHint } from "../../../components/computers/ComputersUnavailableHint";
 import { runsOnUserMachine } from "../../../lib/computers/computer-sandbox";
@@ -32,6 +32,8 @@ type ComputerPanelProps = {
   cleaningUpDisk?: boolean;
   onCleanUpDisk?: () => void;
   onDismissDiskWarning?: () => void;
+  /** One row with a small screen, as in the bot panel. */
+  compact?: boolean;
 };
 
 export function ComputerPanel({
@@ -90,6 +92,7 @@ function ComputerPreview({
   onRecoveryDismissed,
   onOpenComputerSettings,
   onOpen,
+  compact = false,
 }: Omit<ComputerPanelProps, "cleaningUpDisk" | "onCleanUpDisk" | "onDismissDiskWarning">) {
   // A clickable preview invites a boot that costs money, so an idle computer only wakes from its button.
   const idle =
@@ -100,6 +103,55 @@ function ComputerPreview({
     !showComputerRecoveryHint &&
     !runsOnUserMachine(computer) &&
     (!computer || computer.state === "stopped" || computer.state === "suspended");
+  if (compact && !showingRecoveryHint && !showComputerRecoveryHint) {
+    const running =
+      computer?.state === "running" && embeddedScreenUrl && !computerScreenError && !computerOpen;
+    return (
+      <button
+        type="button"
+        data-testid="computer-preview"
+        data-state={idle ? "idle" : running ? "running" : undefined}
+        onClick={onOpen}
+        aria-label={idle ? t`Wake` : t`Open`}
+        className="flex w-full items-center gap-3 rounded-xl border border-border px-4 py-3 text-start outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block text-body text-foreground">
+            <Trans>Bot's computer</Trans>
+          </span>
+          <span className="block truncate text-body-sm text-muted-foreground">
+            {idle ? (
+              <Trans>Asleep</Trans>
+            ) : computerOpen ? (
+              <Trans>Open in full window</Trans>
+            ) : (
+              (computerScreenError ??
+              computerBooting ??
+              (computer?.state === "running" ? (
+                <Trans>Awake</Trans>
+              ) : (
+                computerPreviewPlaceholder(computer?.state, booting)
+              )))
+            )}
+          </span>
+        </span>
+        <span className="relative grid h-11 w-17 shrink-0 place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-muted to-muted-foreground/20">
+          {running && embeddedScreenUrl ? (
+            <iframe
+              title={t`Bot screen preview`}
+              tabIndex={-1}
+              ref={screenFrameRef}
+              src={embeddedScreenUrl}
+              sandbox={screenIframeSandbox(embeddedScreenUrl)}
+              className="pointer-events-none absolute inset-0 h-[400%] w-[400%] origin-top-left scale-25 border-0 bg-black"
+            />
+          ) : (
+            <Power aria-hidden size={16} strokeWidth={2} className="text-muted-foreground" />
+          )}
+        </span>
+      </button>
+    );
+  }
   if (idle) {
     return (
       <div
