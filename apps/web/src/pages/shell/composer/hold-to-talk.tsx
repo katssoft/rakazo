@@ -29,7 +29,6 @@ export function useHoldToTalk({
   disabled?: boolean;
   onText: (text: string) => void;
 }) {
-  const { t } = useLingui();
   const [recording, setRecording] = useState<Recording>(null);
   const [transcribing, setTranscribing] = useState(false);
   const [transcript, setTranscript] = useState("");
@@ -156,8 +155,7 @@ export function useHoldToTalk({
         setLift(0);
         if (!hold || !recordingRef.current || recordingRef.current.locked) return;
         if (Date.now() - hold.startedAt < TAP_MS) {
-          cancel();
-          showNotice(t`Hold to talk, release to send`);
+          lock();
           return;
         }
         submit();
@@ -269,11 +267,11 @@ export function HoldToTalkControls({
           {talk.notice}
         </span>
       ) : null}
-      <IconTooltip label={t`Hold to talk, release to send`}>
+      <IconTooltip label={t`Click to dictate, or hold and release to send`}>
         <Button
           variant="outline"
           size="icon"
-          aria-label={t`Hold to talk`}
+          aria-label={t`Dictate`}
           disabled={disabled}
           {...talk.buttonProps}
           className={cn(

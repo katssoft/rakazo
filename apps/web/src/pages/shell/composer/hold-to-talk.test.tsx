@@ -98,7 +98,7 @@ describe("hold to talk", () => {
   }
 
   it("sends what was said when the hold is released", () => {
-    const mic = button("Hold to talk");
+    const mic = button("Dictate");
     pointer(mic, "pointerdown");
     expect(dictation.listen).toHaveBeenCalledWith(expect.objectContaining({ mode: "hold" }));
     heard("buy milk tomorrow");
@@ -112,19 +112,20 @@ describe("hold to talk", () => {
     expect(container?.querySelector('[data-testid="hold-to-talk-strip"]')).toBeNull();
   });
 
-  it("treats a quick tap as a tap: nothing is sent and the hint shows", () => {
-    const mic = button("Hold to talk");
+  it("keeps listening after a click, until Send", () => {
+    const mic = button("Dictate");
     pointer(mic, "pointerdown");
     pointer(mic, "pointerup");
+    heard("call the plumber");
 
     expect(dictation.submitHold).not.toHaveBeenCalled();
-    expect(dictation.stop).toHaveBeenCalledWith("cancel");
-    expect(onText).not.toHaveBeenCalled();
-    expect(container?.textContent).toContain("Hold to talk, release to send");
+    expect(dictation.stop).not.toHaveBeenCalled();
+    act(() => button("Send recording").click());
+    expect(onText).toHaveBeenCalledWith("call the plumber");
   });
 
   it("locks when the hold slides up, then sends only on Send", () => {
-    const mic = button("Hold to talk");
+    const mic = button("Dictate");
     pointer(mic, "pointerdown", 400);
     pointer(mic, "pointermove", 400 - LOCK_DISTANCE_PX - 1);
     heard("call the plumber");
@@ -139,7 +140,7 @@ describe("hold to talk", () => {
   });
 
   it("discards a locked recording", () => {
-    const mic = button("Hold to talk");
+    const mic = button("Dictate");
     pointer(mic, "pointerdown", 400);
     pointer(mic, "pointermove", 400 - LOCK_DISTANCE_PX - 1);
     heard("never mind");
@@ -153,7 +154,7 @@ describe("hold to talk", () => {
 
   it("starts locked from the keyboard, since a key cannot be held and slid", () => {
     act(() => {
-      button("Hold to talk").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
+      button("Dictate").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
     });
 
     expect(dictation.listen).toHaveBeenCalledOnce();
@@ -161,7 +162,7 @@ describe("hold to talk", () => {
   });
 
   it("keeps the solid red under the held pointer in both themes", () => {
-    const mic = button("Hold to talk");
+    const mic = button("Dictate");
     pointer(mic, "pointerdown");
     const classes = mic.className.split(" ");
 
