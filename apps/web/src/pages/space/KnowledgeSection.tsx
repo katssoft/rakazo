@@ -25,7 +25,7 @@ import {
 } from "@rakazo/ui-web";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@rakazo/ui-web/components/ui/tooltip";
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronRight, Download, Plus } from "lucide-react";
+import { BookOpen, ChevronRight, Download, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import {
@@ -338,12 +338,15 @@ export function AgentSkills({
   hideCreateButton = false,
   hasExternalSkills = false,
   createRequest = 0,
+  ownerName,
 }: {
   onCreateWithChat?: () => void;
   hideCreateButton?: boolean;
   hasExternalSkills?: boolean;
   /** Incrementing this opens the inline new-skill editor when controlled by a parent menu. */
   createRequest?: number;
+  /** Shows the bot profile's card: the bot's own skills, then yours, built-in and plugin ones. */
+  ownerName?: string;
 } = {}) {
   const organizationList = useOrganizations();
   const canShare = canShareWithOrganization(activeOrganizationForSpace(organizationList));
@@ -357,7 +360,8 @@ export function AgentSkills({
   // The same list the composer offers as skill mentions, so a change here shows there at once.
   const list = queries.agentSkills.list.queryOptions();
   const listQuery = useQuery({ ...list, refetchOnMount: "always" });
-  const skills = sortOwnSkills(listQuery.data ?? NO_SKILLS);
+  const allSkills = listQuery.data ?? NO_SKILLS;
+  const skills = sortOwnSkills(allSkills);
   const loading = listQuery.isPending;
   const [open, setOpen] = useState<AgentSkill | null>(null);
   const [creating, setCreating] = useState(false);
@@ -475,13 +479,44 @@ export function AgentSkills({
   return (
     <div data-testid="bot-knowledge-skills">
       {error ? <div className="px-2.5 pb-2 text-body-sm text-destructive">{error}</div> : null}
-      {loading ? <Skeleton className="h-10 w-full" /> : null}
-      {!loading && skills.length === 0 && !hasExternalSkills && !editorOpen && !error ? (
+      {loading && ownerName === undefined ? <Skeleton className="h-10 w-full" /> : null}
+      {!loading &&
+      ownerName === undefined &&
+      skills.length === 0 &&
+      !hasExternalSkills &&
+      !editorOpen &&
+      !error ? (
         <div className="px-2.5 py-1 text-body text-muted-foreground">
           <Trans>No skills yet</Trans>
         </div>
       ) : null}
-      {!editorOpen
+      {!editorOpen && ownerName !== undefined ? (
+        <SkillGroups
+          ownerName={ownerName}
+          loading={loading}
+          groups={[
+            {
+              key: "user",
+              label: <Trans>Your skills</Trans>,
+              skills: allSkills.filter((entry) => entry.source === "user"),
+              initiallyOpen: true,
+            },
+            {
+              key: "builtin",
+              label: <Trans>Built-in</Trans>,
+              skills: allSkills.filter((entry) => entry.source === "builtin"),
+            },
+            {
+              key: "plugin",
+              label: <Trans>Plugins</Trans>,
+              skills: allSkills.filter((entry) => entry.source === "plugin"),
+            },
+          ]}
+          busy={busy}
+          onOpen={(entry) => void openSkill(entry)}
+        />
+      ) : null}
+      {!editorOpen && ownerName === undefined
         ? skills.map((entry) => (
             <Button
               variant="ghost"
@@ -654,5 +689,128 @@ export function AgentSkills({
         </Button>
       )}
     </div>
+  );
+}
+
+const SKILL_PREVIEW_COUNT = 8;
+
+/** The bot profile's skills card, grouped the way people look for them. */
+function SkillGroups({
+  ownerName,
+  loading,
+  groups,
+  busy,
+  onOpen,
+}: {
+  ownerName: string;
+  loading: boolean;
+  groups: {
+    key: string;
+    label: ReactNode;
+    skills: AgentSkillCatalogEntry[];
+    initiallyOpen?: boolean;
+  }[];
+  busy: boolean;
+  onOpen: (entry: AgentSkillCatalogEntry) => void;
+}) {
+  return (
+    <div data-testid="bot-skills-card" className="rounded-2xl border border-border bg-background">
+      <div className="px-5 py-4">
+        <div className="text-body-sm text-muted-foreground" dir="auto">
+          {ownerName}
+        </div>
+        <div className="mt-1.5 text-body text-muted-foreground">
+          <Trans>No skills yet</Trans>
+        </div>
+      </div>
+      {loading ? (
+        <div className="border-t border-border px-5 py-4">
+          <Skeleton className="h-10 w-full" />
+        </div>
+      ) : (
+        groups.map(({ key, ...group }) => (
+          <SkillGroup key={key} {...group} busy={busy} onOpen={onOpen} />
+        ))
+      )}
+    </div>
+  );
+}
+
+function SkillGroup({
+  label,
+  skills,
+  initiallyOpen = false,
+  busy,
+  onOpen,
+}: {
+  label: ReactNode;
+  skills: AgentSkillCatalogEntry[];
+  initiallyOpen?: boolean;
+  busy: boolean;
+  onOpen: (entry: AgentSkillCatalogEntry) => void;
+}) {
+  const [open, setOpen] = useState(initiallyOpen);
+  const [all, setAll] = useState(false);
+  const shown = all ? skills : skills.slice(0, SKILL_PREVIEW_COUNT);
+  return (
+    <section className="border-t border-border px-5 py-3">
+      <div className="flex min-h-8 items-center justify-between gap-3">
+        <div className="text-body-sm text-muted-foreground">
+          {label}
+          <span className="ms-2 tabular-nums">{skills.length}</span>
+        </div>
+        {skills.length ? (
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+            className="rounded-sm text-body-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {open ? <Trans>Hide</Trans> : <Trans>Show</Trans>}
+          </button>
+        ) : null}
+      </div>
+      {open && skills.length === 0 ? (
+        <div className="pb-2 text-body text-muted-foreground">
+          <Trans>No skills yet</Trans>
+        </div>
+      ) : null}
+      {open && skills.length ? (
+        <div className="pt-1 pb-1">
+          {shown.map((entry) => (
+            <button
+              key={entry.id}
+              type="button"
+              disabled={busy}
+              onClick={() => onOpen(entry)}
+              className="-mx-2 flex w-[calc(100%+1rem)] items-start gap-3 rounded-lg px-2 py-2 text-start outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+            >
+              <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground">
+                <BookOpen aria-hidden="true" className="size-4" strokeWidth={1.75} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-body text-foreground" dir="auto">
+                  {entry.name}
+                </span>
+                <span className="block truncate text-body-sm text-muted-foreground" dir="auto">
+                  {entry.description}
+                </span>
+              </span>
+            </button>
+          ))}
+          {skills.length > SKILL_PREVIEW_COUNT ? (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setAll((value) => !value)}
+                className="rounded-sm px-2 py-1 text-body text-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {all ? <Trans>Show less</Trans> : <Trans>Show all</Trans>}
+              </button>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
   );
 }

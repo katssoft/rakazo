@@ -888,6 +888,7 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
         openBot={openBot}
         modelFocusRequest={modelFocusRequest}
         onClearBot={(bot) => dialogs.setClearTarget({ kind: "bot", chat: bot })}
+        onOpenSkills={() => setOverlay({ kind: "skills" })}
       />
 
       <Suspense fallback={null}>

@@ -249,6 +249,10 @@ async function render(description = "Billing", overrides: Partial<Bot> = {}, foc
 }
 
 function descriptionField(): HTMLTextAreaElement {
+  if (!container.querySelector('textarea[id$="-description"]'))
+    act(() =>
+      container.querySelector<HTMLButtonElement>('[aria-label="Edit description"]')?.click(),
+    );
   const textarea =
     container.querySelector<HTMLTextAreaElement>('textarea[id$="-description"]') ??
     container.querySelector("textarea");
@@ -330,7 +334,10 @@ it("shows the profile and folds the settings away", async () => {
     "Ada",
   );
   expect(container.querySelector('input[aria-label="Name"]')).toBeNull();
-  expect(container.querySelector('[role="tab"]')).toBeNull();
+  expect([...container.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent)).toEqual([
+    "General",
+    "Knowledge",
+  ]);
   expect(
     [...container.querySelectorAll("button")].some((button) => button.textContent === "Save"),
   ).toBe(false);

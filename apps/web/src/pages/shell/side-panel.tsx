@@ -55,6 +55,7 @@ export const ShellSidePanel = memo(function ShellSidePanel({
   discardChatAttachments,
   onCoversChat,
   onOverlays,
+  onOpenSkills,
 }: {
   rpc: ReturnType<typeof createSpaceRpc>;
   panel: Panel;
@@ -79,6 +80,7 @@ export const ShellSidePanel = memo(function ShellSidePanel({
   discardChatAttachments: (threadKey: string) => void;
   onCoversChat: (covers: boolean) => void;
   onOverlays: (overlays: boolean) => void;
+  onOpenSkills?: () => void;
 }) {
   const { t } = useLingui();
   const open = Boolean(panel && (active || activeGroup));
@@ -98,6 +100,7 @@ export const ShellSidePanel = memo(function ShellSidePanel({
     <ResizableSidePanel
       open={open}
       panel={panel ?? "closed"}
+      fill={botView === "settings" && Boolean(active)}
       onCoversChat={onCoversChat}
       onOverlays={onOverlays}
       onEscape={panelClosesOnEscape(panel, computerOpen) ? () => setPanel(null) : undefined}
@@ -239,6 +242,7 @@ export const ShellSidePanel = memo(function ShellSidePanel({
                     URL.revokeObjectURL(url);
                   }}
                   onClear={() => onClearBot(active)}
+                  onOpenSkills={onOpenSkills}
                 />
               ) : null}
               {panel === "routine" && routineEditorProps ? (

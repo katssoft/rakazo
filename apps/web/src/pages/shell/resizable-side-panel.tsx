@@ -38,9 +38,12 @@ export function ResizableSidePanel({
   onCoversChat,
   onOverlays,
   onEscape,
+  fill = false,
 }: {
   open: boolean;
   panel: string;
+  /** Covers the whole chat area, like a page, instead of sitting beside the chat. */
+  fill?: boolean;
   /** Tells the shell when the open panel covers nearly all of the chat, so it can make the chat inert. */
   onCoversChat?: (covers: boolean) => void;
   /** Tells the shell when the open panel floats over the chat instead of sitting beside it. */
@@ -57,7 +60,7 @@ export function ResizableSidePanel({
   const [dragging, setDragging] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const drag = useRef<{ x: number; width: number; direction: number } | null>(null);
-  const width = Math.max(MIN_WIDTH, Math.min(maxWidth, preferredWidth));
+  const sideWidth = Math.max(MIN_WIDTH, Math.min(maxWidth, preferredWidth));
 
   useEffect(() => {
     try {
@@ -73,7 +76,12 @@ export function ResizableSidePanel({
 
   const belowMd = viewportWidth < MD_BREAKPOINT;
   const chatWidth = belowMd ? viewportWidth : viewportWidth - reservedLeadingPx;
-  const panelWidth = belowMd ? Math.min(viewportWidth, MOBILE_PANEL_MAX_WIDTH) : width;
+  const width = fill && open ? Math.max(MIN_WIDTH, chatWidth) : sideWidth;
+  const panelWidth = belowMd
+    ? fill
+      ? viewportWidth
+      : Math.min(viewportWidth, MOBILE_PANEL_MAX_WIDTH)
+    : width;
   const opener = useRef<Element | null>(null);
   useEffect(() => {
     if (open) {
@@ -100,7 +108,7 @@ export function ResizableSidePanel({
     event.preventDefault();
     onEscape();
   });
-  const covering = open && overlay && chatWidth - panelWidth < MAX_VISIBLE_CHAT_WIDTH;
+  const covering = open && (fill || (overlay && chatWidth - panelWidth < MAX_VISIBLE_CHAT_WIDTH));
   useEffect(() => {
     if (!covering) return;
     const focused = document.activeElement;
@@ -112,7 +120,7 @@ export function ResizableSidePanel({
     onCoversChat?.(covering);
     return () => onCoversChat?.(false);
   }, [covering, onCoversChat]);
-  const overlays = open && overlay;
+  const overlays = open && (overlay || fill);
   useEffect(() => {
     onOverlays?.(overlays);
     return () => onOverlays?.(false);
@@ -136,11 +144,12 @@ export function ResizableSidePanel({
       tabIndex={-1}
       data-testid="side-panel"
       data-panel={panel}
-      data-overlay={overlay || undefined}
+      data-overlay={overlay || fill || undefined}
+      data-fill={fill || undefined}
       style={{ "--panel-width": `${width}px` } as CSSProperties}
-      className={`absolute inset-y-0 end-0 z-20 flex min-h-0 shrink-0 flex-col overflow-hidden bg-background focus:outline-none ${overlay ? "md:absolute" : "md:relative"} ${dragging ? "" : "transition-[width] duration-150 ease-out motion-reduce:transition-none"} ${open ? "w-full max-w-[384px] border-s border-sidebar-border md:w-(--panel-width) md:max-w-none" : "pointer-events-none w-0"}`}
+      className={`absolute inset-y-0 end-0 z-20 flex min-h-0 shrink-0 flex-col overflow-hidden bg-background focus:outline-none ${overlay || fill ? "md:absolute" : "md:relative"} ${dragging ? "" : "transition-[width] duration-150 ease-out motion-reduce:transition-none"} ${open ? `w-full md:w-(--panel-width) md:max-w-none ${fill ? "" : "max-w-[384px] border-s border-sidebar-border"}` : "pointer-events-none w-0"}`}
     >
-      {open ? (
+      {open && !fill ? (
         <hr
           tabIndex={0}
           aria-label={t`Resize panel`}
