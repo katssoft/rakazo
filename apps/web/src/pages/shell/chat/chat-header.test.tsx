@@ -32,6 +32,7 @@ vi.mock("@rakazo/ui-web", async (importOriginal) => {
     DialogTitle: Plain,
   };
 });
+vi.mock("../bots/share-bot-popover", () => ({ ShareBotPopover: () => null }));
 vi.mock("../../../components/IconTooltip", () => ({
   IconTooltip: ({ children }: { children: ReactNode }) => children,
 }));

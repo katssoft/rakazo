@@ -99,6 +99,10 @@ vi.mock("@rakazo/ui-web", async (importOriginal) => ({
 vi.mock("./memory-suggestions-section", () => ({ MemorySuggestionsSection: () => null }));
 vi.mock("../../space/ScratchpadSection", () => ({ ScratchpadSection: () => null }));
 vi.mock("../../space/KnowledgeSection", () => ({ KnowledgeSection: () => null }));
+vi.mock("./share-bot-popover", () => ({
+  ShareBotPopover: () => null,
+  useBotAccess: () => ({ onlyYou: false }),
+}));
 vi.mock("./avatar-studio-popover", () => ({
   AvatarStudioPopover: ({ onGenerate }: { onGenerate?: () => void }) =>
     onGenerate ? (

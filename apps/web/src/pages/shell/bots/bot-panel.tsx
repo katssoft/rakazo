@@ -66,6 +66,7 @@ import {
 import { BrowserRoutingSetting } from "./browser-routing-setting";
 import { InstructionSettings } from "./instruction-settings";
 import { MemorySuggestionsSection } from "./memory-suggestions-section";
+import { ShareBotPopover, useBotAccess } from "./share-bot-popover";
 
 const ScratchpadSection = lazyComponent(() =>
   import("../../space/ScratchpadSection").then((module) => module.ScratchpadSection),
@@ -599,6 +600,7 @@ export function BotSettings({
     onClose?.();
   };
   const routineCount = routines?.routines.length ?? 0;
+  const { onlyYou } = useBotAccess(bot.spaceId);
   const headerButtons = (
     <Button variant="floating" size="icon-lg" aria-label={t`Close panel`} onClick={onClose}>
       <X className="size-4.5" strokeWidth={1.75} />
@@ -634,16 +636,7 @@ export function BotSettings({
             className="relative -mx-5 h-28 bg-gradient-to-br from-muted via-muted/70 to-muted/30 md:h-36"
           >
             <div className="absolute end-4 top-3 flex items-center gap-2">
-              {bot.canChangeConversationMode || conversationMode === "private" ? (
-                <span className="flex h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-body text-foreground">
-                  {conversationMode === "private" ? (
-                    <Lock aria-hidden="true" className="size-4" strokeWidth={1.75} />
-                  ) : (
-                    <Users aria-hidden="true" className="size-4" strokeWidth={1.75} />
-                  )}
-                  {conversationMode === "private" ? <Trans>Private</Trans> : <Trans>Shared</Trans>}
-                </span>
-              ) : null}
+              <ShareBotPopover bot={bot} />
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={<Button variant="floating" size="icon-lg" aria-label={t`More actions`} />}
@@ -726,7 +719,12 @@ export function BotSettings({
                 data-testid="bot-privacy"
                 className="mt-2 flex items-center gap-1.5 text-body text-muted-foreground"
               >
-                {conversationMode === "private" ? (
+                {onlyYou ? (
+                  <>
+                    <Lock aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                    <Trans>Only you</Trans>
+                  </>
+                ) : conversationMode === "private" ? (
                   <>
                     <Lock aria-hidden="true" className="size-4" strokeWidth={1.75} />
                     <Trans>Private to each person</Trans>

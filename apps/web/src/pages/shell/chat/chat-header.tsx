@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { Bot, Group, ThreadSnapshot } from "@rakazo/contracts";
 import { MEETING_CALENDAR_RETURN_PARAM } from "@rakazo/contracts";
 import { BotAvatar, Button, GroupAvatar } from "@rakazo/ui-web";
-import { Gift, Menu, Video } from "lucide-react";
+import { Gift, Menu, Monitor, Video } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { useBilling } from "../../../components/billing/SubscriptionGate";
@@ -10,6 +10,7 @@ import { IconTooltip } from "../../../components/IconTooltip";
 import { InviteDialog } from "../../../components/spaces/InviteDialog";
 import { WindowChrome } from "../../../components/WindowChrome";
 import { desktopBridge, windowChromeKind } from "../../../lib/platform/desktop";
+import { ShareBotPopover } from "../bots/share-bot-popover";
 import { MessagePinsMenu } from "./message-pins";
 
 const MeetingsDialog = lazy(() => import("../meetings/meetings-dialog"));
@@ -24,6 +25,7 @@ export function ChatHeader({
   panelOpen,
   onOpenNavigation,
   onTogglePanel,
+  onOpenComputer,
 }: {
   inGroup: boolean;
   active: Bot | undefined;
@@ -33,6 +35,8 @@ export function ChatHeader({
   panelOpen: boolean;
   onOpenNavigation: () => void;
   onTogglePanel: () => void;
+  /** Opens the bot's computer, like the screen button beside Grok Bot's sharing pill. */
+  onOpenComputer?: () => void;
 }) {
   const { t } = useLingui();
   const referral = useBilling().status?.referral;
@@ -95,6 +99,21 @@ export function ChatHeader({
       <div className="flex items-center justify-self-end gap-2">
         {meetingsEnabled && !inGroup && active ? (
           <MeetingsControl key={active.id} botId={active.id} />
+        ) : null}
+        {!inGroup && active ? <ShareBotPopover key={active.id} bot={active} /> : null}
+        {!inGroup && active && onOpenComputer ? (
+          <IconTooltip label={t`Bot's computer`}>
+            <Button
+              variant="floating"
+              size="icon-lg"
+              aria-label={t`Bot's computer`}
+              data-testid="open-computer"
+              onClick={onOpenComputer}
+              className="app-no-drag"
+            >
+              <Monitor strokeWidth={1.75} className="size-4" />
+            </Button>
+          </IconTooltip>
         ) : null}
         {referral && !inGroup && active ? (
           <IconTooltip label={t`Invite a friend`}>

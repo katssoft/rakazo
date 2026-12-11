@@ -141,6 +141,10 @@ vi.mock("@rakazo/ui-web", async (importOriginal) => {
   };
 });
 vi.mock("../../../components/pages/PagesList", () => ({ PagesList: () => null }));
+vi.mock("./share-bot-popover", () => ({
+  ShareBotPopover: () => null,
+  useBotAccess: () => ({ onlyYou: false }),
+}));
 vi.mock("./avatar-studio-popover", () => ({
   AvatarStudioPopover: ({
     value,
