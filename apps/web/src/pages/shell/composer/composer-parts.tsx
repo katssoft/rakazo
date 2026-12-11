@@ -328,7 +328,7 @@ export function ComposerActions({
           {onStartCall ? (
             <Button
               size="icon"
-              aria-label={t`Call`}
+              aria-label={t`Voice chat`}
               onClick={onStartCall}
               className="shrink-0 rounded-full bg-foreground text-background transition-transform hover:bg-foreground/85 active:scale-95"
             >

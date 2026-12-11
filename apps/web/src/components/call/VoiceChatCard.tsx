@@ -48,7 +48,7 @@ export function VoiceChatCard({
     request?.status === "missed" ||
     (request?.status === "ringing" && !ringing);
   const title = !request
-    ? t`Phone call`
+    ? t`Voice chat`
     : ringing
       ? t`Calling you…`
       : missed

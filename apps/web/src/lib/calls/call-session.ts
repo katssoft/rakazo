@@ -181,6 +181,8 @@ export function startCall(call: {
   answered?: { callId: string; opening: string };
   /** The chat the call was placed from; a turn after the bot moves this person elsewhere ends it. */
   threadId?: string;
+  /** A voice chat opened from the chat starts without a ringback tone. */
+  quiet?: boolean;
 }): void {
   if (leaving) return;
   endCall();
@@ -265,7 +267,7 @@ export function startCall(call: {
   pickup = ringing;
   const ringingCallId = callId;
   const opening = call.answered?.opening.trim() ?? "";
-  void pickUp(ringing.signal, { ring: !call.answered }).then(() => {
+  void pickUp(ringing.signal, { ring: !call.answered && !call.quiet }).then(() => {
     if (ringing.signal.aborted || !state || callId !== ringingCallId) return;
     pickup = null;
     if (!opening) {

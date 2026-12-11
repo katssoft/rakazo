@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { Bot, Group, ThreadSnapshot } from "@rakazo/contracts";
 import { MEETING_CALENDAR_RETURN_PARAM } from "@rakazo/contracts";
 import { BotAvatar, Button, GroupAvatar } from "@rakazo/ui-web";
-import { Gift, Menu, Phone, Video } from "lucide-react";
+import { AudioLines, Gift, Menu, Video } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { useBilling } from "../../../components/billing/SubscriptionGate";
@@ -103,18 +103,18 @@ export function ChatHeader({
       )}
       <div className="flex items-center justify-self-end gap-2">
         {phoneCallsEnabled && !inGroup && active ? (
-          <IconTooltip label={inCall ? t`Open call` : t`Call`}>
+          <IconTooltip label={inCall ? t`Open voice chat` : t`Voice chat`}>
             <Button
               variant="floating"
               size="icon-lg"
               data-testid="call-button"
-              aria-label={inCall ? t`Open call` : t`Call`}
+              aria-label={inCall ? t`Open voice chat` : t`Voice chat`}
               onClick={() => onCall(active)}
               data-active={inCall ? "" : undefined}
               data-voice-ready={voiceReady ? "" : undefined}
               className="app-no-drag"
             >
-              <Phone strokeWidth={1.75} className="size-4" />
+              <AudioLines strokeWidth={1.75} className="size-4" />
             </Button>
           </IconTooltip>
         ) : null}

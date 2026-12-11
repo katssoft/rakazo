@@ -77,6 +77,7 @@ import { enqueueBotIntroRun } from "../bots/bot-intro.js";
 import { validateBotModelUpdate } from "../bots/bot-model-update.js";
 import { loadBotForRemoval, memberComputersOnModeSwitch } from "../bots/bot-removal.js";
 import { anySharedAsTemplate } from "../bots/bot-template-shares.js";
+import { withDistinctVoice } from "../calls/bot-voice.js";
 import {
   botEmailAddress,
   botEmailAddresses,
@@ -309,7 +310,11 @@ export function botsRoutes(ctx: RouterContext) {
       create: authed.bots.create.handler(async ({ context, input }) => {
         // Older apps always send Original, which would pin every new bot to it.
         const { avatarSet: _ignored, ...request } = input;
-        const bot = await repos.createBot(context.actor, request);
+        const bot = await withDistinctVoice(
+          deps,
+          context.actor,
+          await repos.createBot(context.actor, request),
+        );
         await enqueueBotIntroRun(deps, context.actor, bot).catch((error) => {
           getLogger().error("bot intro run enqueue", error);
         });
@@ -320,11 +325,26 @@ export function botsRoutes(ctx: RouterContext) {
       ),
       // An imported bot starts inert: no intro run, paused routines, unapproved servers.
       importCreate: authed.bots.importCreate.handler(async ({ context, input }) =>
-        createImportedBot(agentImportServices, context.actor, input, context.signal),
+        withDistinctVoice(
+          deps,
+          context.actor,
+          await createImportedBot(agentImportServices, context.actor, input, context.signal),
+        ),
       ),
-      importMany: authed.bots.importMany.handler(async ({ context, input }) =>
-        createImportedBots(agentImportServices, context.actor, input, context.signal),
-      ),
+      importMany: authed.bots.importMany.handler(async ({ context, input }) => {
+        const results = await createImportedBots(
+          agentImportServices,
+          context.actor,
+          input,
+          context.signal,
+        );
+        // One at a time, so each bot counts the voices the ones before it took.
+        for (const result of results) {
+          if ("bot" in result)
+            result.bot = await withDistinctVoice(deps, context.actor, result.bot);
+        }
+        return results;
+      }),
       importGroups: authed.bots.importGroups.handler(async ({ context, input }) =>
         createImportedGroups(
           agentImportServices as AgentImportServices,

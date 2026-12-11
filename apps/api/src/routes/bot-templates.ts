@@ -9,6 +9,7 @@ import {
   unshareBotTemplate,
 } from "../bots/bot-template-shares.js";
 import { createBotFromTemplate, listBotTemplates } from "../bots/bot-templates.js";
+import { withDistinctVoice } from "../calls/bot-voice.js";
 import type { RouterContext } from "./context.js";
 
 /** Bot templates: the built-in ones, and bots people on this server share once an admin approves. */
@@ -19,15 +20,18 @@ export function botTemplateRoutes(ctx: RouterContext) {
       listBotTemplates(agentImportServices, context.actor),
     ),
     // Like an import, the bot starts inert: no intro run, and its routines are paused.
-    createFromTemplate: authed.bots.createFromTemplate.handler(async ({ context, input }) =>
-      createBotFromTemplate(
+    createFromTemplate: authed.bots.createFromTemplate.handler(async ({ context, input }) => {
+      const result = await createBotFromTemplate(
         agentImportServices,
         () => managedAppCatalog(deps.connectors, context.actor, "bots.createFromTemplate"),
         context.actor,
         input,
         context.signal,
-      ),
-    ),
+      );
+      return result.created
+        ? { ...result, bot: await withDistinctVoice(deps, context.actor, result.bot) }
+        : result;
+    }),
     templateSharing: authed.bots.templateSharing.handler(async ({ context, input }) =>
       botTemplateSharing(deps.prisma, context.actor, input.botId),
     ),

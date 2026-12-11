@@ -16,6 +16,9 @@ vi.mock("@rakazo/ui-web", () => ({
     <button {...props}>{children}</button>
   ),
 }));
+vi.mock("./VoiceBar", () => ({
+  VoiceBar: () => <div data-testid="call-view" role="dialog" />,
+}));
 vi.mock("react-router-dom", () => ({ useNavigate: () => vi.fn(), useParams: () => ({}) }));
 let session: CallState | null = null;
 vi.mock("../../lib/calls/call-session", () => ({
@@ -127,11 +130,12 @@ it("leaves focus in the app beside the desktop card", async () => {
 });
 
 it("keeps the running clock readable without including ticks in the live status", async () => {
-  viewport(1024);
+  viewport(375);
   vi.setSystemTime(31_000);
   render({ phase: "thinking", connectedAt: 0 });
-  const live = container.querySelector('[aria-live="polite"]');
-  const clock = [...container.querySelectorAll("span")].find(
+  await flushFocus();
+  const live = document.querySelector('[aria-live="polite"]');
+  const clock = [...document.querySelectorAll("span")].find(
     (span) => span.childElementCount === 0 && span.textContent === "00:31",
   );
   expect(clock).toBeDefined();
@@ -143,15 +147,16 @@ it("keeps the running clock readable without including ticks in the live status"
   expect(live?.textContent).toBe("Thinking");
 
   render({ phase: "speaking", connectedAt: 0 });
-  expect(container.querySelector('[aria-live="polite"]')).toBe(live);
+  expect(document.querySelector('[aria-live="polite"]')).toBe(live);
   expect(live?.textContent).toBe("Speaking");
 });
 
-it("announces Calling without showing a clock before connection", () => {
-  viewport(1024);
+it("announces Connecting without showing a clock before connection", async () => {
+  viewport(375);
   render({ phase: "ringing", connectedAt: null });
-  expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe("Calling…");
-  expect(container.textContent).not.toMatch(/\d{2}:\d{2}/);
+  await flushFocus();
+  expect(document.querySelector('[aria-live="polite"]')?.textContent).toBe("Connecting…");
+  expect(document.body.textContent).not.toMatch(/\d{2}:\d{2}/);
 });
 
 it("consumes call Escape before underlying document handlers", async () => {

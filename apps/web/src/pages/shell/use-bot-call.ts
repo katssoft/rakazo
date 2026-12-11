@@ -1,5 +1,7 @@
 import type { Bot, VoiceStatus } from "@rakazo/contracts";
 import { setCallMinimized, startCall, useCallSession } from "../../lib/calls/call-session";
+import { ensureVoiceConsent } from "../../lib/calls/voice-consent";
+import { selectedSpaceId } from "../../lib/query/rpc";
 
 /** The call in progress, and calling a bot from the chat. */
 export function useBotCall({
@@ -12,14 +14,21 @@ export function useBotCall({
   openVoiceSettings: () => void;
 }) {
   const call = useCallSession();
-  /** Calls a bot, or opens voice settings first when no voice is connected. */
-  function callBot(bot: Bot) {
+  /** Starts a voice chat, or opens voice settings first when no voice is connected. */
+  async function callBot(bot: Bot) {
     if (!phoneCallsEnabled) return;
     if (!voiceStatus?.ready) {
       openVoiceSettings();
       return;
     }
+    // Ask to share voice with the provider before the chat opens, not in the middle of it.
+    try {
+      await ensureVoiceConsent(selectedSpaceId());
+    } catch {
+      return;
+    }
     startCall({
+      quiet: true,
       botId: bot.id,
       botName: bot.name,
       botColor: bot.color,
@@ -34,7 +43,7 @@ export function useBotCall({
       setCallMinimized(false);
       return;
     }
-    callBot(bot);
+    void callBot(bot);
   }
   return { call, callBot, openCall };
 }

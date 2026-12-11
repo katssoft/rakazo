@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { useNow } from "@rakazo/chat-ui/hooks";
 import { BotAvatar, Button, cn, defaultBotAvatarValue } from "@rakazo/ui-web";
+import { useIsMobile } from "@rakazo/ui-web/hooks/use-mobile";
 import { Captions, ChevronDown, Mic, MicOff, PhoneOff, Settings } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { CallState } from "../../lib/calls/call-session";
@@ -14,6 +15,7 @@ import {
 import { useEventListener } from "../../lib/use-event-listener";
 import { CallWindow } from "./CallWindow";
 import { SpeechRateButton } from "./SpeechRateButton";
+import { VoiceBar } from "./VoiceBar";
 
 const BARS = [9, 15, 21, 15, 9];
 const TRANSCRIPT_LINES = 4;
@@ -38,6 +40,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
   const navigate = useNavigate();
   const { botId } = useParams();
   const onCall = Boolean(call);
+  const fullScreen = useIsMobile();
   const onKey = (event: KeyboardEvent) => {
     if (event.key !== "Escape" || event.defaultPrevented) return;
     const target = event.target as HTMLElement | null;
@@ -47,6 +50,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
   };
   useEventListener(onCall ? window : null, "keydown", onKey);
   if (!call || call.minimized) return null;
+  if (!fullScreen) return <VoiceBar call={call} />;
   const onBotScreen = botId === call.botId;
   const ringing = call.phase === "ringing";
   const activity =
@@ -62,7 +66,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
       onKeyDown={(event) => onKey(event.nativeEvent)}
       data-testid="call-view"
       role="dialog"
-      aria-label={t`Call with ${call.botName}`}
+      aria-label={t`Voice chat with ${call.botName}`}
       className="fixed inset-0 z-50 flex flex-col bg-background px-5 pt-[max(env(safe-area-inset-top),12px)] pb-[max(env(safe-area-inset-bottom),24px)] md:inset-auto md:end-4 md:top-16 md:w-[360px] md:rounded-[22px] md:border md:border-border md:bg-card md:px-4 md:pt-2 md:pb-5 md:shadow-lg"
     >
       <div className="flex items-center gap-1">
@@ -127,7 +131,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
           </span>
           <span className="flex gap-2 text-body tabular-nums text-muted-foreground">
             {!ringing ? <span>{callClock(elapsed)}</span> : null}
-            <span aria-live="polite">{ringing ? t`Calling…` : activity}</span>
+            <span aria-live="polite">{ringing ? t`Connecting…` : activity}</span>
           </span>
         </div>
         {!ringing ? (
@@ -193,7 +197,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
           variant="destructive"
           size="icon-lg"
           className="size-14 rounded-full md:size-12"
-          aria-label={t`Hang up`}
+          aria-label={t`End voice chat`}
           onClick={endCall}
         >
           <PhoneOff className="size-5" />
@@ -216,9 +220,9 @@ export function CallReturnBar() {
       onClick={() => setCallMinimized(false)}
       className="app-no-drag flex min-h-10 w-full shrink-0 items-center justify-center gap-1.5 bg-success px-3 text-body font-medium text-background"
     >
-      <span dir="auto">{t`Return to call with ${call.botName}`}</span>
+      <span dir="auto">{t`Return to voice chat with ${call.botName}`}</span>
       <span className="ms-1 tabular-nums">
-        {call.phase === "ringing" ? t`Calling…` : callClock(elapsed)}
+        {call.phase === "ringing" ? t`Connecting…` : callClock(elapsed)}
       </span>
     </button>
   );
