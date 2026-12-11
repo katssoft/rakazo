@@ -3,7 +3,7 @@ import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
 import type { ComposerMention, SLASH_ACTIONS, SlashActionId } from "@rakazo/core";
 import { mentionChipKey, truncateSlashDescription } from "@rakazo/core";
 import { Button, Dialog, DialogContent, DialogTitle, DialogTrigger } from "@rakazo/ui-web";
-import { ArrowUp, Box, Paperclip, Settings, Square, X } from "lucide-react";
+import { ArrowUp, AudioLines, Box, Paperclip, Settings, Square, X } from "lucide-react";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import type { PendingAttachment } from "../chat/chat-shared";
 import { MentionOptionIcon, slashActionLabel } from "./composer-mentions";
@@ -254,6 +254,7 @@ export function ComposerActions({
   running,
   showTalk,
   talkDisabled,
+  onStartCall,
   sendDisabled,
   stopDisabled,
   sendColors,
@@ -269,6 +270,8 @@ export function ComposerActions({
   /** Hold-to-talk shows beside Send while the draft is empty. */
   showTalk: boolean;
   talkDisabled: boolean;
+  /** With nothing to send, a voice call takes Send's place. */
+  onStartCall?: () => void;
   sendDisabled: boolean | undefined;
   stopDisabled: boolean;
   /** The bot's color, as your messages to it wear it; the send button matches them. */
@@ -322,16 +325,27 @@ export function ComposerActions({
       ) : (
         <>
           {showTalk ? <HoldToTalkControls talk={talk} disabled={talkDisabled} /> : null}
-          <Button
-            size="icon"
-            aria-label={t`Send`}
-            disabled={sendDisabled}
-            onClick={onSend}
-            style={sendStyle}
-            className={sendClassName}
-          >
-            <ArrowUp size={16} strokeWidth={2.2} />
-          </Button>
+          {onStartCall ? (
+            <Button
+              size="icon"
+              aria-label={t`Call`}
+              onClick={onStartCall}
+              className="shrink-0 rounded-full bg-foreground text-background transition-transform hover:bg-foreground/85 active:scale-95"
+            >
+              <AudioLines size={16} strokeWidth={2.2} />
+            </Button>
+          ) : (
+            <Button
+              size="icon"
+              aria-label={t`Send`}
+              disabled={sendDisabled}
+              onClick={onSend}
+              style={sendStyle}
+              className={sendClassName}
+            >
+              <ArrowUp size={16} strokeWidth={2.2} />
+            </Button>
+          )}
         </>
       )}
     </div>

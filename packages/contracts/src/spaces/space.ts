@@ -30,7 +30,7 @@ const SpaceBotSchema = ListedBotSchema.pick({
   runErrorId: true,
   updatedAt: true,
   conversationMode: true,
-});
+}).extend({ description: z.string().optional() });
 export type SpaceBot = z.infer<typeof SpaceBotSchema>;
 
 export const SpaceGroupSchema = GroupSchema.pick({

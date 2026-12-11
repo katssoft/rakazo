@@ -607,6 +607,7 @@ async function memberSpaceNavigation(
           spaceId: bot.spaceId,
           name: bot.name,
           title: "",
+          description: bot.description,
           color: bot.color,
           avatarSet: bot.avatarSet,
           notifyOnFinish: bot.notifyOnFinish,

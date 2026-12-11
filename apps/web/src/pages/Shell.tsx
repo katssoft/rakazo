@@ -781,6 +781,7 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
             }
             phoneCallsEnabled={bootstrapMe?.phoneCallsEnabled === true}
             dictationTranscribe={voiceStatus ? Boolean(voiceStatus.transcribe) : undefined}
+            onCall={openCall}
             artifactTarget={view.artifactTarget}
             mentionTargets={composerMentionTargets}
             agentSkills={agentSkills}

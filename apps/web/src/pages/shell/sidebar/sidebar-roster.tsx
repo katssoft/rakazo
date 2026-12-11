@@ -276,7 +276,10 @@ export function SidebarRoster({
                 const previewLine =
                   workStatusLabel ??
                   (item.kind === "bot"
-                    ? item.chat.preview || (item.chat.status !== "idle" ? item.chat.status : "")
+                    ? item.chat.preview ||
+                      (item.chat.status !== "idle"
+                        ? item.chat.status
+                        : (item.chat.description ?? ""))
                     : item.chat.preview ||
                       item.chat.members.map((member) => member.name).join(", "));
                 const rosterLine = compact ? compactStatusLabel : previewLine;
@@ -456,7 +459,7 @@ export function SidebarRoster({
                             <span
                               dir="auto"
                               data-roster-bot-name={item.kind === "bot" ? "" : undefined}
-                              className={`max-w-full shrink-0 truncate text-body-sm text-foreground ${
+                              className={`max-w-full shrink-0 truncate ${compact ? "text-body-sm" : "text-body-lg"} text-foreground ${
                                 item.chat.unread ? "font-semibold" : "font-medium"
                               }`}
                             >
@@ -520,7 +523,7 @@ export function SidebarRoster({
                           <div
                             dir="auto"
                             data-roster-preview={!workStatusLabel ? "true" : undefined}
-                            className={`mt-1 truncate text-label ${
+                            className={`mt-0.5 truncate text-body-sm ${
                               workStatusLabel
                                 ? "font-semibold text-status-working"
                                 : item.chat.unread

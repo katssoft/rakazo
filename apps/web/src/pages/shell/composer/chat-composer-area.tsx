@@ -37,6 +37,7 @@ export function ChatComposerArea({
   onBotSaved,
   phoneCallsEnabled,
   dictationTranscribe,
+  onCall,
   artifactTarget,
   mentionTargets,
   agentSkills,
@@ -66,6 +67,8 @@ export function ChatComposerArea({
   onBotSaved: (bot: Bot) => void;
   phoneCallsEnabled: boolean;
   dictationTranscribe: boolean | undefined;
+  /** Starts a voice call with the open bot. */
+  onCall: (bot: Bot) => void;
   artifactTarget: ArtifactTarget;
   mentionTargets: ComposerProps["mentionTargets"];
   agentSkills: AgentSkillCatalogEntry[];
@@ -149,6 +152,7 @@ export function ChatComposerArea({
         onStop={composer.stopRun}
         phoneCallsEnabled={phoneCallsEnabled}
         dictationTranscribe={dictationTranscribe}
+        onStartCall={phoneCallsEnabled && active && !inGroup ? () => onCall(active) : undefined}
         artifactTarget={artifactTarget}
         replyTarget={replyTarget}
         replyQuotes={composer.replyQuotes}

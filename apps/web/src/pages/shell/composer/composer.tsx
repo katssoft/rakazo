@@ -99,6 +99,7 @@ const ComposerBody = memo(function Composer({
   onSend,
   onStop,
   phoneCallsEnabled,
+  onStartCall,
   dictationTranscribe,
   replyTarget,
   replyQuotes,
@@ -144,6 +145,8 @@ const ComposerBody = memo(function Composer({
   ) => Promise<boolean>;
   onStop: () => Promise<void>;
   phoneCallsEnabled?: boolean;
+  /** Starts a voice call; shown in place of Send while the draft is empty. */
+  onStartCall?: () => void;
   /** Hold-to-talk falls back to the voice provider's transcription; undefined while unknown. */
   dictationTranscribe?: boolean;
   artifactTarget: ArtifactTarget;
@@ -945,6 +948,7 @@ const ComposerBody = memo(function Composer({
           running={running}
           showTalk={Boolean(phoneCallsEnabled) && draft.trim().length === 0}
           talkDisabled={disabled || onCall}
+          onStartCall={!canSend && !sending && !disabled && !onCall ? onStartCall : undefined}
           sendDisabled={sending || !canSend || disabled}
           stopDisabled={sending}
           sendColors={sendColors}
