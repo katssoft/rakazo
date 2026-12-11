@@ -4,7 +4,15 @@ import type { DesktopUpdateState } from "@rakazo/contracts";
 import { CHANGELOG_URL } from "@rakazo/contracts";
 import { Button, SectionHeading, toast } from "@rakazo/ui-web";
 import type { ReactNode } from "react";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { clientUpdates } from "../lib/platform/client-update";
 import { desktopBridge } from "../lib/platform/desktop";
 
 function useDesktopUpdates() {
@@ -149,13 +157,39 @@ function DesktopUpdatePrompt({ onLater }: { onLater: (version: string | null) =>
   );
 }
 
+const subscribeWebUpdate = (listener: () => void) => clientUpdates().subscribe(listener);
+const readWebUpdate = () => clientUpdates().readyBuild();
+
+/** A newer web build is live on the server: one click (or the next quiet moment) loads it. */
+export function useWebUpdate() {
+  const { t } = useLingui();
+  const ready = useSyncExternalStore(subscribeWebUpdate, readWebUpdate, () => null);
+  useEffect(() => {
+    if (!clientUpdates().justUpdated()) return;
+    toast.success(t`Updated to the latest version`, { id: "web-updated", duration: 4_000 });
+  }, [t]);
+  return {
+    available: ready !== null,
+    install: () => {
+      if (!clientUpdates().applyNow()) {
+        toast(t`The update will install when your voice chat or message finishes.`, {
+          id: "web-update-wait",
+        });
+      }
+    },
+  };
+}
+
 export function useSidebarUpdate() {
   const updates = useContext(UpdatesContext);
+  const web = useWebUpdate();
+  const desktop = updates?.state?.phase === "ready";
   return {
-    available: updates?.state?.phase === "ready",
-    busy: updates?.busy ?? false,
+    available: desktop || web.available,
+    busy: desktop ? (updates?.busy ?? false) : false,
     install: () => {
-      void updates?.act("install");
+      if (desktop) void updates?.act("install");
+      else web.install();
     },
   };
 }

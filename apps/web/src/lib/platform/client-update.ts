@@ -18,11 +18,13 @@ import { recoveryReload } from "./preload-recovery";
 
 const ATTEMPT_KEY = "rk:client-update-attempt";
 /** No keys, pointer, or scrolling for this long counts as idle. */
-export const CLIENT_UPDATE_IDLE_MS = 5 * 60_000;
+export const CLIENT_UPDATE_IDLE_MS = 2 * 60_000;
 /** Ask the web server at most this often whether it already serves the newer build. */
 export const CLIENT_UPDATE_CHECK_SPACING_MS = 30_000;
 /** A refused tab re-checks the served build each minute for this many minutes (a rollout). */
 export const CLIENT_UPDATE_REQUIRED_RETRIES = 10;
+/** An open tab asks the web server for its build this often, so an update shows without any API reply. */
+export const CLIENT_UPDATE_POLL_MS = 3 * 60_000;
 const INPUT_EVENTS = ["keydown", "pointerdown", "input", "wheel", "touchstart"] as const;
 
 /** `required`: the server refused this build. */
@@ -73,6 +75,15 @@ export function createClientUpdates(deps: ClientUpdateDeps) {
   let lastCheck = Number.NEGATIVE_INFINITY;
   let checking = false;
   let requiredRetries = 0;
+  /** A newer build the web server already serves: the sidebar shows its update button. */
+  let ready: string | null = null;
+  let lastPoll = deps.now();
+  const subscribers = new Set<() => void>();
+  const markReady = (build: string) => {
+    if (ready && (compareBuilds(ready, build) ?? 0) >= 0) return;
+    ready = build;
+    for (const subscriber of subscribers) subscriber();
+  };
 
   const attempted = (build: string): boolean => {
     try {
@@ -125,6 +136,7 @@ export function createClientUpdates(deps: ClientUpdateDeps) {
     try {
       const served = await deps.servedBuild().catch(() => null);
       if (!newer(served) || attempted(served)) return false;
+      markReady(served);
       if (!safe(moment)) {
         // Work appeared while it checked: a held refusal keeps the retry this check used.
         if (moment === "required") {
@@ -164,12 +176,61 @@ export function createClientUpdates(deps: ClientUpdateDeps) {
     return true;
   };
 
+  /** Ask the web server which build it serves, without reloading. */
+  const poll = async () => {
+    if (checking) return;
+    checking = true;
+    lastPoll = deps.now();
+    lastCheck = deps.now();
+    try {
+      const served = await deps.servedBuild().catch(() => null);
+      if (!newer(served)) return;
+      markReady(served);
+      if (!target || (compareBuilds(target, served) ?? 0) < 0) target = served;
+    } finally {
+      checking = false;
+    }
+  };
+
   const updates = {
+    /** The newer build the web server serves, once known; null while this tab is current. */
+    readyBuild(): string | null {
+      return ready;
+    },
+    subscribe(listener: () => void): () => void {
+      subscribers.add(listener);
+      return () => subscribers.delete(listener);
+    },
+    /**
+     * The person asked for the update: reload now. Typed text is saved as a draft; only a live
+     * voice chat or a send in flight holds it. False when it could not reload yet.
+     */
+    applyNow(): boolean {
+      if (!ready || deps.holdsWorkInFlight()) return false;
+      remember(JSON.stringify({ from: deps.build, to: ready }));
+      return deps.reload();
+    },
+    /** The build this tab left for, when it just reloaded onto it: show a short "updated" note once. */
+    justUpdated(): boolean {
+      try {
+        const saved: unknown = JSON.parse(deps.storage?.getItem(ATTEMPT_KEY) ?? "null");
+        if (!saved || typeof saved !== "object") return false;
+        const { from, to, shown } = saved as { from?: unknown; to?: unknown; shown?: unknown };
+        if (shown || from === deps.build || typeof to !== "string") return false;
+        if ((compareBuilds(deps.build, to) ?? -1) < 0) return false;
+        remember(JSON.stringify({ from, to, shown: true }));
+        return true;
+      } catch {
+        return false;
+      }
+    },
     /** Every API reply names the deployed build. */
     noteServerBuild(build: string | null | undefined) {
       if (!newer(build) || attempted(build)) return;
       if (target && (compareBuilds(target, build) ?? 0) >= 0) return;
       target = build;
+      // The API ships in the same image as the web build, so its header already names a served build.
+      markReady(build);
       if (deps.document.visibilityState === "hidden") tryAt("hidden");
     },
     /**
@@ -198,11 +259,15 @@ export function createClientUpdates(deps: ClientUpdateDeps) {
         deps.listen("visibilitychange", () => {
           if (deps.document.visibilityState === "hidden") tryAt("hidden");
         }),
+        deps.listen("focus", () => {
+          if (deps.now() - lastPoll >= CLIENT_UPDATE_CHECK_SPACING_MS) void poll();
+        }),
       ];
       const idle = deps.setInterval(() => {
         if (requiredRetries > 0) {
           if (tryRequired()) requiredRetries--;
-        } else tryAt("idle");
+        } else if (!target && deps.now() - lastPoll >= CLIENT_UPDATE_POLL_MS) void poll();
+        else tryAt("idle");
       }, 60_000);
       return () => {
         for (const stop of stops) stop();

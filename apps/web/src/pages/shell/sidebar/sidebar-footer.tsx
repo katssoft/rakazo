@@ -13,7 +13,7 @@ import {
   Calendar,
   Check,
   ChevronRight,
-  Download,
+  CloudDownload,
   FolderOpen,
   Gauge,
   Link2,
@@ -357,15 +357,16 @@ export function SidebarFooter({
         </Button>
       ) : null}
       {update.available ? (
-        <IconTooltip label={t`Install update`}>
+        <IconTooltip label={t`Update available. Click to update now`}>
           <Button
             size="icon-lg"
-            className="rounded-full"
+            data-testid="sidebar-update-button"
+            className="shrink-0 rounded-full bg-unread text-white shadow-sm hover:bg-unread/90"
             aria-label={t`Install update`}
             disabled={update.busy}
             onClick={update.install}
           >
-            <Download aria-hidden="true" />
+            <CloudDownload aria-hidden="true" strokeWidth={2} />
           </Button>
         </IconTooltip>
       ) : null}

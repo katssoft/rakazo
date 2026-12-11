@@ -9,6 +9,7 @@ import type { ClientUpdateDeps } from "./client-update";
 import {
   CLIENT_UPDATE_CHECK_SPACING_MS,
   CLIENT_UPDATE_IDLE_MS,
+  CLIENT_UPDATE_POLL_MS,
   CLIENT_UPDATE_REQUIRED_RETRIES,
   createClientUpdates,
 } from "./client-update";
@@ -350,5 +351,47 @@ describe("client updates", () => {
     updates.updateRequired();
     await flush();
     expect(deps.servedBuild).not.toHaveBeenCalled();
+  });
+
+  it("polls the web server so the update button shows without any API reply", async () => {
+    const { deps, updates, advance, idleTick } = setup();
+    const changed = vi.fn();
+    updates.subscribe(changed);
+    advance(CLIENT_UPDATE_POLL_MS);
+    idleTick();
+    await flush();
+    expect(deps.servedBuild).toHaveBeenCalledOnce();
+    expect(updates.readyBuild()).toBe(NEW);
+    expect(changed).toHaveBeenCalledOnce();
+    expect(deps.reload).not.toHaveBeenCalled();
+  });
+
+  it("updates at once on request, unless a voice chat or send is in flight", () => {
+    const holds = vi.fn(() => true);
+    const { deps, updates, reply } = setup({ holdsWorkInFlight: holds });
+    expect(updates.applyNow()).toBe(false);
+    reply(200, NEW);
+    expect(updates.readyBuild()).toBe(NEW);
+    expect(updates.applyNow()).toBe(false);
+    holds.mockReturnValue(false);
+    expect(updates.applyNow()).toBe(true);
+    expect(deps.reload).toHaveBeenCalledOnce();
+  });
+
+  it("says it updated once, after reloading onto the newer build", () => {
+    const first = setup();
+    first.reply(200, NEW);
+    first.updates.applyNow();
+    const saved = first.store.get("rk:client-update-attempt") ?? null;
+    const { updates } = setup({
+      build: NEW,
+      storage: {
+        getItem: () => saved,
+        setItem: (_key, value) => void first.store.set("rk:client-update-attempt", value),
+        removeItem: () => {},
+      },
+    });
+    expect(updates.justUpdated()).toBe(true);
+    expect(JSON.parse(first.store.get("rk:client-update-attempt") ?? "{}").shown).toBe(true);
   });
 });
