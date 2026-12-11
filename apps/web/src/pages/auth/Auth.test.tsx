@@ -23,7 +23,6 @@ vi.mock("@rakazo/ui-web", () => ({
       {children}
     </button>
   ),
-  LogoAvatar: () => <svg aria-hidden="true" data-rakazo-logo="" />,
   Input: (props: React.ComponentProps<"input">) => <input {...props} />,
   InputOTP: ({
     maxLength,
@@ -162,7 +161,7 @@ it.each(["in", "up"] as const)("offers providers before the email form on %s", a
   expect(host.querySelector('input[name="email"]')).toBeNull();
   expect(provider.dataset.variant).toBe("outline");
   expect(emailChoice.dataset.variant).toBe("outline");
-  expect(host.querySelector("[data-rakazo-logo]")).not.toBeNull();
+  expect(host.querySelector('img[alt="Canopy Bots"]')).not.toBeNull();
   expect(
     provider.compareDocumentPosition(emailChoice) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
@@ -197,7 +196,7 @@ it("shows a configured provider beside the password form and hides the rest", as
   expect(apple.querySelector("svg")).not.toBeNull();
   expect(emailChoice.dataset.variant).toBe("outline");
   expect(host.textContent).toContain("Welcome back");
-  expect(host.querySelector("[data-rakazo-logo]")).not.toBeNull();
+  expect(host.querySelector('img[alt="Canopy Bots"]')).not.toBeNull();
   await act(async () => google.click());
   expect(authClient.signIn.social).toHaveBeenCalledWith(
     expect.objectContaining({ provider: "google" }),

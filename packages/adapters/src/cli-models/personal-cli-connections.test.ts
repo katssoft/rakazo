@@ -54,7 +54,7 @@ describe("personalCliCatalogEntries", () => {
     ]);
   });
 
-  it("stays unavailable on hosted Rakazo, multi-user servers, Docker containers, or when excluded by allowlist", async () => {
+  it("stays unavailable on hosted Canopy Bots, multi-user servers, Docker containers, or when excluded by allowlist", async () => {
     expect(
       await personalCliCatalogEntries({
         prisma: fakePrisma(1),

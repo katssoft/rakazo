@@ -313,7 +313,7 @@ async function captureWebWalkthroughVariant(input: {
         await page.getByRole("button", { name: "Get started", exact: true }).click();
 
         await page
-          .getByRole("heading", { name: "How will you use Rakazo?" })
+          .getByRole("heading", { name: "How will you use Canopy Bots?" })
           .waitFor({ timeout: 10_000 });
         await snap(page, "05-survey-use");
         await page.getByRole("button", { name: "Work", exact: true }).click();
@@ -329,13 +329,13 @@ async function captureWebWalkthroughVariant(input: {
         await page.getByRole("button", { name: "Continue", exact: true }).click();
 
         await page
-          .getByLabel("What do you most want Rakazo to help with?")
+          .getByLabel("What do you most want Canopy Bots to help with?")
           .waitFor({ timeout: 10_000 });
         await snap(page, "08-survey-reason");
         await page.getByRole("button", { name: "Continue", exact: true }).click();
       } else {
         await page
-          .getByRole("heading", { name: /Welcome to Rakazo/i })
+          .getByRole("heading", { name: /Welcome to Canopy Bots/i })
           .waitFor({ timeout: 20_000 });
         await snap(page, "02-classic-survey");
         await page.getByRole("button", { name: "Continue", exact: true }).click();
@@ -745,7 +745,7 @@ async function simulatorUdid() {
   if (booted.length === 1 && booted[0]) return booted[0].udid;
   throw new Error(
     booted.length === 0
-      ? "Boot an iPhone simulator with Rakazo installed, or set SIM_UDID."
+      ? "Boot an iPhone simulator with Canopy Bots installed, or set SIM_UDID."
       : `Several simulators are booted; set SIM_UDID to one of: ${booted.map((d) => `${d.name} ${d.udid}`).join(", ")}`,
   );
 }

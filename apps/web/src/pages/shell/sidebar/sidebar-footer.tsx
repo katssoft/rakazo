@@ -5,16 +5,8 @@ import type {
   WorkspaceAppDescriptor,
   WorkspaceAppId,
 } from "@rakazo/contracts";
-import { ANDROID_APP_STORE_URL, CHANGELOG_URL, IOS_APP_STORE_URL } from "@rakazo/contracts";
 import { workspaceAppLabel } from "@rakazo/i18n/workspace-apps";
-import {
-  AppMarkStack,
-  Button,
-  buttonVariants,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@rakazo/ui-web";
+import { AppMarkStack, Button, Popover, PopoverContent, PopoverTrigger } from "@rakazo/ui-web";
 import {
   BookOpen,
   Building2,
@@ -24,7 +16,6 @@ import {
   Download,
   FolderOpen,
   Gauge,
-  History,
   Link2,
   LogOut,
   Mail,
@@ -34,7 +25,6 @@ import {
   ScrollText,
   Server,
   Settings,
-  Smartphone,
   SquareKanban,
   Table2,
   UserPlus,
@@ -300,17 +290,6 @@ export function SidebarFooter({
               </Button>
             ))}
             <div className="my-1 border-t border-border" />
-            <a
-              className={`${buttonVariants({ variant: "ghost", size: "lg" })} w-full justify-start gap-2.5 font-normal`}
-              href={
-                /Android/i.test(navigator.userAgent) ? ANDROID_APP_STORE_URL : IOS_APP_STORE_URL
-              }
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Smartphone className="text-muted-foreground" strokeWidth={1.75} />
-              <Trans>Get the mobile app</Trans>
-            </a>
             {onInvite ? (
               <Button
                 variant="ghost"
@@ -322,24 +301,6 @@ export function SidebarFooter({
                 <Trans>Invite friends</Trans>
               </Button>
             ) : null}
-            <a
-              className={`${buttonVariants({ variant: "ghost", size: "lg" })} w-full justify-start gap-2.5 font-normal`}
-              href="https://github.com/elie222/rakazo/blob/main/docs/self-host.md"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BookOpen className="text-muted-foreground" strokeWidth={1.75} />
-              <Trans>Docs</Trans>
-            </a>
-            <a
-              className={`${buttonVariants({ variant: "ghost", size: "lg" })} w-full justify-start gap-2.5 font-normal`}
-              href={CHANGELOG_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <History className="text-muted-foreground" strokeWidth={1.75} />
-              <Trans>Changelog</Trans>
-            </a>
             <div className="my-1 border-t border-border" />
             <Button
               variant="ghost"

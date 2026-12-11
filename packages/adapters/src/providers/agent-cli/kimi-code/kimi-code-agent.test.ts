@@ -74,7 +74,7 @@ describe("kimiCodeAgent", () => {
       [
         "---",
         "name: agent",
-        "description: Rakazo bot",
+        "description: Canopy Bots bot",
         "override: true",
         'tools: ["mcp__rakazo__*"]',
         "---",

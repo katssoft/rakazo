@@ -378,7 +378,7 @@ export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
     logo: null,
     homepage: "https://github.com/mvanhorn/last30days-skill",
     domains: [],
-    registry: "Rakazo",
+    registry: "Canopy Bots",
     source: "https://github.com/mvanhorn/last30days-skill@7b4eb89f74979945734c6c8601ef25f78e5ce476",
     installedSource: "https://github.com/mvanhorn/last30days-skill",
     hasConnector: false,

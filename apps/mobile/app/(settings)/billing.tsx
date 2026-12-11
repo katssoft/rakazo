@@ -208,7 +208,7 @@ export default function BillingScreen() {
                 : plan === "credits"
                   ? status.planUsage
                     ? t`AI included`
-                    : t`Rakazo credits`
+                    : t`Canopy Bots credits`
                   : t`None`
           }
         />
@@ -480,7 +480,7 @@ export default function BillingScreen() {
           ) : null}
           {status.canManage && status.funding === "byok" && (status.balanceUsd ?? 0) > 0 ? (
             <SettingsRow
-              title={t`Use Rakazo credits`}
+              title={t`Use Canopy Bots credits`}
               disabled={pending || !status.creditPurchasesEnabled}
               onPress={() =>
                 action(async (send) => {

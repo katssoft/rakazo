@@ -11,7 +11,7 @@ import {
 
 /** Upstream packs written specifically for another host app's own SDK or API. */
 const HOST_SPECIFIC_PLUGINS = new Set(["cursor-sdk", "origin-apps"]);
-/** Upstream skill-only packs curated for Rakazo's default Skills browse list. */
+/** Upstream skill-only packs curated for Canopy Bots's default Skills browse list. */
 const FEATURED_UPSTREAM_SKILL_PACKS = new Set(["teaching"]);
 
 const REGISTRIES = [

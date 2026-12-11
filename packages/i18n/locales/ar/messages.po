@@ -1124,8 +1124,8 @@ msgid "A selected workspace file cannot be imported. Untick it and try again."
 msgstr "يتعذّر استيراد أحد ملفات مساحة العمل المحددة. ألغِ تحديده وحاول مجددًا."
 
 #: apps/mobile/app/paywall.tsx
-msgid "A subscription is required to use Rakazo."
-msgstr "يلزم اشتراك لاستخدام Rakazo."
+msgid "A subscription is required to use Canopy Bots."
+msgstr "يلزم اشتراك لاستخدام Canopy Bots."
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -1770,8 +1770,8 @@ msgid "Allow phones to connect"
 msgstr "السماح للهواتف بالاتصال"
 
 #: apps/web/src/lib/calls/dictation.ts
-msgid "Allow Rakazo to use Speech Recognition and the microphone in System Settings."
-msgstr "اسمح لـ Rakazo باستخدام التعرّف على الكلام والميكروفون من إعدادات النظام."
+msgid "Allow Canopy Bots to use Speech Recognition and the microphone in System Settings."
+msgstr "اسمح لـ Canopy Bots باستخدام التعرّف على الكلام والميكروفون من إعدادات النظام."
 
 #: apps/mobile/lib/calls/call-session.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -3339,12 +3339,12 @@ msgstr "اختيار مجلد"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
-msgid "Choose how to use Rakazo"
-msgstr "اختر طريقة استخدام Rakazo"
+msgid "Choose how to use Canopy Bots"
+msgstr "اختر طريقة استخدام Canopy Bots"
 
 #: apps/mobile/lib/api/client-update.ts
-msgid "Choose where you installed Rakazo."
-msgstr "اختر المكان الذي ثبّت فيه Rakazo."
+msgid "Choose where you installed Canopy Bots."
+msgstr "اختر المكان الذي ثبّت فيه Canopy Bots."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -3906,8 +3906,8 @@ msgstr "اربط الذكاء الاصطناعي الخاص بك"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
-msgid "Connect your own API key in Models or choose Rakazo credits in Billing."
-msgstr "اربط مفتاح API الخاص بك من النماذج أو اختر رصيد Rakazo من الفوترة."
+msgid "Connect your own API key in Models or choose Canopy Bots credits in Billing."
+msgstr "اربط مفتاح API الخاص بك من النماذج أو اختر رصيد Canopy Bots من الفوترة."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -6985,8 +6985,8 @@ msgid "Ends {day}"
 msgstr "ينتهي في {day}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "هل يعجبك Rakazo؟"
+msgid "Enjoying Canopy Bots?"
+msgstr "هل يعجبك Canopy Bots؟"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
@@ -7947,8 +7947,8 @@ msgstr "كيفية الترقية"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "How will you use Rakazo?"
-msgstr "كيف ستستخدم Rakazo؟"
+msgid "How will you use Canopy Bots?"
+msgstr "كيف ستستخدم Canopy Bots؟"
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 msgid "http://127.0.0.1:8000/v1"
@@ -8099,8 +8099,8 @@ msgid "In the meeting"
 msgstr "في الاجتماع"
 
 #: apps/mobile/app/pair.tsx
-msgid "In the Rakazo desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
-msgstr "في تطبيق Rakazo لسطح المكتب، افتح الإعدادات ← الحواسيب ← الوصول من الهاتف لمسح رمز QR أو الصق رابط اقتران أدناه."
+msgid "In the Canopy Bots desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
+msgstr "في تطبيق Canopy Bots لسطح المكتب، افتح الإعدادات ← الحواسيب ← الوصول من الهاتف لمسح رمز QR أو الصق رابط اقتران أدناه."
 
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -8116,8 +8116,8 @@ msgid "In use"
 msgstr "قيد الاستخدام"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
-msgid "In your browser, sign in and paste this code when asked. Then return to Rakazo."
-msgstr "في متصفحك، سجّل الدخول والصق هذا الرمز عند طلبه. ثم عد إلى Rakazo."
+msgid "In your browser, sign in and paste this code when asked. Then return to Canopy Bots."
+msgstr "في متصفحك، سجّل الدخول والصق هذا الرمز عند طلبه. ثم عد إلى Canopy Bots."
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Inactive"
@@ -10256,8 +10256,8 @@ msgid "Not in {organizationName}. They'll only see this Space."
 msgstr "ليس في {organizationName}. سيرى هذه المساحة فقط."
 
 #: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not in Rakazo's catalog"
-msgstr "غير موجود في كتالوج Rakazo"
+msgid "Not in Canopy Bots's catalog"
+msgstr "غير موجود في كتالوج Canopy Bots"
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -10285,13 +10285,13 @@ msgid "Not on an HTTPS site"
 msgstr "ليس على موقع HTTPS"
 
 #: apps/web/src/pages/plugins/source-form.tsx
-msgid "Not reviewed by Rakazo. Only add it if you trust this address."
-msgstr "لم يراجعه Rakazo. لا تُضفه إلا إذا كنت تثق بهذا العنوان."
+msgid "Not reviewed by Canopy Bots. Only add it if you trust this address."
+msgstr "لم يراجعه Canopy Bots. لا تُضفه إلا إذا كنت تثق بهذا العنوان."
 
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
-msgid "Not reviewed by Rakazo. Review the source before adding."
-msgstr "لم يراجعها Rakazo. راجع المصدر قبل الإضافة."
+msgid "Not reviewed by Canopy Bots. Review the source before adding."
+msgstr "لم يراجعها Canopy Bots. راجع المصدر قبل الإضافة."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -10317,12 +10317,12 @@ msgstr "لم تُرسل. انقر لإعادة المحاولة"
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not supported in Rakazo"
-msgstr "غير مدعوم في Rakazo"
+msgid "Not supported in Canopy Bots"
+msgstr "غير مدعوم في Canopy Bots"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
-msgid "Not used by Rakazo"
-msgstr "لا يستخدمه Rakazo"
+msgid "Not used by Canopy Bots"
+msgstr "لا يستخدمه Canopy Bots"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -10495,8 +10495,8 @@ msgid "Only enter a code {host} sent you."
 msgstr "لا تُدخل إلا رمزًا أرسله إليك {host}."
 
 #: apps/mobile/app/pair.tsx
-msgid "Only for Rakazo running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "فقط لـ Rakazo الذي يعمل محليًا على حاسوبك. إذا كنت تستخدم خادمًا، فأدخل عنوانه في الشاشة السابقة بدلًا من ذلك."
+msgid "Only for Canopy Bots running locally on your computer. If you use a server, enter its address on the previous screen instead."
+msgstr "فقط لـ Canopy Bots الذي يعمل محليًا على حاسوبك. إذا كنت تستخدم خادمًا، فأدخل عنوانه في الشاشة السابقة بدلًا من ذلك."
 
 #: apps/mobile/components/routines/routine-email-trigger.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -10654,8 +10654,8 @@ msgstr "فتح الصورة {0} من {1}"
 #: apps/web/src/pages/auth/JoinOrganization.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
-msgid "Open Rakazo"
-msgstr "فتح Rakazo"
+msgid "Open Canopy Bots"
+msgstr "فتح Canopy Bots"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Open settings"
@@ -11581,27 +11581,27 @@ msgstr "الاقتباسات"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Rakazo"
-msgstr "Rakazo"
+msgid "Canopy Bots"
+msgstr "Canopy Bots"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
-msgid "Rakazo credits"
-msgstr "رصيد Rakazo"
+msgid "Canopy Bots credits"
+msgstr "رصيد Canopy Bots"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "Rakazo مجاني للاستضافة الذاتية. إذا أردت دعمه، يمكن للمشتركين مراسلة support@rakazo.com للحصول على المساعدة."
+msgid "Canopy Bots is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
+msgstr "Canopy Bots مجاني للاستضافة الذاتية. إذا أردت دعمه، يمكن للمشتركين مراسلة support@rakazo.com للحصول على المساعدة."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for Rakazo."
-msgstr "المعرّف rakazo-shared والمعرّفات التي تبدأ بـ bot- محجوزة لـ Rakazo."
+msgid "rakazo-shared and IDs starting with bot- are reserved for Canopy Bots."
+msgstr "المعرّف rakazo-shared والمعرّفات التي تبدأ بـ bot- محجوزة لـ Canopy Bots."
 
 #: apps/mobile/app/(settings)/account.tsx
-msgid "Rate Rakazo"
-msgstr "قيّم Rakazo"
+msgid "Rate Canopy Bots"
+msgstr "قيّم Canopy Bots"
 
 #. placeholder {0}: number.format(rating)
 #: apps/mobile/components/thread/products-block.tsx
@@ -11679,8 +11679,8 @@ msgid "Recall from banks"
 msgstr "الاسترجاع من المستودعات"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "Recall from this peer; save to Rakazo’s own peers."
-msgstr "الاسترجاع من هذا النظير؛ الحفظ في نظراء Rakazo الخاصين."
+msgid "Recall from this peer; save to Canopy Bots’s own peers."
+msgstr "الاسترجاع من هذا النظير؛ الحفظ في نظراء Canopy Bots الخاصين."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -12502,8 +12502,8 @@ msgstr "العودة إلى صندوق الوارد"
 
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
-msgid "Return to Rakazo"
-msgstr "العودة إلى Rakazo"
+msgid "Return to Canopy Bots"
+msgstr "العودة إلى Canopy Bots"
 
 #. placeholder {0}: bot.name
 #. placeholder {0}: row.name
@@ -13324,8 +13324,8 @@ msgid "Set on its server."
 msgstr "يُضبط في خادمه."
 
 #: apps/web/src/pages/auth/Auth.tsx
-msgid "Set up Rakazo"
-msgstr "إعداد Rakazo"
+msgid "Set up Canopy Bots"
+msgstr "إعداد Canopy Bots"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -13657,8 +13657,8 @@ msgstr "تسجيل الدخول إلى {0} مرة أخرى"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
-msgid "Sign in to Rakazo"
-msgstr "تسجيل الدخول إلى Rakazo"
+msgid "Sign in to Canopy Bots"
+msgstr "تسجيل الدخول إلى Canopy Bots"
 
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Sign in to the desktop app on a computer to let your bots use it."
@@ -13697,8 +13697,8 @@ msgid "Sign up"
 msgstr "إنشاء حساب"
 
 #: apps/mobile/app/sign-in.tsx
-msgid "Sign up for Rakazo"
-msgstr "إنشاء حساب في Rakazo"
+msgid "Sign up for Canopy Bots"
+msgstr "إنشاء حساب في Canopy Bots"
 
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Sign-in button label"
@@ -14092,8 +14092,8 @@ msgid "Start the connection from your MCP client."
 msgstr "ابدأ الاتصال من عميل MCP لديك."
 
 #: apps/mobile/app/paywall.tsx
-msgid "Start using Rakazo"
-msgstr "ابدأ استخدام Rakazo"
+msgid "Start using Canopy Bots"
+msgstr "ابدأ استخدام Canopy Bots"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14283,8 +14283,8 @@ msgstr "ادعم مقابل 25$ / شهر"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Support Rakazo"
-msgstr "ادعم Rakazo"
+msgid "Support Canopy Bots"
+msgstr "ادعم Canopy Bots"
 
 #: apps/mobile/app/(settings)/model-settings.tsx
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
@@ -14443,12 +14443,12 @@ msgid "Test connection"
 msgstr "اختبار الاتصال"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
-msgstr "شكرًا لكونك من أوائل المستخدمين. تشغيل Rakazo في السحابة له تكاليف حقيقية، لذا أصبح الآن مدفوعًا. ولا يزال مجانيًا إذا <0>استضفته ذاتيًا</0>."
+msgid "Thanks for being an early user. Running Canopy Bots in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
+msgstr "شكرًا لكونك من أوائل المستخدمين. تشغيل Canopy Bots في السحابة له تكاليف حقيقية، لذا أصبح الآن مدفوعًا. ولا يزال مجانيًا إذا <0>استضفته ذاتيًا</0>."
 
 #: apps/mobile/app/paywall.tsx
-msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host."
-msgstr "شكرًا لكونك من أوائل المستخدمين. تشغيل Rakazo في السحابة له تكاليف حقيقية، لذا أصبح الآن مدفوعًا. ولا يزال مجانيًا إذا استضفته ذاتيًا."
+msgid "Thanks for being an early user. Running Canopy Bots in the cloud has real costs, so it's now paid. It's still free if you self-host."
+msgstr "شكرًا لكونك من أوائل المستخدمين. تشغيل Canopy Bots في السحابة له تكاليف حقيقية، لذا أصبح الآن مدفوعًا. ولا يزال مجانيًا إذا استضفته ذاتيًا."
 
 #: apps/mobile/components/bots/bot-email.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
@@ -14456,16 +14456,16 @@ msgid "That address isn't available"
 msgstr "هذا العنوان غير متاح"
 
 #: apps/mobile/app/pair.tsx
-msgid "That doesn’t look like a Rakazo pairing link."
-msgstr "لا يبدو هذا رابط اقتران لـ Rakazo."
+msgid "That doesn’t look like a Canopy Bots pairing link."
+msgstr "لا يبدو هذا رابط اقتران لـ Canopy Bots."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That doesn’t look like a URL"
 msgstr "لا يبدو هذا عنوان URL"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "That isn't a bot export from Rakazo."
-msgstr "هذا ليس ملف تصدير بوت من Rakazo."
+msgid "That isn't a bot export from Canopy Bots."
+msgstr "هذا ليس ملف تصدير بوت من Canopy Bots."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 msgid "That isn't a Grok Bot export. Choose the .zip or paste the Bot's whole reply."
@@ -14476,8 +14476,8 @@ msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "هذا ليس ملف تصدير Grok Bot. الصق رد البوت بالكامل."
 
 #: apps/mobile/lib/api/endpoint.ts
-msgid "That URL did not look like a Rakazo server"
-msgstr "لا يبدو أن عنوان URL هذا لخادم Rakazo"
+msgid "That URL did not look like a Canopy Bots server"
+msgstr "لا يبدو أن عنوان URL هذا لخادم Canopy Bots"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -14657,8 +14657,8 @@ msgstr "انتهت صلاحية رمز تسجيل الدخول أو أُلغي. 
 
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
-msgid "The transcript will be removed from Rakazo."
-msgstr "ستتم إزالة النص المكتوب من Rakazo."
+msgid "The transcript will be removed from Canopy Bots."
+msgstr "ستتم إزالة النص المكتوب من Canopy Bots."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14851,8 +14851,8 @@ msgstr "هذا البريد الإلكتروني مرتبط بحساب بالف�
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "This export is newer than Rakazo can read. Update Rakazo and try again."
-msgstr "ملف التصدير هذا أحدث مما يستطيع Rakazo قراءته. حدّث Rakazo وحاول مرة أخرى."
+msgid "This export is newer than Canopy Bots can read. Update Canopy Bots and try again."
+msgstr "ملف التصدير هذا أحدث مما يستطيع Canopy Bots قراءته. حدّث Canopy Bots وحاول مرة أخرى."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
@@ -15049,8 +15049,8 @@ msgid "This server did not request browser authorization."
 msgstr "لم يطلب هذا الخادم تفويضًا عبر المتصفح."
 
 #: apps/web/src/pages/routines/routine-editor/mcp-event-fields.tsx
-msgid "This server has no events Rakazo can watch"
-msgstr "لا يحتوي هذا الخادم على أحداث يمكن لـ Rakazo مراقبتها"
+msgid "This server has no events Canopy Bots can watch"
+msgstr "لا يحتوي هذا الخادم على أحداث يمكن لـ Canopy Bots مراقبتها"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "This server is already connected. Disconnect it first to authorize again."
@@ -15081,8 +15081,8 @@ msgstr "لهذه المساحة خزنتها الخاصة. تحفظ بوتاته
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
-msgid "This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider."
-msgstr "تسجيل الدخول بالاشتراك هذا غير متاح في Rakazo بعد. استخدم بيانات اعتماد النشر أو اختر مزوّدًا آخر."
+msgid "This subscription sign-in is not available in Canopy Bots yet. Use a deployment credential or choose another provider."
+msgstr "تسجيل الدخول بالاشتراك هذا غير متاح في Canopy Bots بعد. استخدم بيانات اعتماد النشر أو اختر مزوّدًا آخر."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
@@ -15639,8 +15639,8 @@ msgid "Update progress"
 msgstr "تقدم التحديث"
 
 #: apps/web/src/lib/integrations/meeting-calendar-connect.ts
-msgid "Update Rakazo to connect your calendar from the desktop app."
-msgstr "حدّث Rakazo لربط تقويمك من تطبيق سطح المكتب."
+msgid "Update Canopy Bots to connect your calendar from the desktop app."
+msgstr "حدّث Canopy Bots لربط تقويمك من تطبيق سطح المكتب."
 
 #: apps/mobile/lib/api/client-update.ts
 #: apps/web/src/lib/platform/client-update.ts
@@ -15825,8 +15825,8 @@ msgstr "استخدم الإدخال المحمي لكلمات المرور."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "Use Rakazo credits"
-msgstr "استخدام رصيد Rakazo"
+msgid "Use Canopy Bots credits"
+msgstr "استخدام رصيد Canopy Bots"
 
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Use space default"
@@ -16133,8 +16133,8 @@ msgstr "مرحبًا بعودتك"
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Welcome to Rakazo"
-msgstr "مرحبًا بك في Rakazo"
+msgid "Welcome to Canopy Bots"
+msgstr "مرحبًا بك في Canopy Bots"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
@@ -16146,8 +16146,8 @@ msgstr "ما الذي يمكن لهذه المساحة استخدامه؟"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "What do you most want Rakazo to help with?"
-msgstr "ما أكثر ما تريد أن يساعدك فيه Rakazo؟"
+msgid "What do you most want Canopy Bots to help with?"
+msgstr "ما أكثر ما تريد أن يساعدك فيه Canopy Bots؟"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "What do you want me on first?"

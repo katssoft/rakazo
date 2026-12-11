@@ -85,7 +85,7 @@ async function readServer(
         params: {
           protocolVersion: "2025-06-18",
           capabilities: {},
-          clientInfo: { name: "Rakazo", version: "1" },
+          clientInfo: { name: "Canopy Bots", version: "1" },
         },
       }),
     },

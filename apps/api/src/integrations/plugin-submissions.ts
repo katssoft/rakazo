@@ -54,7 +54,7 @@ import { assertMcpRemoteEndpoint } from "./mcp-servers.js";
 import { rethrowUnlessPluginSourceFailed } from "./plugin-installs.js";
 import { pluginShareBadges, renderPluginShareImage } from "./plugin-share-image.js";
 
-const PLUGIN_REGISTRY = "Rakazo";
+const PLUGIN_REGISTRY = "Canopy Bots";
 const MAX_BODY_BYTES = 32 * 1024;
 const HOUR_MS = 60 * 60_000;
 const EMAIL_WINDOW_MS = 24 * HOUR_MS;
@@ -590,7 +590,7 @@ export function pluginSubmissionRoutes(
   app.get(pluginSharePath(":id"), async (c) => {
     const plugin = await sharedPlugin(c.req.param("id"));
     if (!plugin) return c.notFound();
-    const title = escapeHtml(`${plugin.name} is now on Rakazo`);
+    const title = escapeHtml(`${plugin.name} is now on Canopy Bots`);
     const url = escapeHtml(new URL(pluginSharePath(plugin.id), deps.env.webOrigin).href);
     const image = escapeHtml(new URL(pluginShareImagePath(plugin.id), deps.env.webOrigin).href);
     const directory = escapeHtml(INTEGRATIONS_DIRECTORY_URL);

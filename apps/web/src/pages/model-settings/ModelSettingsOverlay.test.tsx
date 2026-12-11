@@ -2102,7 +2102,7 @@ it("probes, verifies, and connects a personal local CLI provider without asking 
       providerName: "Gemini (Antigravity CLI)",
       id: "antigravity-cli",
       label: "Gemini (Antigravity CLI)",
-      billing: "Uses your local Antigravity CLI sign-in and Google plan. Rakazo does not pay.",
+      billing: "Uses your local Antigravity CLI sign-in and Google plan. Canopy Bots does not pay.",
       auth: "cli",
       authHint: "Gemini plan (local CLI)",
       subscription: true,

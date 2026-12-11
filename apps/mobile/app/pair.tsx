@@ -73,7 +73,7 @@ export default function PairScreen() {
         ? t`Public servers need https://. HTTP only works on your local network.`
         : parsed.reason === "invalid-code"
           ? t`This pairing code is invalid. Create a new one on your computer.`
-          : t`That doesn’t look like a Rakazo pairing link.`
+          : t`That doesn’t look like a Canopy Bots pairing link.`
       : null;
 
   const connect = useSave({
@@ -135,10 +135,10 @@ export default function PairScreen() {
             <>
               <View style={{ gap: 8 }}>
                 <Text style={{ color: tokens.mutedForeground, fontSize: 14, lineHeight: 20 }}>
-                  {t`Only for Rakazo running locally on your computer. If you use a server, enter its address on the previous screen instead.`}
+                  {t`Only for Canopy Bots running locally on your computer. If you use a server, enter its address on the previous screen instead.`}
                 </Text>
                 <Text style={{ color: tokens.mutedForeground, fontSize: 14, lineHeight: 20 }}>
-                  {t`In the Rakazo desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below.`}
+                  {t`In the Canopy Bots desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below.`}
                 </Text>
               </View>
               <TextInput
