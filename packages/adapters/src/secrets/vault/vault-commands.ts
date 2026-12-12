@@ -61,6 +61,21 @@ async function readCommandVariables(
   );
 }
 
+/**
+ * Company-wide keys the server operator sets once (Railway variables) for every bot's shell.
+ * A bot's own vault variable with the same name wins. Values are redacted like vault values.
+ */
+export const SHARED_BOT_VARIABLES = ["TYPESAFE_API_KEY"] as const;
+
+function sharedBotVariables(env: NodeJS.ProcessEnv = process.env): Record<string, string> {
+  const shared: Record<string, string> = {};
+  for (const name of SHARED_BOT_VARIABLES) {
+    const value = env[name]?.trim();
+    if (value && !value.includes("\0")) shared[name] = value;
+  }
+  return shared;
+}
+
 /** What a command gets: its variables, and the items they came from, without their values. */
 function commandEnvironment(
   variables: { item: VaultItemUse; variable: string; value?: string }[],
@@ -115,16 +130,23 @@ export async function loadCommandVariables(
     rows.filter((row) => !read.has(`${row.id}\0${row.ciphertext}`)),
     keyOutage,
   );
+  const own = commandEnvironment(exported, unsetVariables);
+  const shared = sharedBotVariables();
+  for (const name of Object.keys(shared)) unsetVariables?.delete(name);
   return {
-    ...commandEnvironment(exported, unsetVariables),
+    env: { ...shared, ...own.env },
+    used: own.used,
     // Encoded forms too, as secret_request does, so an accidental `base64` or URL-encoding of a
     // value is still redacted from command output.
     // Every value, not one per variable: an item's old and new value share its variable.
     redactions: [
       ...new Set(
-        [...exported, ...others].flatMap(({ value }) =>
-          value && !value.includes("\0") ? commandRedactionForms(value) : [],
-        ),
+        [
+          ...[...exported, ...others].flatMap(({ value }) =>
+            value && !value.includes("\0") ? commandRedactionForms(value) : [],
+          ),
+          ...Object.values(shared).flatMap((value) => commandRedactionForms(value)),
+        ],
       ),
     ],
   };

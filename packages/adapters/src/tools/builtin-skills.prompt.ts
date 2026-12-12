@@ -1,4 +1,5 @@
 import { buildSkillMd } from "@rakazo/core";
+import { TYPESAFE_SKILL_BODY } from "./typesafe-skill.prompt.js";
 
 const RAKAZO_DOCS: ReadonlyArray<readonly [topics: string, url: string]> = [
   ["Getting started, first bot, what Canopy Bots does", "https://rakazo.com/docs.md"],
@@ -55,6 +56,11 @@ const SKILLS: Array<{ name: string; description: string; body: string }> = [
 Ask one question at a time.
 
 If a question can be answered by exploring the codebase or available context, explore it instead of asking.`,
+  },
+  {
+    name: "TypeSafe",
+    description: "Ask Jev cheap yes/no, choice or score questions about text or images.",
+    body: TYPESAFE_SKILL_BODY,
   },
 ];
 
