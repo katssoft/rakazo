@@ -62,11 +62,12 @@ const SCREEN_PORT = 6080;
 const RAILWAY_API = "https://backboard.railway.com/graphql/v2";
 const MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
 /**
- * Railway's exec server closes the connection (1009) on any WebSocket message over 32 KiB, and the
- * command line travels in one message. A longer command is uploaded in pieces first.
+ * Railway's exec server closes the connection (1009, "read limited at 32769 bytes") when a command
+ * is too long, and it fails well below 32 KiB of our own message (a 27 KB screen command fails,
+ * a 7 KB one runs). A longer command is uploaded in base64 pieces first.
  */
-const INLINE_MESSAGE_BYTES = 28 * 1024;
-const COMMAND_PIECE_CHARS = 16 * 1024;
+const INLINE_MESSAGE_BYTES = 8 * 1024;
+const COMMAND_PIECE_CHARS = 12 * 1024;
 const GONE_STATUSES = new Set<SandboxStatus>(["DESTROYED", "DESTROYING", "FAILED"]);
 // The SDK waits five minutes for RUNNING; a record still creating well past that is stuck.
 const CREATING_STALE_MS = 10 * 60_000;
@@ -79,6 +80,8 @@ export interface RailwaySandboxOptions {
   maxWorkspaceFileBytes?: string;
   region?: string;
   unreferencedMachines?: UnreferencedMachineRecords;
+  /** Longest exec message sent in one piece; longer commands are uploaded first. */
+  inlineCommandBytes?: number;
 }
 
 export class RailwaySandboxProvider extends LinuxDesktopSandbox implements SandboxProvider {
@@ -116,15 +119,19 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
 
   private readonly region: string | undefined;
 
+  private readonly inlineCommandBytes: number;
+
   private readonly machines: UnreferencedMachineRecords | undefined;
 
   constructor({
     maxWorkspaceFileBytes,
     region,
     unreferencedMachines,
+    inlineCommandBytes = INLINE_MESSAGE_BYTES,
     ...options
   }: RailwaySandboxOptions) {
     super();
+    this.inlineCommandBytes = inlineCommandBytes;
     this.machines = unreferencedMachines;
     this.maxWorkspaceFileBytes = z.coerce
       .number()
@@ -288,6 +295,7 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
       const result = await execCommand(
         sandbox,
         sandboxCommandArgv(request).map(shellQuote).join(" "),
+        this.inlineCommandBytes,
         {
           cwd: workspaceCwd(WORKSPACE, request.cwd),
           env: { ...COMPUTER_CACHE_ENV, ...request.env },
@@ -548,7 +556,7 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
     env: Record<string, string> = {},
   ) {
     const sandbox = await this.connect(computer, context);
-    return execCommand(sandbox, `bash -c ${shellQuote(command)}`, {
+    return execCommand(sandbox, `bash -c ${shellQuote(command)}`, this.inlineCommandBytes, {
       env: { ...COMPUTER_CACHE_ENV, ...env },
       timeoutSec: timeoutMs / 1_000,
       maxOutputBytes: MAX_RESPONSE_BYTES,
@@ -587,9 +595,14 @@ function railwayIdleTimeoutMinutes() {
 type ExecOptions = NonNullable<Parameters<Sandbox["exec"]>[1]>;
 
 /** Runs a command, uploading a long one in pieces so each message fits Railway's limit. */
-export async function execCommand(sandbox: Sandbox, command: string, options: ExecOptions) {
+export async function execCommand(
+  sandbox: Sandbox,
+  command: string,
+  inlineBytes: number,
+  options: ExecOptions,
+) {
   const message = JSON.stringify({ command, cwd: options.cwd, env: options.env });
-  if (Buffer.byteLength(message) <= INLINE_MESSAGE_BYTES) return sandbox.exec(command, options);
+  if (Buffer.byteLength(message) <= inlineBytes) return sandbox.exec(command, options);
   const file = `/tmp/rakazo-command-${randomUUID()}`;
   const encoded = Buffer.from(command).toString("base64");
   for (let offset = 0; offset < encoded.length; offset += COMMAND_PIECE_CHARS) {

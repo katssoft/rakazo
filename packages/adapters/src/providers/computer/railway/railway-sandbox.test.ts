@@ -53,7 +53,12 @@ const computer: ComputerRef = {
   kind: "railway",
   botId: "bot",
 };
-const provider = new RailwaySandboxProvider({ token: "test", environmentId: "environment" });
+// Large commands go out whole here so tests can read them; railway-exec-command.test.ts covers pieces.
+const provider = new RailwaySandboxProvider({
+  token: "test",
+  environmentId: "environment",
+  inlineCommandBytes: 1024 * 1024,
+});
 const sandbox = {
   id: "sandbox",
   domains: [{ port: 6080, domain: "screen-test.up.railway.app" }],
