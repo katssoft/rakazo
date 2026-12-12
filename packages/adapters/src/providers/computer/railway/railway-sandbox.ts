@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import type {
   AdapterContext,
@@ -60,6 +61,12 @@ const WORKSPACE = "/home/rakazo";
 const SCREEN_PORT = 6080;
 const RAILWAY_API = "https://backboard.railway.com/graphql/v2";
 const MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
+/**
+ * Railway's exec server closes the connection (1009) on any WebSocket message over 32 KiB, and the
+ * command line travels in one message. A longer command is uploaded in pieces first.
+ */
+const INLINE_MESSAGE_BYTES = 28 * 1024;
+const COMMAND_PIECE_CHARS = 16 * 1024;
 const GONE_STATUSES = new Set<SandboxStatus>(["DESTROYED", "DESTROYING", "FAILED"]);
 // The SDK waits five minutes for RUNNING; a record still creating well past that is stuck.
 const CREATING_STALE_MS = 10 * 60_000;
@@ -278,13 +285,17 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
     const request = onBotScreen(requested, context, DISPLAY_START);
     try {
       const sandbox = await this.connect(computer, context);
-      const result = await sandbox.exec(sandboxCommandArgv(request).map(shellQuote).join(" "), {
-        cwd: workspaceCwd(WORKSPACE, request.cwd),
-        env: { ...COMPUTER_CACHE_ENV, ...request.env },
-        timeoutSec: boundedSandboxCommandTimeoutMs(request.timeoutMs) / 1_000,
-        maxOutputBytes: MAX_RESPONSE_BYTES,
-        signal: context.signal,
-      });
+      const result = await execCommand(
+        sandbox,
+        sandboxCommandArgv(request).map(shellQuote).join(" "),
+        {
+          cwd: workspaceCwd(WORKSPACE, request.cwd),
+          env: { ...COMPUTER_CACHE_ENV, ...request.env },
+          timeoutSec: boundedSandboxCommandTimeoutMs(request.timeoutMs) / 1_000,
+          maxOutputBytes: MAX_RESPONSE_BYTES,
+          signal: context.signal,
+        },
+      );
       if (result.truncated)
         throw new Error(`Railway command output exceeds ${MAX_RESPONSE_BYTES} bytes`);
       if (result.stdout) yield { type: "stdout", data: result.stdout };
@@ -537,7 +548,7 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
     env: Record<string, string> = {},
   ) {
     const sandbox = await this.connect(computer, context);
-    return sandbox.exec(`bash -c ${shellQuote(command)}`, {
+    return execCommand(sandbox, `bash -c ${shellQuote(command)}`, {
       env: { ...COMPUTER_CACHE_ENV, ...env },
       timeoutSec: timeoutMs / 1_000,
       maxOutputBytes: MAX_RESPONSE_BYTES,
@@ -571,6 +582,30 @@ function railwayIdleTimeoutMinutes() {
   if (!computerIdleSleepEnabled()) return 0;
   const minutes = Math.ceil((sandboxIdleMs() * 1.5) / 60_000);
   return minutes <= MAX_IDLE_TIMEOUT_MINUTES ? minutes : 0;
+}
+
+type ExecOptions = NonNullable<Parameters<Sandbox["exec"]>[1]>;
+
+/** Runs a command, uploading a long one in pieces so each message fits Railway's limit. */
+export async function execCommand(sandbox: Sandbox, command: string, options: ExecOptions) {
+  const message = JSON.stringify({ command, cwd: options.cwd, env: options.env });
+  if (Buffer.byteLength(message) <= INLINE_MESSAGE_BYTES) return sandbox.exec(command, options);
+  const file = `/tmp/rakazo-command-${randomUUID()}`;
+  const encoded = Buffer.from(command).toString("base64");
+  for (let offset = 0; offset < encoded.length; offset += COMMAND_PIECE_CHARS) {
+    const piece = await sandbox.exec(
+      `printf %s ${encoded.slice(offset, offset + COMMAND_PIECE_CHARS)} >>${file}.b64`,
+      { timeoutSec: 30, signal: options.signal },
+    );
+    if (piece.exitCode !== 0 || piece.timedOut) {
+      await sandbox.exec(`rm -f -- ${file}.b64`, { timeoutSec: 30 }).catch(() => undefined);
+      throw new Error("could not send the command to the Railway computer");
+    }
+  }
+  return sandbox.exec(
+    `base64 -d ${file}.b64 >${file}.sh; rm -f -- ${file}.b64; bash ${file}.sh </dev/null; s=$?; rm -f -- ${file}.sh; exit $s`,
+    options,
+  );
 }
 
 let railwayModule: Promise<typeof Railway> | undefined;
