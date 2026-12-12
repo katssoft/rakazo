@@ -12,7 +12,7 @@ function localSandbox() {
         JSON.stringify({ type: "init_exec", data: { command, ...options } }),
       );
       messages.push(size);
-      if (size > 32 * 1024) throw new Error("code 1009: read limited at 32769 bytes");
+      if (size > 17 * 1024) throw new Error("code 1009: read limited at 32769 bytes");
       try {
         const stdout = execFileSync("bash", ["-c", command], {
           encoding: "utf8",
@@ -37,7 +37,7 @@ function localSandbox() {
 describe("execCommand", () => {
   it("sends a short command as it is", async () => {
     const { sandbox, messages } = localSandbox();
-    const result = await execCommand(sandbox, "echo hi", {});
+    const result = await execCommand(sandbox, "echo hi", 8 * 1024, {});
     expect(result.stdout).toBe("hi\n");
     expect(messages).toHaveLength(1);
   });
@@ -46,10 +46,10 @@ describe("execCommand", () => {
     const { sandbox, messages } = localSandbox();
     const filler = "# x'\"\n".repeat(8_000);
     const command = `${filler}bash -c 'printf "%s\\n" "it ran"; exit 3'`;
-    const result = await execCommand(sandbox, command, {});
+    const result = await execCommand(sandbox, command, 8 * 1024, {});
     expect(result.stdout).toBe("it ran\n");
     expect(result.exitCode).toBe(3);
-    expect(Math.max(...messages)).toBeLessThanOrEqual(32 * 1024);
+    expect(Math.max(...messages)).toBeLessThanOrEqual(17 * 1024);
     expect(messages.length).toBeGreaterThan(2);
   });
 });
