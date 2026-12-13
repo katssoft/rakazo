@@ -21,7 +21,7 @@ import { anySignal, cancelResponseBody, parseRetryAfter } from "@rakazo/core";
 import { COMPUTER_CACHE_ENV } from "@rakazo/core/node/desktop-runtime";
 import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
 import type * as Railway from "railway";
-import type { ConnectOptions, Sandbox, SandboxStatus } from "railway";
+import type { ConnectOptions, Sandbox, SandboxStatus, SandboxTemplate } from "railway";
 import WebSocket from "ws";
 import { z } from "zod";
 import { computerIdleSleepEnabled, sandboxIdleMs } from "../../../computers/computer-idle.js";
@@ -82,6 +82,11 @@ export interface RailwaySandboxOptions {
   unreferencedMachines?: UnreferencedMachineRecords;
   /** Longest exec message sent in one piece; longer commands are uploaded first. */
   inlineCommandBytes?: number;
+  /**
+   * Boot computers from a Railway template with the desktop tools and Chrome already installed,
+   * so a wake does not reinstall them (minutes) on a bare sandbox.
+   */
+  desktopTemplate?: boolean;
 }
 
 export class RailwaySandboxProvider extends LinuxDesktopSandbox implements SandboxProvider {
@@ -121,6 +126,13 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
 
   private readonly inlineCommandBytes: number;
 
+  private readonly desktopTemplate: boolean;
+
+  /** The built desktop template, once ready; undefined while building or after it failed. */
+  private builtTemplate: SandboxTemplate | undefined;
+
+  private templateBuild: Promise<void> | undefined;
+
   private readonly machines: UnreferencedMachineRecords | undefined;
 
   constructor({
@@ -128,9 +140,11 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
     region,
     unreferencedMachines,
     inlineCommandBytes = INLINE_MESSAGE_BYTES,
+    desktopTemplate = false,
     ...options
   }: RailwaySandboxOptions) {
     super();
+    this.desktopTemplate = desktopTemplate;
     this.inlineCommandBytes = inlineCommandBytes;
     this.machines = unreferencedMachines;
     this.maxWorkspaceFileBytes = z.coerce
@@ -200,8 +214,9 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
     }
     let sandbox: Sandbox;
     let createdId: string | undefined;
+    const template = this.readyTemplate(railway);
     const create = (idleTimeoutMinutes?: number) =>
-      railway.Sandbox.create({
+      createSandbox(railway, template, {
         ...this.options,
         fetch: async (input, init) => {
           // Finish the bounded request so cancellation cannot hide a created sandbox's ID.
@@ -531,6 +546,32 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
     );
   }
 
+  /**
+   * The desktop template when it is built. The first call starts the build in the background and
+   * boots bare sandboxes until it is ready; a failed build is retried by a later call.
+   */
+  private readyTemplate(railway: typeof Railway): SandboxTemplate | undefined {
+    if (!this.desktopTemplate) return undefined;
+    if (this.builtTemplate) return this.builtTemplate;
+    this.templateBuild ??= railway.Sandbox.template()
+      .run(`bash -c ${shellQuote(DESKTOP_TEMPLATE_SETUP)}`)
+      .build({ ...this.options, ...(this.region && { region: this.region }) })
+      .then((built) => {
+        this.builtTemplate = built;
+      })
+      .catch((error: unknown) => {
+        // biome-ignore lint/suspicious/noConsole: Operators need to know wakes stay slow.
+        console.warn(
+          "[railway] could not build the desktop template; computers install their tools on wake",
+          error,
+        );
+      })
+      .finally(() => {
+        this.templateBuild = undefined;
+      });
+    return undefined;
+  }
+
   private async connect(computer: ComputerRef, context: AdapterContext) {
     const sandbox = await this.lookup(computer, context);
     return usable(await loadRailway(), sandbox);
@@ -593,6 +634,18 @@ function railwayIdleTimeoutMinutes() {
 }
 
 type ExecOptions = NonNullable<Parameters<Sandbox["exec"]>[1]>;
+type CreateOptions = Exclude<
+  Parameters<typeof Sandbox.create>[0],
+  string | SandboxTemplate | Sandbox | undefined
+>;
+
+function createSandbox(
+  railway: typeof Railway,
+  template: SandboxTemplate | undefined,
+  options: CreateOptions,
+) {
+  return template ? railway.Sandbox.create(template, options) : railway.Sandbox.create(options);
+}
 
 /** Runs a command, uploading a long one in pieces so each message fits Railway's limit. */
 export async function execCommand(
@@ -793,6 +846,9 @@ function railwayErrorCode(error: unknown) {
     return "LIMIT_EXCEEDED";
   return extensions?.code ?? "REQUEST_FAILED";
 }
+
+/** What the desktop template installs ahead of time; the same steps no-op on a template boot. */
+const DESKTOP_TEMPLATE_SETUP = [PREPARE_LINUX_DESKTOP, INSTALL_LINUX_BROWSER].join("\n");
 
 const PREPARE_RAILWAY_DESKTOP = [
   "set -eu",
