@@ -179,6 +179,7 @@ export function startCall(call: {
   autoLanguage?: boolean;
   /** The bot called and the user picked up: no ringing, and the bot speaks first. */
   answered?: { callId: string; opening: string };
+  opening?: string;
   /** The chat the call was placed from; a turn after the bot moves this person elsewhere ends it. */
   threadId?: string;
   /** A voice chat opened from the chat starts without a ringback tone. */
@@ -266,7 +267,7 @@ export function startCall(call: {
   const ringing = new AbortController();
   pickup = ringing;
   const ringingCallId = callId;
-  const opening = call.answered?.opening.trim() ?? "";
+  const opening = (call.answered?.opening ?? call.opening ?? "").trim();
   void pickUp(ringing.signal, { ring: !call.answered && !call.quiet }).then(() => {
     if (ringing.signal.aborted || !state || callId !== ringingCallId) return;
     pickup = null;

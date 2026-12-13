@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import type { Bot, VoiceStatus } from "@rakazo/contracts";
 import { setCallMinimized, startCall, useCallSession } from "../../lib/calls/call-session";
 import { ensureVoiceConsent } from "../../lib/calls/voice-consent";
@@ -35,6 +36,7 @@ export function useBotCall({
       botAvatarSet: bot.avatarSet,
       transcribe: voiceStatus ? Boolean(voiceStatus.transcribe) : undefined,
       threadId: bot.threadId,
+      opening: t`Hi, I'm ${bot.name}. What do you need to work on?`,
     });
   }
   /** Returns to the call with this bot when there is one, or starts it. */
