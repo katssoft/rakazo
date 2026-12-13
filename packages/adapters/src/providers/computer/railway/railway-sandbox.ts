@@ -1,5 +1,10 @@
 import { randomUUID } from "node:crypto";
+import { createReadStream, createWriteStream } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import type {
   AdapterContext,
   CommandRequest,
@@ -25,7 +30,8 @@ import type { ConnectOptions, Sandbox, SandboxStatus, SandboxTemplate } from "ra
 import WebSocket from "ws";
 import { z } from "zod";
 import { computerIdleSleepEnabled, sandboxIdleMs } from "../../../computers/computer-idle.js";
-import { batchesOf, writePortableFilesInBatches } from "../../../computers/computer-workspace.js";
+import { batchesOf } from "../../../computers/computer-workspace.js";
+import { encodeTarEntry, TAR_END } from "../../../computers/sandbox/exec-computer.js";
 import {
   deleteUnreferencedMachine,
   recordUnreferencedMachine,
@@ -460,44 +466,37 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
   ) {
     await this.desktops.stopBrowsers(computer, context);
     const sandbox = await this.connect(computer, context);
-    // SDK uploads default to 0644; the private parent also protects interrupted restores.
+    // The private parent also protects interrupted restores.
     const privacy = await sandbox.exec(`chmod 700 -- ${shellQuote(WORKSPACE)}`, {
       timeoutSec: 30,
       signal: context.signal,
     });
     if (privacy.exitCode !== 0 || privacy.timedOut)
       throw new Error("could not protect Railway workspace permissions");
-    const permissions = new Map<number, string[]>([
-      [0o600, []],
-      [0o700, []],
-    ]);
-    await writePortableFilesInBatches(
-      files,
-      4,
-      async (batch) => {
-        // Passing mode makes the SDK open an exec connection for every file.
-        await Promise.all(
-          batch.map((file) => {
-            const target = workspacePath(WORKSPACE, file.path);
-            permissions.get(file.executable ? 0o700 : 0o600)?.push(target);
-            return sandbox.files.write(target, file.content);
-          }),
-        );
-      },
-      context.signal,
-    );
-    for (const [mode, paths] of permissions) {
-      for (let offset = 0; offset < paths.length; offset += 64) {
-        const result = await sandbox.exec(
-          `chmod ${mode.toString(8)} -- ${paths
-            .slice(offset, offset + 64)
-            .map(shellQuote)
-            .join(" ")}`,
-          { timeoutSec: 30, signal: context.signal },
-        );
-        if (result.exitCode !== 0 || result.timedOut)
-          throw new Error("could not restore Railway workspace permissions");
-      }
+    // One upload and one extract: per-file uploads each open a connection, which made a large
+    // home take minutes to restore and woken computers miss Railway's five-minute request limit.
+    const directory = await mkdtemp(path.join(tmpdir(), "rakazo-restore-"));
+    const archive = path.join(directory, "home.tar");
+    const remote = `/tmp/rakazo-restore-${randomUUID()}.tar`;
+    try {
+      await pipeline(
+        Readable.from(workspaceArchive(files, context.signal)),
+        createWriteStream(archive),
+        {
+          signal: context.signal,
+        },
+      );
+      context.signal.throwIfAborted();
+      // A factory lets the SDK retry the upload after a dropped connection.
+      await sandbox.files.write(remote, () => createReadStream(archive));
+      const result = await sandbox.exec(
+        `tar -x -p --no-same-owner -C ${shellQuote(WORKSPACE)} -f ${shellQuote(remote)}; s=$?; rm -f -- ${shellQuote(remote)}; exit $s`,
+        { timeoutSec: RESTORE_EXTRACT_TIMEOUT_SEC, signal: context.signal },
+      );
+      if (result.exitCode !== 0 || result.timedOut)
+        throw new Error(result.stderr || "could not restore Railway workspace files");
+    } finally {
+      await rm(directory, { recursive: true, force: true });
     }
   }
 
@@ -631,6 +630,22 @@ function railwayIdleTimeoutMinutes() {
   if (!computerIdleSleepEnabled()) return 0;
   const minutes = Math.ceil((sandboxIdleMs() * 1.5) / 60_000);
   return minutes <= MAX_IDLE_TIMEOUT_MINUTES ? minutes : 0;
+}
+
+const RESTORE_EXTRACT_TIMEOUT_SEC = 300;
+
+/** The saved home as one tar stream, without the files a save leaves out. */
+async function* workspaceArchive(
+  files: AsyncIterable<PortableFile>,
+  signal: AbortSignal,
+): AsyncIterable<Buffer> {
+  for await (const file of files) {
+    if (shouldSkipPortableWorkspaceFile(file.path)) continue;
+    signal.throwIfAborted();
+    workspacePath(WORKSPACE, file.path);
+    yield* encodeTarEntry(normalizeWorkspacePath(file.path), file.content, file.executable);
+  }
+  yield TAR_END;
 }
 
 type ExecOptions = NonNullable<Parameters<Sandbox["exec"]>[1]>;

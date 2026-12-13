@@ -23,6 +23,7 @@ import {
 } from "railway";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
+import { TarReader } from "../../../computers/sandbox/exec-computer.js";
 import { isSandboxGoneError } from "../../../computers/sandbox/sandbox-errors.js";
 import {
   assertSandboxWorkspaceContract,
@@ -1317,34 +1318,53 @@ describe("Railway computers", () => {
     }
   });
 
-  it("restores binary files and permissions over one connection", async () => {
+  async function uploadedFiles() {
+    const call = sandbox.files.write.mock.calls[0] as unknown[] | undefined;
+    const source = call?.[1] as (() => AsyncIterable<Uint8Array>) | undefined;
+    if (!source) throw new Error("Missing restore upload");
+    const reader = new TarReader(64 * 1024 * 1024);
+    const restored = [];
+    // Read twice: the SDK retries an upload by calling the factory again.
+    for (let pass = 0; pass < 2; pass++) {
+      const chunks = [];
+      for await (const chunk of source()) chunks.push(Buffer.from(chunk));
+      if (pass === 0) restored.push(...reader.push(Buffer.concat(chunks)));
+      else expect(Buffer.concat(chunks).byteLength).toBeGreaterThan(0);
+    }
+    return { path: call?.[0] as string, files: restored };
+  }
+
+  it("restores binary files and permissions with one upload and one extract", async () => {
     const stopBrowsers = vi.spyOn(LinuxDesktop.prototype, "stopBrowsers").mockResolvedValue();
     const content = Uint8Array.from([0, 255, 128]);
+    let upload: Awaited<ReturnType<typeof uploadedFiles>> | undefined;
+    sandbox.files.write.mockImplementation(async () => {
+      upload = await uploadedFiles();
+    });
     try {
       async function* files() {
         yield { path: "bin/tool", content, executable: true };
         yield { path: "note", content, executable: false };
+        yield { path: ".cache/skip-me", content, executable: false };
       }
       await provider.importWorkspace(computer, files(), ctx);
       expect(Sandbox.connect).toHaveBeenCalledTimes(1);
+      expect(sandbox.files.write).toHaveBeenCalledTimes(1);
+      expect(sandbox.exec).toHaveBeenCalledTimes(2);
       expect(sandbox.exec).toHaveBeenNthCalledWith(
         1,
         "chmod 700 -- '/home/rakazo'",
         expect.objectContaining({ signal: ctx.signal }),
       );
-      const protectOrder = sandbox.exec.mock.invocationCallOrder[0];
-      const writeOrder = sandbox.files.write.mock.invocationCallOrder[0];
-      if (protectOrder === undefined || writeOrder === undefined)
-        throw new Error("Missing restore operations");
-      expect(protectOrder).toBeLessThan(writeOrder);
-      expect(sandbox.files.write).toHaveBeenCalledWith("/home/rakazo/bin/tool", content);
-      expect(sandbox.files.write).toHaveBeenCalledWith("/home/rakazo/note", content);
-      expect(sandbox.exec).toHaveBeenCalledWith(
-        "chmod 700 -- '/home/rakazo/bin/tool'",
-        expect.objectContaining({ signal: ctx.signal }),
-      );
-      expect(sandbox.exec).toHaveBeenCalledWith(
-        "chmod 600 -- '/home/rakazo/note'",
+      if (!upload) throw new Error("Missing restore upload");
+      expect(upload.path).toMatch(/^\/tmp\/rakazo-restore-[\w-]+\.tar$/);
+      expect(upload.files).toEqual([
+        { path: "bin/tool", content, executable: true },
+        { path: "note", content },
+      ]);
+      expect(sandbox.exec).toHaveBeenNthCalledWith(
+        2,
+        `tar -x -p --no-same-owner -C '/home/rakazo' -f '${upload.path}'; s=$?; rm -f -- '${upload.path}'; exit $s`,
         expect.objectContaining({ signal: ctx.signal }),
       );
     } finally {
@@ -1352,29 +1372,19 @@ describe("Railway computers", () => {
     }
   });
 
-  it("restores many files without one exec connection per file", async () => {
+  it("fails a restore when the home cannot be protected or extracted", async () => {
     const stopBrowsers = vi.spyOn(LinuxDesktop.prototype, "stopBrowsers").mockResolvedValue();
-    let active = 0;
-    let peak = 0;
-    sandbox.files.write.mockImplementation(async () => {
-      peak = Math.max(peak, ++active);
-      await new Promise<void>((resolve) => queueMicrotask(resolve));
-      active--;
-    });
     async function* files() {
-      for (let index = 0; index < 130; index++)
-        yield { path: `file-${index}`, content: Uint8Array.of(index) };
+      yield { path: "note", content: Uint8Array.of(1) };
     }
     try {
-      await provider.importWorkspace(computer, files(), ctx);
-      expect(sandbox.files.write).toHaveBeenCalledTimes(130);
-      expect(peak).toBe(4);
-      expect(sandbox.exec).toHaveBeenCalledTimes(4);
-      expect(sandbox.files.write.mock.calls.every((call) => call[2] === undefined)).toBe(true);
-      sandbox.files.write.mockClear();
-      sandbox.exec.mockResolvedValue({ exitCode: 1, stdout: "", stderr: "denied" });
+      sandbox.exec.mockResolvedValueOnce({ exitCode: 1, stdout: "", stderr: "denied" });
       await expect(provider.importWorkspace(computer, files(), ctx)).rejects.toThrow("permissions");
       expect(sandbox.files.write).not.toHaveBeenCalled();
+      sandbox.exec
+        .mockResolvedValueOnce({ exitCode: 0, stdout: "", stderr: "" })
+        .mockResolvedValueOnce({ exitCode: 2, stdout: "", stderr: "tar: broken" });
+      await expect(provider.importWorkspace(computer, files(), ctx)).rejects.toThrow("tar: broken");
     } finally {
       stopBrowsers.mockRestore();
     }
@@ -1487,25 +1497,22 @@ describe("Railway computers", () => {
     ).toThrow();
   });
 
-  it("bounds concurrent restore memory while copying every file", async () => {
+  it("restores large homes without keeping every file in memory", async () => {
     const stopBrowsers = vi.spyOn(LinuxDesktop.prototype, "stopBrowsers").mockResolvedValue();
-    const content = new Uint8Array(3 * 1024 * 1024);
-    let activeBytes = 0;
-    let peakBytes = 0;
-    sandbox.files.write.mockImplementation(async (_path: string, bytes: Uint8Array) => {
-      activeBytes += bytes.byteLength;
-      peakBytes = Math.max(peakBytes, activeBytes);
-      await new Promise<void>((resolve) => queueMicrotask(resolve));
-      activeBytes -= bytes.byteLength;
-    });
+    const content = new Uint8Array(3 * 1024 * 1024).fill(7);
+    let uploaded = 0;
+    sandbox.files.write.mockImplementation(
+      async (_path: string, source: () => AsyncIterable<Uint8Array>) => {
+        for await (const chunk of source()) uploaded += chunk.byteLength;
+      },
+    );
     try {
       async function* files() {
         for (let index = 0; index < 20; index++) yield { path: `file-${index}`, content };
       }
       await provider.importWorkspace(computer, files(), ctx);
-      expect(sandbox.files.write).toHaveBeenCalledTimes(20);
-      expect(peakBytes).toBeGreaterThan(content.byteLength);
-      expect(peakBytes).toBeLessThanOrEqual(8 * 1024 * 1024);
+      expect(sandbox.files.write).toHaveBeenCalledTimes(1);
+      expect(uploaded).toBe(20 * (512 + content.byteLength) + 1024);
     } finally {
       stopBrowsers.mockRestore();
     }

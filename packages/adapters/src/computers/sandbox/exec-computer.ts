@@ -586,7 +586,7 @@ function withTimeout(command: string[], timeoutMs: number): string[] {
 const TAR_BLOCK = 512;
 // Exec transports frame each stdin chunk; a whole large file can close the connection.
 const TAR_BODY_CHUNK_BYTES = 256 * 1024;
-const TAR_END = Buffer.alloc(TAR_BLOCK * 2);
+export const TAR_END = Buffer.alloc(TAR_BLOCK * 2);
 
 function tarHeader(name: string, type: string, size: number, mode: number): Buffer {
   const header = Buffer.alloc(TAR_BLOCK);
