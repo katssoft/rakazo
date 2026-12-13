@@ -13,7 +13,7 @@ import {
 import { COMPUTER_RATE_LIMIT_ERROR } from "@rakazo/contracts";
 import { screenDisplayArgv, shellQuote } from "@rakazo/core/node/desktop-runtime";
 import { deferred, flush } from "@rakazo/core/test-async";
-import type { RailwayGraphQLErrorItem, SandboxInfo } from "railway";
+import type { RailwayGraphQLErrorItem, SandboxInfo, SandboxTemplate } from "railway";
 import {
   RailwayGraphQLError,
   Sandbox,
@@ -667,6 +667,39 @@ describe("Railway computers", () => {
     );
     await regional.keepAlive(computer);
     expect(vi.mocked(Sandbox.connect).mock.calls.at(-1)?.[1]).not.toHaveProperty("region");
+  });
+
+  it("boots bare sandboxes until the desktop template is built, then boots from it", async () => {
+    let finish: (template: SandboxTemplate) => void = () => undefined;
+    const built = { built: true } as unknown as SandboxTemplate;
+    const run = vi.fn();
+    const recipe = {
+      run: run.mockImplementation(() => recipe),
+      build: vi.fn(() => new Promise<SandboxTemplate>((resolve) => (finish = resolve))),
+    };
+    const template = vi
+      .spyOn(Sandbox, "template")
+      .mockReturnValue(recipe as unknown as SandboxTemplate);
+    const templated = new RailwaySandboxProvider({
+      token: "test",
+      environmentId: "environment",
+      desktopTemplate: true,
+    });
+    await templated.provision({ botId: "bot", homePath: "/unused" }, ctx);
+    expect(vi.mocked(Sandbox.create).mock.calls[0]?.[0]).toMatchObject({
+      domains: [{ port: 6080 }],
+    });
+    expect(run).toHaveBeenCalledWith(expect.stringContaining("google-chrome"));
+    finish(built);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await templated.provision({ botId: "bot", homePath: "/unused" }, ctx);
+    expect(vi.mocked(Sandbox.create).mock.calls[1]?.[0]).toBe(built);
+    expect((vi.mocked(Sandbox.create).mock.calls[1] as unknown[] | undefined)?.[1]).toMatchObject({
+      networkIsolation: "PRIVATE",
+      domains: [{ port: 6080 }],
+    });
+    expect(template).toHaveBeenCalledOnce();
+    template.mockRestore();
   });
 
   it("destroys a new sandbox if Railway does not confirm PRIVATE networking", async () => {

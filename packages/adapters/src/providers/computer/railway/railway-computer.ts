@@ -40,6 +40,8 @@ export const railwayComputer: ComputerProviderDefinition = {
       maxWorkspaceFileBytes: opts.railwayMaxWorkspaceFileBytes,
       region: opts.railwaySandboxRegion,
       unreferencedMachines: opts.unreferencedMachines,
+      // RAILWAY_DESKTOP_TEMPLATE=off boots bare sandboxes that install their tools on each wake.
+      desktopTemplate: process.env.RAILWAY_DESKTOP_TEMPLATE !== "off",
     });
   },
 };
