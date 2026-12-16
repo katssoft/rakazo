@@ -25,7 +25,7 @@ test("opening and releasing the computer keep a view-only stream; a failed relea
   const chrome = page.getByTestId("computer-chrome");
   const screen = page.getByTitle("Bot screen").last();
   const take = chrome.getByRole("button", { name: "Take control", exact: true });
-  const release = chrome.getByRole("button", { name: "Hand back control", exact: true });
+  const release = chrome.getByRole("button", { name: "I’m done", exact: true });
   // The overlay covers the conversation header, which drags the desktop window.
   await expect(chrome).toHaveCSS("-webkit-app-region", "no-drag");
   const checkViewOnly = async () => {
@@ -112,9 +112,7 @@ test("a person can take control while a Team bot works", async ({ page }, testIn
   await sidePanel.getByTestId("computer-preview-open").click();
   const chrome = page.getByTestId("computer-chrome");
   await chrome.getByRole("button", { name: "Take control", exact: true }).click();
-  await expect(
-    chrome.getByRole("button", { name: "Hand back control", exact: true }),
-  ).toBeVisible();
+  await expect(chrome.getByRole("button", { name: "I’m done", exact: true })).toBeVisible();
   await captureScreenshot(page, testInfo, "48b-take-control-while-busy");
 
   // Closing the computer hands control back.
