@@ -162,3 +162,26 @@ it("offers no screenshot of the user's own machine, which has no screen in the a
   await render("running", vi.fn(), { ownMachine: true });
   expect(container.querySelector('[data-testid="save-screenshot"]')).toBeNull();
 });
+
+it("says in plain words who is in control and what to press", async () => {
+  const status = () => container.querySelector('[data-testid="computer-control-status"]');
+  const buttons = () => [...container.querySelectorAll("button")].map((b) => b.textContent);
+  await render("running", vi.fn(), { hasControl: true });
+  expect(status()?.textContent).toBe("You’re in control");
+  expect(buttons()).toContain("I’m done");
+  await render("running");
+  expect(status()?.textContent).toBe("Ada is in control");
+  expect(buttons()).toContain("Take control");
+  // A computer that is not running has no one to hand control to.
+  await render("stopped");
+  expect(status()).toBeNull();
+});
+
+it("names whose screen it is and offers a labelled Close computer", async () => {
+  await render("running");
+  expect(container.textContent).toContain("Ada’s screen");
+  expect(container.textContent).toContain("On the Team Computer");
+  expect(container.querySelector('[aria-label="Close computer"]')?.textContent).toContain(
+    "Close computer",
+  );
+});
