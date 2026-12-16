@@ -73,6 +73,8 @@ const MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
  * a 7 KB one runs). A longer command is uploaded in base64 pieces first.
  */
 const INLINE_MESSAGE_BYTES = 8 * 1024;
+/** A cached template build answers at once; a new one takes a few minutes. */
+const TEMPLATE_WAIT_MS = 90_000;
 const COMMAND_PIECE_CHARS = 12 * 1024;
 const GONE_STATUSES = new Set<SandboxStatus>(["DESTROYED", "DESTROYING", "FAILED"]);
 // The SDK waits five minutes for RUNNING; a record still creating well past that is stuck.
@@ -93,6 +95,8 @@ export interface RailwaySandboxOptions {
    * so a wake does not reinstall them (minutes) on a bare sandbox.
    */
   desktopTemplate?: boolean;
+  /** How long a wake waits for a desktop template build in progress before booting bare. */
+  templateWaitMs?: number;
 }
 
 export class RailwaySandboxProvider extends LinuxDesktopSandbox implements SandboxProvider {
@@ -139,6 +143,8 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
 
   private templateBuild: Promise<void> | undefined;
 
+  private readonly templateWaitMs: number;
+
   private readonly machines: UnreferencedMachineRecords | undefined;
 
   constructor({
@@ -147,10 +153,12 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
     unreferencedMachines,
     inlineCommandBytes = INLINE_MESSAGE_BYTES,
     desktopTemplate = false,
+    templateWaitMs = TEMPLATE_WAIT_MS,
     ...options
   }: RailwaySandboxOptions) {
     super();
     this.desktopTemplate = desktopTemplate;
+    this.templateWaitMs = templateWaitMs;
     this.inlineCommandBytes = inlineCommandBytes;
     this.machines = unreferencedMachines;
     this.maxWorkspaceFileBytes = z.coerce
@@ -220,7 +228,8 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
     }
     let sandbox: Sandbox;
     let createdId: string | undefined;
-    const template = this.readyTemplate(railway);
+    const template = await this.readyTemplate(railway, context.signal);
+    context.signal.throwIfAborted();
     const create = (idleTimeoutMinutes?: number) =>
       createSandbox(railway, template, {
         ...this.options,
@@ -546,12 +555,44 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
   }
 
   /**
-   * The desktop template when it is built. The first call starts the build in the background and
-   * boots bare sandboxes until it is ready; a failed build is retried by a later call.
+   * Starts building the desktop template in the background, so the first wake after a server
+   * restart finds it ready. Railway caches the build, so a known template is ready at once.
    */
-  private readyTemplate(railway: typeof Railway): SandboxTemplate | undefined {
+  warmDesktopTemplate(): void {
+    if (!this.desktopTemplate || this.builtTemplate) return;
+    void loadRailway().then((railway) => this.startTemplateBuild(railway));
+  }
+
+  /**
+   * The desktop template once it is built. A build in progress is awaited for a while, since a
+   * bare sandbox installs its tools on every wake and can miss the request limit; after that the
+   * sandbox boots bare and a failed build is retried by a later call.
+   */
+  private async readyTemplate(
+    railway: typeof Railway,
+    signal: AbortSignal,
+  ): Promise<SandboxTemplate | undefined> {
     if (!this.desktopTemplate) return undefined;
     if (this.builtTemplate) return this.builtTemplate;
+    const build = this.startTemplateBuild(railway);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        build,
+        new Promise<void>((resolve) => {
+          timer = setTimeout(resolve, this.templateWaitMs);
+        }),
+        new Promise<void>((resolve) =>
+          signal.addEventListener("abort", () => resolve(), { once: true }),
+        ),
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+    return this.builtTemplate;
+  }
+
+  private startTemplateBuild(railway: typeof Railway): Promise<void> {
     this.templateBuild ??= railway.Sandbox.template()
       .run(`bash -c ${shellQuote(DESKTOP_TEMPLATE_SETUP)}`)
       .build({ ...this.options, ...(this.region && { region: this.region }) })
@@ -568,7 +609,7 @@ export class RailwaySandboxProvider extends LinuxDesktopSandbox implements Sandb
       .finally(() => {
         this.templateBuild = undefined;
       });
-    return undefined;
+    return this.templateBuild;
   }
 
   private async connect(computer: ComputerRef, context: AdapterContext) {

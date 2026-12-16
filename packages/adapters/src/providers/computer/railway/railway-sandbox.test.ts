@@ -670,7 +670,7 @@ describe("Railway computers", () => {
     expect(vi.mocked(Sandbox.connect).mock.calls.at(-1)?.[1]).not.toHaveProperty("region");
   });
 
-  it("boots bare sandboxes until the desktop template is built, then boots from it", async () => {
+  it("waits a while for the desktop template, then boots bare until it is built", async () => {
     let finish: (template: SandboxTemplate) => void = () => undefined;
     const built = { built: true } as unknown as SandboxTemplate;
     const run = vi.fn();
@@ -685,6 +685,7 @@ describe("Railway computers", () => {
       token: "test",
       environmentId: "environment",
       desktopTemplate: true,
+      templateWaitMs: 10,
     });
     await templated.provision({ botId: "bot", homePath: "/unused" }, ctx);
     expect(vi.mocked(Sandbox.create).mock.calls[0]?.[0]).toMatchObject({
@@ -699,6 +700,30 @@ describe("Railway computers", () => {
       networkIsolation: "PRIVATE",
       domains: [{ port: 6080 }],
     });
+    expect(template).toHaveBeenCalledOnce();
+    template.mockRestore();
+  });
+
+  it("boots from a template that is ready within the wait, warmed at startup", async () => {
+    const built = { built: true } as unknown as SandboxTemplate;
+    const recipe = {
+      run: vi.fn(() => recipe),
+      build: vi.fn(
+        () => new Promise<SandboxTemplate>((resolve) => setTimeout(() => resolve(built), 20)),
+      ),
+    };
+    const template = vi
+      .spyOn(Sandbox, "template")
+      .mockReturnValue(recipe as unknown as SandboxTemplate);
+    const templated = new RailwaySandboxProvider({
+      token: "test",
+      environmentId: "environment",
+      desktopTemplate: true,
+      templateWaitMs: 5_000,
+    });
+    templated.warmDesktopTemplate();
+    await templated.provision({ botId: "bot", homePath: "/unused" }, ctx);
+    expect(vi.mocked(Sandbox.create).mock.calls[0]?.[0]).toBe(built);
     expect(template).toHaveBeenCalledOnce();
     template.mockRestore();
   });

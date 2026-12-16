@@ -34,7 +34,7 @@ export const railwayComputer: ComputerProviderDefinition = {
   },
   async create(opts) {
     const { RailwaySandboxProvider } = await import("./railway-sandbox.js");
-    return new RailwaySandboxProvider({
+    const provider = new RailwaySandboxProvider({
       token: opts.railwayApiToken!,
       environmentId: opts.railwayEnvironmentId!,
       maxWorkspaceFileBytes: opts.railwayMaxWorkspaceFileBytes,
@@ -43,5 +43,7 @@ export const railwayComputer: ComputerProviderDefinition = {
       // RAILWAY_DESKTOP_TEMPLATE=off boots bare sandboxes that install their tools on each wake.
       desktopTemplate: process.env.RAILWAY_DESKTOP_TEMPLATE !== "off",
     });
+    provider.warmDesktopTemplate();
+    return provider;
   },
 };
