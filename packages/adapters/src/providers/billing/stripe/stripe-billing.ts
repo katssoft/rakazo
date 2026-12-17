@@ -254,7 +254,7 @@ export class StripeBillingProvider implements BillingProvider {
                 price: await this.recurringPrice(
                   `rakazo_monthly_credits_${input.amountCents}`,
                   input.amountCents,
-                  "Canopy Bots monthly model credits",
+                  "AMD monthly model credits",
                 ),
               }
             : {
@@ -262,7 +262,7 @@ export class StripeBillingProvider implements BillingProvider {
                 price_data: {
                   currency: "usd",
                   unit_amount: input.amountCents,
-                  product_data: { name: "Canopy Bots model credits" },
+                  product_data: { name: "AMD model credits" },
                 },
               },
         ],
@@ -297,7 +297,7 @@ export class StripeBillingProvider implements BillingProvider {
           price: await this.recurringPrice(
             `rakazo_monthly_credits_${amountCents}`,
             amountCents,
-            "Canopy Bots monthly model credits",
+            "AMD monthly model credits",
           ),
           quantity: 1,
         },
@@ -399,9 +399,7 @@ export class StripeBillingProvider implements BillingProvider {
         ? `${BYOK_PRICE_KEY_PREFIX}${period}_${amountCents}`
         : `${BYOK_PRICE_KEY_PREFIX}${tier}_${period}_${amountCents}`,
       amountCents,
-      tier === "standard"
-        ? "Canopy Bots own-key plan"
-        : `Canopy Bots own-key plan (${BYOK_TIERS[tier].name})`,
+      tier === "standard" ? "AMD own-key plan" : `AMD own-key plan (${BYOK_TIERS[tier].name})`,
       interval,
     );
   }

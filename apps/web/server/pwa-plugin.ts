@@ -17,8 +17,8 @@ export function webManifest() {
   }));
   return {
     id: "/",
-    name: "Canopy Bots",
-    short_name: "Canopy Bots",
+    name: "AMD",
+    short_name: "AMD",
     description: "Your team of always-on agents.",
     start_url: "/",
     scope: "/",

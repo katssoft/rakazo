@@ -35,13 +35,13 @@ describe("recall attendance", () => {
 
   it("drops only the bot's seat when a person shares its name", () => {
     const result = recallAttendance(
-      [person(1, "Atlas · Canopy Bots"), person(2, "Atlas · Canopy Bots"), person(3, "Sam")],
+      [person(1, "Atlas · AMD"), person(2, "Atlas · AMD"), person(3, "Sam")],
       [join(1, 0), join(3, 1), join(2, 30)],
-      "Atlas · Canopy Bots",
+      "Atlas · AMD",
     );
     expect(result.attendees).toEqual([
       { name: "Sam", intervals: [{ joinedMs: 1_000 }] },
-      { name: "Atlas · Canopy Bots", intervals: [{ joinedMs: 30_000 }] },
+      { name: "Atlas · AMD", intervals: [{ joinedMs: 30_000 }] },
     ]);
   });
 

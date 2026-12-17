@@ -91,7 +91,7 @@ export async function probeApiBase(
     );
     if (!res.ok) {
       cancelResponseBody(res);
-      return { ok: false, error: t`That URL did not look like a Canopy Bots server` };
+      return { ok: false, error: t`That URL did not look like an AMD server` };
     }
     let body: HealthResponse;
     try {
@@ -105,7 +105,7 @@ export async function probeApiBase(
       body = {};
     }
     if (body.error || body.json?.ok !== true) {
-      return { ok: false, error: t`That URL did not look like a Canopy Bots server` };
+      return { ok: false, error: t`That URL did not look like an AMD server` };
     }
     return parsed;
   } catch {

@@ -917,7 +917,7 @@ function BotSettings() {
               label={t`Icon set`}
               choices={[
                 { key: "organic", label: t`Original` },
-                { key: "rakazo", label: t`Canopy Bots` },
+                { key: "rakazo", label: t`AMD` },
               ]}
               value={avatarSet}
               onChange={(next) => {

@@ -123,7 +123,7 @@ export default function AiDataSharing() {
               />
             ))}
             <SettingsRow
-              title={t`Canopy Bots`}
+              title={t`AMD`}
               accessibilityRole="link"
               chevron="right"
               onPress={() => void openExternalUrl(status.privacyUrl ?? AI_PRIVACY_URL)}

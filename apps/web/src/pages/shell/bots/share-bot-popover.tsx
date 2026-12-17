@@ -298,8 +298,8 @@ export function ShareBotPopover({
             </div>
             <p className="mt-1 text-body-sm text-muted-foreground">
               <Trans>
-                Send the link to anyone on Canopy Bots and they get their own copy. Your chats and
-                memory stay yours.
+                Send the link to anyone on AMD and they get their own copy. Your chats and memory
+                stay yours.
               </Trans>
             </p>
             <div className="mt-2.5 flex items-center gap-2">

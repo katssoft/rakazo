@@ -196,7 +196,7 @@ it("offers the plans when included AI is chosen with no credits on the account",
   );
   await act(async () =>
     [...document.querySelectorAll("button")]
-      .find((button) => button.textContent === "AI included with Canopy Bots")!
+      .find((button) => button.textContent === "AI included with AMD")!
       .click(),
   );
   await act(async () =>

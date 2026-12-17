@@ -89,7 +89,7 @@ function inboundPayload(overrides: Record<string, unknown> = {}) {
         is_me: false,
         service: "iMessage",
       },
-      parts: [{ type: "text", value: "Hello Canopy Bots" }],
+      parts: [{ type: "text", value: "Hello AMD" }],
       ...overrides,
     },
   };
@@ -279,7 +279,7 @@ describe("Linq texting webhook intake", () => {
       threadId: "linq:chat-1",
       handle: "linq-msg-1",
       from: "+15551234567",
-      content: "Hello Canopy Bots",
+      content: "Hello AMD",
       transport: "iMessage",
       isDirect: true,
       sentAt: new Date("2026-11-05T09:59:58.000Z"),

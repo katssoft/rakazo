@@ -168,7 +168,7 @@ async function prompt(params) {
     }
     return { stopReason: "end_turn" };
   }
-  // Canopy Bots's continuation after an approval: call the approved request as listed, as a model would.
+  // AMD's continuation after an approval: call the approved request as listed, as a model would.
   const approved = text.includes("approved the exact tool request")
     ? /^(\w+): (\{.*\})$/m.exec(text)
     : null;

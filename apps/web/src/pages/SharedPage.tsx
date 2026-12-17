@@ -72,7 +72,7 @@ function SharedPageBody() {
             <Trans>The owner may have turned off its link or deleted it.</Trans>
           </p>
           <a href="/" className={`${buttonVariants({ variant: "outline", size: "sm" })} mt-1`}>
-            <Trans>Open Canopy Bots</Trans>
+            <Trans>Open AMD</Trans>
           </a>
         </div>
       </main>

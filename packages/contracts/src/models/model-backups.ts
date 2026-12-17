@@ -166,7 +166,7 @@ export function connectedBackupOptions(
         ...option(entry),
         label: entry.offeringLabel ?? entry.label,
         creditOfferingId: entry.creditOfferingId,
-        connectionName: "Canopy Bots credits",
+        connectionName: "AMD credits",
       });
     }
     if (owners.length === 0) {

@@ -1,50 +1,49 @@
 export const TR_MESSAGES: Record<string, string> = {
   "Hi {name},": "Merhaba {name},",
   "Hi there,": "Merhaba,",
-  "Verify your Canopy Bots email": "Canopy Bots e-posta adresinizi doğrulayın",
+  "Verify your AMD email": "AMD e-posta adresinizi doğrulayın",
   "Verify email": "E-postayı doğrula",
-  "Then return to Canopy Bots to sign in.": "Ardından oturum açmak için Canopy Bots’ya dönün.",
+  "Then return to AMD to sign in.": "Ardından oturum açmak için AMD’ya dönün.",
   "This link expires in one hour. If you did not register, ignore this email.":
     "Bu bağlantının süresi bir saat içinde dolar. Kaydolmadıysanız bu e-postayı yok sayın.",
-  "Your Canopy Bots sign-in code": "Canopy Bots oturum açma kodunuz",
-  "Enter this code to sign in to Canopy Bots:": "Canopy Bots’da oturum açmak için bu kodu girin:",
+  "Your AMD sign-in code": "AMD oturum açma kodunuz",
+  "Enter this code to sign in to AMD:": "AMD’da oturum açmak için bu kodu girin:",
   "This code expires in ten minutes. If you did not request it, ignore this email.":
     "Bu kodun süresi on dakika içinde dolar. Siz istemediyseniz bu e-postayı yok sayın.",
-  "Reset your Canopy Bots password": "Canopy Bots parolanızı sıfırlayın",
-  "Reset your Canopy Bots password:": "Canopy Bots parolanızı sıfırlayın:",
+  "Reset your AMD password": "AMD parolanızı sıfırlayın",
+  "Reset your AMD password:": "AMD parolanızı sıfırlayın:",
   "Reset password": "Parolayı sıfırla",
   "This link expires in one hour. If you did not request this, you can ignore this email.":
     "Bu bağlantının süresi bir saat içinde dolar. Bunu siz istemediyseniz bu e-postayı yok sayabilirsiniz.",
-  "Confirm Canopy Bots account deletion": "Canopy Bots hesabınızın silinmesini onaylayın",
-  "Enter this code in Canopy Bots to delete your account:":
-    "Hesabınızı silmek için bu kodu Canopy Bots’ya girin:",
+  "Confirm AMD account deletion": "AMD hesabınızın silinmesini onaylayın",
+  "Enter this code in AMD to delete your account:": "Hesabınızı silmek için bu kodu AMD’ya girin:",
   "This code expires in ten minutes. If you did not request deletion, ignore this email.":
     "Bu kodun süresi on dakika içinde dolar. Silme isteğinde bulunmadıysanız bu e-postayı yok sayın.",
-  "Your Canopy Bots confirmation code": "Canopy Bots onay kodunuz",
-  "Enter this code in Canopy Bots to confirm it's you:":
-    "Siz olduğunuzu onaylamak için bu kodu Canopy Bots’ya girin:",
+  "Your AMD confirmation code": "AMD onay kodunuz",
+  "Enter this code in AMD to confirm it's you:":
+    "Siz olduğunuzu onaylamak için bu kodu AMD’ya girin:",
   Unsubscribe: "Abonelikten çık",
-  "Open Canopy Bots": "Canopy Bots’yu açın",
-  "We received your Canopy Bots plugin": "Canopy Bots eklentinizi aldık",
-  "Thanks for submitting a plugin to the Canopy Bots marketplace.":
-    "Canopy Bots pazaryerine eklenti gönderdiğiniz için teşekkürler.",
+  "Open AMD": "AMD’yu açın",
+  "We received your AMD plugin": "AMD eklentinizi aldık",
+  "Thanks for submitting a plugin to the AMD marketplace.":
+    "AMD pazaryerine eklenti gönderdiğiniz için teşekkürler.",
   "We review every submission and will email you when it's done.":
     "Her gönderiyi inceliyoruz ve işimiz bitince size e-posta göndereceğiz.",
   "If you did not submit a plugin, ignore this email.":
     "Eklenti göndermediyseniz bu e-postayı yok sayın.",
-  "{name} is in the Canopy Bots marketplace": "{name}, Canopy Bots pazaryerinde",
-  "Your Canopy Bots plugin submission: {name}": "Canopy Bots eklenti gönderiniz: {name}",
-  "{name} is now listed in the Canopy Bots plugin marketplace.":
-    "{name} artık Canopy Bots eklenti pazaryerinde listeleniyor.",
-  "We couldn't list {name} in the Canopy Bots plugin marketplace.":
-    "{name} eklentisini Canopy Bots eklenti pazaryerinde listeleyemedik.",
-  "Confirm your Canopy Bots page claim": "Canopy Bots sayfa sahiplik talebinizi onaylayın",
+  "{name} is in the AMD marketplace": "{name}, AMD pazaryerinde",
+  "Your AMD plugin submission: {name}": "AMD eklenti gönderiniz: {name}",
+  "{name} is now listed in the AMD plugin marketplace.":
+    "{name} artık AMD eklenti pazaryerinde listeleniyor.",
+  "We couldn't list {name} in the AMD plugin marketplace.":
+    "{name} eklentisini AMD eklenti pazaryerinde listeleyemedik.",
+  "Confirm your AMD page claim": "AMD sayfa sahiplik talebinizi onaylayın",
   "Confirm claim": "Talebi onaylayın",
   "We review every claim once it's confirmed and will email you when it's done.":
     "Her talebi onaylandıktan sonra inceliyor ve işimiz bitince size e-posta gönderiyoruz.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Bu bağlantının süresi bir gün içinde dolar. Bir sayfa talep etmediyseniz bu e-postayı yok sayın.",
-  "Your Canopy Bots page claim: {name}": "Canopy Bots sayfa sahiplik talebiniz: {name}",
+  "Your AMD page claim: {name}": "AMD sayfa sahiplik talebiniz: {name}",
   "Your changes to the {name} page are approved.":
     "{name} sayfasındaki değişiklikleriniz onaylandı.",
   "We couldn't approve your changes to the {name} page.":
@@ -54,17 +53,16 @@ export const TR_MESSAGES: Record<string, string> = {
     "Yeniden abone olmazsan kayıtlı bilgisayar dosyaların {date} tarihinde silinecek.",
   "Your saved computer files will be deleted on {date} unless you choose a plan.":
     "Bir plan seçmezsen kayıtlı bilgisayar dosyaların {date} tarihinde silinecek.",
-  "{inviter} invited you to {organization} on Canopy Bots":
-    "{inviter} sizi Canopy Bots'da {organization} kuruluşuna davet etti",
-  "{inviter} invited you to join {organization} on Canopy Bots.":
-    "{inviter} sizi Canopy Bots'da {organization} kuruluşuna katılmaya davet etti.",
+  "{inviter} invited you to {organization} on AMD":
+    "{inviter} sizi AMD'da {organization} kuruluşuna davet etti",
+  "{inviter} invited you to join {organization} on AMD.":
+    "{inviter} sizi AMD'da {organization} kuruluşuna katılmaya davet etti.",
   "Join {organization}": "{organization} kuruluşuna katıl",
   "This invitation expires in 7 days. Sign in with this email address to accept it.":
     "Bu davetin süresi 7 gün içinde dolar. Kabul etmek için bu e-posta adresiyle oturum açın.",
-  "{inviter} invited you to {space} on Canopy Bots":
-    "{inviter} sizi Canopy Bots'da {space} alanına davet etti",
-  "{inviter} invited you to join {space} on Canopy Bots.":
-    "{inviter} sizi Canopy Bots'da {space} alanına katılmaya davet etti.",
+  "{inviter} invited you to {space} on AMD": "{inviter} sizi AMD'da {space} alanına davet etti",
+  "{inviter} invited you to join {space} on AMD.":
+    "{inviter} sizi AMD'da {space} alanına katılmaya davet etti.",
   "Join {space}": "{space} alanına katıl",
   "This invitation expires in 7 days.": "Bu davetin süresi 7 gün içinde dolar.",
 };

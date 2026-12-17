@@ -10,7 +10,7 @@ describe("SmtpEmailProvider", () => {
     const provider = new SmtpEmailProvider(
       {
         url: "smtps://user:secret@smtp.example.test:465",
-        from: "Canopy Bots <no-reply@example.test>",
+        from: "AMD <no-reply@example.test>",
       },
       { transport: { sendMail } as never },
     );
@@ -24,7 +24,7 @@ describe("SmtpEmailProvider", () => {
 
     expect(provider.describe().id).toBe("smtp");
     expect(sendMail).toHaveBeenCalledWith({
-      from: "Canopy Bots <no-reply@example.test>",
+      from: "AMD <no-reply@example.test>",
       to: "ada@example.test",
       subject: "Reset password",
       text: "Plain text",

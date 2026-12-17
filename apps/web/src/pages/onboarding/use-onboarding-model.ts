@@ -147,9 +147,7 @@ export function useOnboardingModel({
             ),
         }),
       ),
-      ...(billingEnabled
-        ? [{ value: CREDITS_OPTION, label: t`AI included with Canopy Bots` }]
-        : []),
+      ...(billingEnabled ? [{ value: CREDITS_OPTION, label: t`AI included with AMD` }] : []),
     ];
     const rest = popularModelProvidersFirst(
       providers

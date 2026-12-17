@@ -2,7 +2,7 @@ import { buildSkillMd } from "@rakazo/core";
 import { TYPESAFE_SKILL_BODY } from "./typesafe-skill.prompt.js";
 
 const RAKAZO_DOCS: ReadonlyArray<readonly [topics: string, url: string]> = [
-  ["Getting started, first bot, what Canopy Bots does", "https://rakazo.com/docs.md"],
+  ["Getting started, first bot, what AMD does", "https://rakazo.com/docs.md"],
   [
     "Creating bots, chatting, bot settings, sidebar, search",
     "https://rakazo.com/docs/bots-and-chats.md",

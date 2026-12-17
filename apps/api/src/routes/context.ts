@@ -346,9 +346,7 @@ export function createRouterContext(deps: RouterDeps) {
           ? {
               ...entry,
               managed: true,
-              billing: runsOnHostedCredits(auth, entry)
-                ? "Uses Canopy Bots credits"
-                : entry.billing,
+              billing: runsOnHostedCredits(auth, entry) ? "Uses AMD credits" : entry.billing,
             }
           : entry,
       );

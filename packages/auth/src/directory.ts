@@ -100,7 +100,7 @@ export async function createDirectory(
     };
   };
   return betterAuth({
-    appName: "Canopy Bots",
+    appName: "AMD",
     logger: options.logger,
     secret: options.secret,
     baseURL: options.baseURL,

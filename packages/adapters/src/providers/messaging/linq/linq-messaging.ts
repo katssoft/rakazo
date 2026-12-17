@@ -159,7 +159,7 @@ export function createLinqPlatform(
         ...(baseURL ? { baseURL } : {}),
       }) as unknown as LinqConcreteAdapter;
 
-      // Keep retry ownership with Canopy Bots's outbox and bound each send to the shared send budget.
+      // Keep retry ownership with AMD's outbox and bound each send to the shared send budget.
       if (linq.apiClient) {
         const bounded = linq.apiClient.withOptions({
           maxRetries: 0,
@@ -173,7 +173,7 @@ export function createLinqPlatform(
         linq.apiClient = bounded;
       }
 
-      // Override parseMessage so Canopy Bots enforces configured-line filtering, DM-only pilot scope,
+      // Override parseMessage so AMD enforces configured-line filtering, DM-only pilot scope,
       // and strict E.164 sender identity (the upstream adapter puts Linq's UUID in author.userId).
       const originalParse = linq.parseMessage.bind(linq);
       linq.parseMessage = (raw: unknown) => {

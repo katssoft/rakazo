@@ -553,7 +553,7 @@ export function ModelCreditsSettings({
             })
           }
         >
-          <Trans>Use Canopy Bots credits</Trans>
+          <Trans>Use AMD credits</Trans>
         </Button>
       ) : null}
       {status.canManage && status.funding !== "byok" && (!recurring || status.cancelAtPeriodEnd) ? (

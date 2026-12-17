@@ -257,7 +257,7 @@ export default function General() {
             onChange={updateBotStyle}
             options={[
               { value: "organic", label: t`Original` },
-              { value: "rakazo", label: t`Canopy Bots` },
+              { value: "rakazo", label: t`AMD` },
             ]}
             value={(botStyle.pending ? botStyle.input : me.botAvatarSet) ?? ""}
           />

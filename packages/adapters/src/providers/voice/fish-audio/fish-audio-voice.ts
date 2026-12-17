@@ -60,7 +60,7 @@ export class FishAudioVoiceProvider implements VoiceProvider {
     });
   }
 
-  /** Return user-owned then bounded public Fish Audio voices as Canopy Bots choices. */
+  /** Return user-owned then bounded public Fish Audio voices as AMD choices. */
   async listVoices(
     apiKey: string,
     context: AdapterContext,

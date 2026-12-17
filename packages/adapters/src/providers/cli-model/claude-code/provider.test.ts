@@ -200,7 +200,7 @@ describe.skipIf(process.platform === "win32")("Claude Code CLI provider", () => 
     expect(record.frames).toEqual([
       { type: "user", message: { role: "user", content: [{ type: "text", text: "Hi" }] } },
     ]);
-    // The inventory server lists Canopy Bots's tools and never runs one.
+    // The inventory server lists AMD's tools and never runs one.
     expect(record.tools.init?.protocolVersion).toBe("2025-06-18");
     expect(record.tools.tools).toEqual([
       { name: "lookup", description: tools[0]!.description, inputSchema: tools[0]!.parameters },
@@ -443,7 +443,7 @@ describe.skipIf(process.platform === "win32")("Claude Code CLI provider", () => 
     expect(events.at(-1)?.type).toBe("error");
   });
 
-  it("hands a tool call back to Canopy Bots and stops the CLI before it goes on", async () => {
+  it("hands a tool call back to AMD and stops the CLI before it goes on", async () => {
     const cli = fakeClaude("tool");
     const { events, message } = await run(hello);
 
@@ -691,7 +691,7 @@ describe.skipIf(process.platform === "win32")("Claude Code CLI provider", () => 
     ["crash", /exit code 3/],
     ["old-version", /older than \d+\.\d+\.\d+\. Run `claude update`/],
     ["built-in-tools", /its own tools enabled: Bash, Read/],
-    ["no-tool-server", /could not load Canopy Bots's tools/],
+    ["no-tool-server", /could not load AMD's tools/],
     ["incomplete-tool", /incomplete content blocks/],
   ])("fails clearly on %s", async (scenario, error) => {
     fakeClaude(scenario);
@@ -775,9 +775,7 @@ describe.skipIf(process.platform === "win32")("Claude Code CLI provider", () => 
   it("refuses every request until the run runtime allows it", async () => {
     const cli = fakeClaude("reply");
     configureProvider(undefined);
-    expect((await run(hello)).message.errorMessage).toMatch(
-      /only inside the Canopy Bots API and worker/,
-    );
+    expect((await run(hello)).message.errorMessage).toMatch(/only inside the AMD API and worker/);
     configureProvider(async () => PERSONAL_CLI_SHARED_REFUSAL);
     expect((await run(hello)).message.errorMessage).toBe(PERSONAL_CLI_SHARED_REFUSAL);
     expect(cli.started()).toBe(false);
@@ -920,7 +918,7 @@ describe("Claude Code bridge sources", () => {
       "sessions.ts",
     ].map((file) => {
       const source = readFileSync(fileURLToPath(new URL(`./${file}`, import.meta.url)), "utf8");
-      // The other: the folder whose saved sessions Canopy Bots removes once it no longer continues them.
+      // The other: the folder whose saved sessions AMD removes once it no longer continues them.
       const allowed = { "cli.ts": optIn, "sessions.ts": sessionsHome }[file];
       if (!allowed) return source;
       expect(source.split("\n").filter((line) => line === allowed)).toHaveLength(1);

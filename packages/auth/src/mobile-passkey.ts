@@ -37,12 +37,12 @@ const MOBILE_PASSKEY_HTML = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Sign in to Canopy Bots</title>
+<title>Sign in to AMD</title>
 <link rel="stylesheet" href="/api/auth/mobile-passkey.css">
 </head>
 <body>
 <main>
-  <h1>Sign in to Canopy Bots</h1>
+  <h1>Sign in to AMD</h1>
   <button id="continue" type="button">Continue with passkey</button>
   <p id="error" role="alert" hidden></p>
 </main>

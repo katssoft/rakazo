@@ -304,7 +304,7 @@ describe("Pi model catalog", () => {
         providerName: "OpenAI",
         auth: "api-key",
         subscription: false,
-        billing: "Uses your OpenAI API key. Canopy Bots does not pay for model usage.",
+        billing: "Uses your OpenAI API key. AMD does not pay for model usage.",
       });
       expect(entry.oauthLabel).toBeUndefined();
       expect(entry.signIn).toBeUndefined();
@@ -317,7 +317,7 @@ describe("Pi model catalog", () => {
         providerName: "Azure OpenAI",
         auth: "api-key",
         subscription: false,
-        billing: "Uses your Azure OpenAI API key. Canopy Bots does not pay for model usage.",
+        billing: "Uses your Azure OpenAI API key. AMD does not pay for model usage.",
       });
     }
   });
@@ -669,7 +669,7 @@ describe("models agents can run", () => {
     expect(offeredCatalog(entries, new Set(["google:gemini-2.5-flash"]))).toEqual([entries[0]]);
   });
 
-  describe("models Canopy Bots credits cannot price", () => {
+  describe("models AMD credits cannot price", () => {
     const credits: SpaceCatalogAuth = {
       managedProvider: "openrouter",
       byProvider: { openrouter: "api_key" },

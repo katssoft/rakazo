@@ -707,11 +707,11 @@ function seedMailbox(): Mailbox {
       {
         messageId: "18c5f5d1a2b3c4d5",
         threadId: "18c5f5d1a2b3c4d5",
-        subject: "Welcome to Canopy Bots",
+        subject: "Welcome to AMD",
         sender: "hello@rakazo.test",
         to: "me@example.test",
         snippet: "Your inbox is ready for agent workflows.",
-        messageText: "Your inbox is ready for agent workflows.\n\n— Canopy Bots",
+        messageText: "Your inbox is ready for agent workflows.\n\n— AMD",
         labelIds: ["INBOX", "UNREAD"],
         internalDate: String(base),
       },

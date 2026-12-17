@@ -212,7 +212,7 @@ describe("MCP transport seam", () => {
     await session.close();
   });
 
-  it("launches only package bins that Canopy Bots installed", async () => {
+  it("launches only package bins that AMD installed", async () => {
     const session = new McpSession();
     await expect(
       session.connectStdio({
@@ -220,7 +220,7 @@ describe("MCP transport seam", () => {
         allowedCommands: ["npx"],
         installedBin: { binPath: process.execPath },
       }),
-    ).rejects.toThrow("not installed by Canopy Bots");
+    ).rejects.toThrow("not installed by AMD");
     await expect(
       session.connectStdio({ command: "npx", args: ["-c", "echo hi"], allowedCommands: ["npx"] }),
     ).rejects.toThrow("npx only launches");

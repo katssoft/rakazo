@@ -72,7 +72,7 @@ export function ShareBotTemplateDialog({
           <DialogDescription>
             {publishNow ? (
               <Trans>
-                Anyone on Canopy Bots can open the link and get their own copy. Shares its name,
+                Anyone on AMD can open the link and get their own copy. Shares its name,
                 description, instructions, routines and skills. Chats, memory, files and connections
                 stay private.
               </Trans>

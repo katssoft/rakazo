@@ -41,7 +41,7 @@ describe("pickLeastUsed", () => {
 });
 
 describe("chooseBotAvatar", () => {
-  it("derives a Canopy Bots colour from the chosen persistent id, independently of roster order", () => {
+  it("derives an AMD colour from the chosen persistent id, independently of roster order", () => {
     for (let seed = 1; seed <= 30; seed++) {
       const chosen = chooseBotAvatar([], undefined, {
         avatarSet: "rakazo",
@@ -75,7 +75,7 @@ describe("chooseBotAvatar", () => {
     });
   });
 
-  it("keeps an explicit Canopy Bots appearance", () => {
+  it("keeps an explicit AMD appearance", () => {
     const color = "#8B5CF6::shape_3";
     expect(
       chooseBotAvatar([], color, { avatarSet: "rakazo", random: seeded(1), now: 0 }).color,

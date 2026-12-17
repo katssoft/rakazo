@@ -223,7 +223,7 @@ describe("passwordResetEmail", () => {
 
     expect(message).toMatchObject({
       to: "ada@example.test",
-      subject: "Reset your Canopy Bots password",
+      subject: "Reset your AMD password",
     });
     expect(message.text).toContain("https://rakazo.test/reset-password?token=secret&next=1");
     expect(message.html).toContain("&lt;Ada &amp; &quot;team&quot;&gt;");
@@ -237,7 +237,7 @@ describe("signInCodeEmail", () => {
     const message = await signInCodeEmail("ada@example.test", "042517");
     expect(message).toMatchObject({
       to: "ada@example.test",
-      subject: "Your Canopy Bots sign-in code",
+      subject: "Your AMD sign-in code",
     });
     expect(message.text).toContain("042517");
     expect(message.html).toContain("042517");

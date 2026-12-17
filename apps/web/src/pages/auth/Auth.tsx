@@ -144,7 +144,7 @@ export function AuthPage({
     ) : presented && mode === "in" ? (
       <Trans>Welcome back</Trans>
     ) : mode === "in" ? (
-      <Trans>Sign in to Canopy Bots</Trans>
+      <Trans>Sign in to AMD</Trans>
     ) : mode === "up" ? (
       <Trans>Create your account</Trans>
     ) : (
@@ -442,7 +442,7 @@ export function AuthPage({
       </p>
     ) : null;
     return (
-      <AuthFrame title={<Trans>Set up Canopy Bots</Trans>} onSubmit={submit}>
+      <AuthFrame title={<Trans>Set up AMD</Trans>} onSubmit={submit}>
         {setupToken ? (
           <>
             <FieldGroup>
@@ -919,16 +919,8 @@ export function AuthFrame({
         >
           {leading ? <div className="mb-4 self-start">{leading}</div> : null}
           <div className={surface ? "flex w-full flex-col items-center" : "contents"}>
-            <img
-              src="/canopy-logo-dark.png"
-              alt="Canopy Bots"
-              className="h-12 w-auto dark:hidden"
-            />
-            <img
-              src="/canopy-logo-light.png"
-              alt="Canopy Bots"
-              className="hidden h-12 w-auto dark:block"
-            />
+            <img src="/canopy-logo-dark.png" alt="AMD" className="h-12 w-auto dark:hidden" />
+            <img src="/canopy-logo-light.png" alt="AMD" className="hidden h-12 w-auto dark:block" />
             <p className="mt-2 text-sm text-muted-foreground">
               <Trans>Powered by Midas AI Labs</Trans>
             </p>
