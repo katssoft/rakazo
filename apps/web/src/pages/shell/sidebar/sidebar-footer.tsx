@@ -16,9 +16,13 @@ import {
   CloudDownload,
   FolderOpen,
   Gauge,
+  Info,
+  Keyboard,
+  LifeBuoy,
   Link2,
   LogOut,
   Mail,
+  MessageSquare,
   Plug,
   Plus,
   Power,
@@ -53,6 +57,8 @@ type Props = {
   onArtifacts: () => void;
   onSharedPages?: () => void;
   onSettings: () => void;
+  onShortcuts?: () => void;
+  onAbout?: () => void;
   /** How much of the member's allowance is used; the Usage row shows only with one. */
   usage?: string | null;
   onUsage?: () => void;
@@ -98,6 +104,8 @@ export function SidebarFooter({
   onArtifacts,
   onSharedPages,
   onSettings,
+  onShortcuts,
+  onAbout,
   usage,
   onUsage,
   onInvite,
@@ -212,6 +220,7 @@ export function SidebarFooter({
                 </span>
               </Button>
             ) : null}
+            <SupportRow onShortcuts={onShortcuts} onAbout={onAbout} />
             <Button
               variant="ghost"
               size="lg"
@@ -576,5 +585,66 @@ function OrganizationRow({
       </Popover>
       <div className="my-1 border-t border-border" />
     </>
+  );
+}
+
+const SUPPORT_EMAIL = "support@midasailabs.com";
+
+function SupportRow({ onShortcuts, onAbout }: { onShortcuts?: () => void; onAbout?: () => void }) {
+  return (
+    <Popover>
+      <PopoverTrigger
+        openOnHover
+        delay={100}
+        data-testid="support-menu-trigger"
+        render={
+          <Button variant="ghost" size="lg" className="w-full justify-start gap-2.5 font-normal" />
+        }
+      >
+        <LifeBuoy className="text-muted-foreground" strokeWidth={1.75} />
+        <Trans>Support</Trans>
+        <ChevronRight className="ms-auto text-muted-foreground" strokeWidth={1.75} />
+      </PopoverTrigger>
+      <PopoverContent
+        side="right"
+        align="start"
+        sideOffset={4}
+        className="max-h-(--available-height) w-60 gap-0 overflow-y-auto p-1 *:shrink-0"
+      >
+        {onShortcuts ? (
+          <Button
+            variant="ghost"
+            size="lg"
+            className="w-full justify-start gap-2.5 font-normal"
+            onClick={onShortcuts}
+          >
+            <Keyboard className="text-muted-foreground" strokeWidth={1.75} />
+            <Trans>Keyboard shortcuts</Trans>
+          </Button>
+        ) : null}
+        <Button
+          variant="ghost"
+          size="lg"
+          className="w-full justify-start gap-2.5 font-normal"
+          onClick={() => {
+            window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("AMD Bot feedback")}`;
+          }}
+        >
+          <MessageSquare className="text-muted-foreground" strokeWidth={1.75} />
+          <Trans>Send feedback</Trans>
+        </Button>
+        {onAbout ? (
+          <Button
+            variant="ghost"
+            size="lg"
+            className="w-full justify-start gap-2.5 font-normal"
+            onClick={onAbout}
+          >
+            <Info className="text-muted-foreground" strokeWidth={1.75} />
+            <Trans>About</Trans>
+          </Button>
+        ) : null}
+      </PopoverContent>
+    </Popover>
   );
 }

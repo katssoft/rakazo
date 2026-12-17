@@ -42,6 +42,7 @@ import { switchOrganization, useOrganizations } from "../../../lib/spaces/organi
 import { useWorkspaceApps } from "../../../lib/use-lab";
 import { ActivityList } from "../../space/ActivityList";
 import { SpaceSearchResults } from "../../space/SpaceSearch";
+import { AboutDialog } from "../about-dialog";
 import { useAppRail } from "../app-rail";
 import type { ChatMenuState } from "../chat/chat-context-menu";
 import type { Panel } from "../right-panel-state";
@@ -109,6 +110,7 @@ export function ShellSidebar({
   openIntegrations,
   openSkills,
   openSpaceChat,
+  openShortcuts,
 }: {
   scrollRef: Ref<HTMLDivElement>;
   isMobile: boolean;
@@ -147,6 +149,7 @@ export function ShellSidebar({
   openIntegrations: () => void;
   openSkills: () => void;
   openSpaceChat: (spaceId: string, path: string) => void;
+  openShortcuts?: () => void;
 }) {
   const { t } = useLingui();
   const rail = useAppRail();
@@ -393,6 +396,7 @@ export function ShellSidebar({
           openIntegrations={openIntegrations}
           openSkills={openSkills}
           openSpaceChat={openSpaceChat}
+          openShortcuts={openShortcuts}
         />
       </Sidebar>
     </>
@@ -411,6 +415,7 @@ function ShellSidebarFooter({
   openIntegrations,
   openSkills,
   openSpaceChat,
+  openShortcuts,
 }: {
   mini: boolean;
   logos: Array<{ name: string; logo?: string | null }>;
@@ -423,8 +428,10 @@ function ShellSidebarFooter({
   openIntegrations: () => void;
   openSkills: () => void;
   openSpaceChat: (spaceId: string, path: string) => void;
+  openShortcuts?: () => void;
 }) {
   const { t, i18n } = useLingui();
+  const [aboutOpen, setAboutOpen] = useState(false);
   const userId = useQueryUserId();
   const { organizations, activeOrganizationId } = useOrganizations();
   const { status: billing, showPlans } = useBilling();
@@ -531,6 +538,19 @@ function ShellSidebarFooter({
           setMenuOpen(false);
           openSettings("general");
         }}
+        onShortcuts={
+          openShortcuts
+            ? () => {
+                setMenuOpen(false);
+                closeMobileSidebar();
+                openShortcuts();
+              }
+            : undefined
+        }
+        onAbout={() => {
+          setMenuOpen(false);
+          setAboutOpen(true);
+        }}
         usage={usage}
         onUsage={() => {
           setMenuOpen(false);
@@ -609,6 +629,7 @@ function ShellSidebarFooter({
           onConfirm={() => void addAccount(userId)}
         />
       ) : null}
+      <AboutDialog open={aboutOpen} onOpenChange={setAboutOpen} />
       <CreateOrganizationDialog
         open={creatingOrganization}
         onOpenChange={setCreatingOrganization}
