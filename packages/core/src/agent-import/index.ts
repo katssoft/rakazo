@@ -448,7 +448,7 @@ function detectSource(
   return [...paths].some((path) => path.endsWith(".md")) ? "openclaw" : null;
 }
 
-/** An AMD bot's instructions are one text, kept byte for byte; others are combined. */
+/** An AMD Bot's instructions are one text, kept byte for byte; others are combined. */
 export function importedInstructions(
   source: AgentImportSource,
   items: readonly Pick<AgentImportInstruction, "title" | "content" | "role">[],

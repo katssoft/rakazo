@@ -14,14 +14,14 @@ const MODEL_SERVER_CHECK_TIMEOUT_MS = 8_000;
  * read as a quota or billing word) and no status word next to a code (it would read as the run's
  * own status). The error above it already names the address.
  */
-const CHECKED = "Checked again from inside AMD:";
+const CHECKED = "Checked again from inside AMD Bot:";
 
 type CheckedModel = Pick<AgentRunModel, "provider" | "baseUrl" | "allowPrivateEndpoint">;
 
 /**
  * When a run could not reach the user's own model server, ask the server once more over the
  * same route and add what happened to the error. The user's own machine can often reach the
- * server while AMD cannot, so only a check from inside AMD tells them where to look.
+ * server while AMD Bot cannot, so only a check from inside AMD Bot tells them where to look.
  */
 export async function withModelServerCheck(
   error: string,

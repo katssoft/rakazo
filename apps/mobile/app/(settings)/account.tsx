@@ -602,7 +602,7 @@ export default function Account() {
             <SettingsRow
               accessibilityRole="button"
               leading={icon({ ios: "heart", android: "heart-outline" })}
-              title={t`Support AMD`}
+              title={t`Support AMD Bot`}
               onPress={showSelfHostedSupport}
             />
           ) : null}
@@ -610,7 +610,7 @@ export default function Account() {
             <SettingsRow
               accessibilityRole="button"
               leading={icon({ ios: "star", android: "star-outline" })}
-              title={t`Rate AMD`}
+              title={t`Rate AMD Bot`}
               onPress={openWriteReview}
             />
           ) : null}

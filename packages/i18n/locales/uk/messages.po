@@ -1119,8 +1119,8 @@ msgid "A selected workspace file cannot be imported. Untick it and try again."
 msgstr "Не вдалося імпортувати один із вибраних файлів робочого простору. Зніміть із нього позначку й повторіть спробу."
 
 #: apps/mobile/app/paywall.tsx
-msgid "A subscription is required to use AMD."
-msgstr "Для користування AMD потрібна підписка."
+msgid "A subscription is required to use AMD Bot."
+msgstr "Для користування AMD Bot потрібна підписка."
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -1765,8 +1765,8 @@ msgid "Allow phones to connect"
 msgstr "Дозволити підключення телефонів"
 
 #: apps/web/src/lib/calls/dictation.ts
-msgid "Allow AMD to use Speech Recognition and the microphone in System Settings."
-msgstr "Дозвольте AMD використовувати розпізнавання мовлення й мікрофон у Системних налаштуваннях."
+msgid "Allow AMD Bot to use Speech Recognition and the microphone in System Settings."
+msgstr "Дозвольте AMD Bot використовувати розпізнавання мовлення й мікрофон у Системних налаштуваннях."
 
 #: apps/mobile/lib/calls/call-session.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -3334,12 +3334,12 @@ msgstr "Виберіть теку"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
-msgid "Choose how to use AMD"
-msgstr "Виберіть, як користуватися AMD"
+msgid "Choose how to use AMD Bot"
+msgstr "Виберіть, як користуватися AMD Bot"
 
 #: apps/mobile/lib/api/client-update.ts
-msgid "Choose where you installed AMD."
-msgstr "Виберіть, куди ви встановили AMD."
+msgid "Choose where you installed AMD Bot."
+msgstr "Виберіть, куди ви встановили AMD Bot."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -3901,8 +3901,8 @@ msgstr "Під'єднайте свій AI"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
-msgid "Connect your own API key in Models or choose AMD credits in Billing."
-msgstr "Під'єднайте власний ключ API у розділі «Моделі» або виберіть кредити AMD в розділі «Оплата»."
+msgid "Connect your own API key in Models or choose AMD Bot credits in Billing."
+msgstr "Під'єднайте власний ключ API у розділі «Моделі» або виберіть кредити AMD Bot в розділі «Оплата»."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -6980,8 +6980,8 @@ msgid "Ends {day}"
 msgstr "Завершується {day}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying AMD?"
-msgstr "Подобається AMD?"
+msgid "Enjoying AMD Bot?"
+msgstr "Подобається AMD Bot?"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
@@ -7942,8 +7942,8 @@ msgstr "Як оновити"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "How will you use AMD?"
-msgstr "Як ви будете користуватися AMD?"
+msgid "How will you use AMD Bot?"
+msgstr "Як ви будете користуватися AMD Bot?"
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 msgid "http://127.0.0.1:8000/v1"
@@ -8094,8 +8094,8 @@ msgid "In the meeting"
 msgstr "На зустрічі"
 
 #: apps/mobile/app/pair.tsx
-msgid "In the AMD desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
-msgstr "У застосунку AMD для комп'ютера відкрийте Налаштування → Комп'ютери → Доступ для телефонів, щоб відсканувати QR-код, або вставте посилання для спарювання нижче."
+msgid "In the AMD Bot desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
+msgstr "У застосунку AMD Bot для комп'ютера відкрийте Налаштування → Комп'ютери → Доступ для телефонів, щоб відсканувати QR-код, або вставте посилання для спарювання нижче."
 
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -8111,8 +8111,8 @@ msgid "In use"
 msgstr "Використовується"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
-msgid "In your browser, sign in and paste this code when asked. Then return to AMD."
-msgstr "Увійдіть у браузері й вставте цей код, коли попросять. Потім поверніться в AMD."
+msgid "In your browser, sign in and paste this code when asked. Then return to AMD Bot."
+msgstr "Увійдіть у браузері й вставте цей код, коли попросять. Потім поверніться в AMD Bot."
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Inactive"
@@ -10251,8 +10251,8 @@ msgid "Not in {organizationName}. They'll only see this Space."
 msgstr "Не в {organizationName}. Вони бачитимуть лише цей простір."
 
 #: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not in AMD's catalog"
-msgstr "Немає в каталозі AMD"
+msgid "Not in AMD Bot's catalog"
+msgstr "Немає в каталозі AMD Bot"
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -10280,13 +10280,13 @@ msgid "Not on an HTTPS site"
 msgstr "Не на сайті HTTPS"
 
 #: apps/web/src/pages/plugins/source-form.tsx
-msgid "Not reviewed by AMD. Only add it if you trust this address."
-msgstr "Не перевірено AMD. Додавайте, лише якщо довіряєте цій адресі."
+msgid "Not reviewed by AMD Bot. Only add it if you trust this address."
+msgstr "Не перевірено AMD Bot. Додавайте, лише якщо довіряєте цій адресі."
 
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
-msgid "Not reviewed by AMD. Review the source before adding."
-msgstr "Не перевірено AMD. Перегляньте джерело, перш ніж додавати."
+msgid "Not reviewed by AMD Bot. Review the source before adding."
+msgstr "Не перевірено AMD Bot. Перегляньте джерело, перш ніж додавати."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -10312,12 +10312,12 @@ msgstr "Не надіслано. Торкніться, щоб повторити
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not supported in AMD"
-msgstr "Не підтримується в AMD"
+msgid "Not supported in AMD Bot"
+msgstr "Не підтримується в AMD Bot"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
-msgid "Not used by AMD"
-msgstr "Не використовується AMD"
+msgid "Not used by AMD Bot"
+msgstr "Не використовується AMD Bot"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -10490,8 +10490,8 @@ msgid "Only enter a code {host} sent you."
 msgstr "Вводьте лише код, який надіслав {host}."
 
 #: apps/mobile/app/pair.tsx
-msgid "Only for AMD running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Лише для AMD, запущеного локально на вашому комп'ютері. Якщо ви користуєтеся сервером, натомість введіть його адресу на попередньому екрані."
+msgid "Only for AMD Bot running locally on your computer. If you use a server, enter its address on the previous screen instead."
+msgstr "Лише для AMD Bot, запущеного локально на вашому комп'ютері. Якщо ви користуєтеся сервером, натомість введіть його адресу на попередньому екрані."
 
 #: apps/mobile/components/routines/routine-email-trigger.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -10649,8 +10649,8 @@ msgstr "Відкрити фото {0} з {1}"
 #: apps/web/src/pages/auth/JoinOrganization.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
-msgid "Open AMD"
-msgstr "Відкрити AMD"
+msgid "Open AMD Bot"
+msgstr "Відкрити AMD Bot"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Open settings"
@@ -11576,27 +11576,27 @@ msgstr "Цитати"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "AMD"
-msgstr "AMD"
+msgid "AMD Bot"
+msgstr "AMD Bot"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
-msgid "AMD credits"
-msgstr "Кредити AMD"
+msgid "AMD Bot credits"
+msgstr "Кредити AMD Bot"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "AMD is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "AMD можна безплатно розмістити на власному сервері. Якщо хочете підтримати проєкт, напишіть на support@rakazo.com."
+msgid "AMD Bot is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
+msgstr "AMD Bot можна безплатно розмістити на власному сервері. Якщо хочете підтримати проєкт, напишіть на support@rakazo.com."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for AMD."
-msgstr "rakazo-shared та ідентифікатори, що починаються з bot-, зарезервовано для AMD."
+msgid "rakazo-shared and IDs starting with bot- are reserved for AMD Bot."
+msgstr "rakazo-shared та ідентифікатори, що починаються з bot-, зарезервовано для AMD Bot."
 
 #: apps/mobile/app/(settings)/account.tsx
-msgid "Rate AMD"
-msgstr "Оцінити AMD"
+msgid "Rate AMD Bot"
+msgstr "Оцінити AMD Bot"
 
 #. placeholder {0}: number.format(rating)
 #: apps/mobile/components/thread/products-block.tsx
@@ -11674,8 +11674,8 @@ msgid "Recall from banks"
 msgstr "Відтворювати з банків"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "Recall from this peer; save to AMD’s own peers."
-msgstr "Відтворювати з цього джерела; зберігати у власних джерелах AMD."
+msgid "Recall from this peer; save to AMD Bot’s own peers."
+msgstr "Відтворювати з цього джерела; зберігати у власних джерелах AMD Bot."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -12497,8 +12497,8 @@ msgstr "Повернутися до вхідних"
 
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
-msgid "Return to AMD"
-msgstr "Повернутися в AMD"
+msgid "Return to AMD Bot"
+msgstr "Повернутися в AMD Bot"
 
 #. placeholder {0}: bot.name
 #. placeholder {0}: row.name
@@ -13319,8 +13319,8 @@ msgid "Set on its server."
 msgstr "Налаштовується на відповідному сервері."
 
 #: apps/web/src/pages/auth/Auth.tsx
-msgid "Set up AMD"
-msgstr "Налаштувати AMD"
+msgid "Set up AMD Bot"
+msgstr "Налаштувати AMD Bot"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -13652,8 +13652,8 @@ msgstr "Увійти в {0} знову"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
-msgid "Sign in to AMD"
-msgstr "Увійти в AMD"
+msgid "Sign in to AMD Bot"
+msgstr "Увійти в AMD Bot"
 
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Sign in to the desktop app on a computer to let your bots use it."
@@ -13692,8 +13692,8 @@ msgid "Sign up"
 msgstr "Зареєструватися"
 
 #: apps/mobile/app/sign-in.tsx
-msgid "Sign up for AMD"
-msgstr "Зареєструватися в AMD"
+msgid "Sign up for AMD Bot"
+msgstr "Зареєструватися в AMD Bot"
 
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Sign-in button label"
@@ -14087,8 +14087,8 @@ msgid "Start the connection from your MCP client."
 msgstr "Почніть з'єднання зі свого клієнта MCP."
 
 #: apps/mobile/app/paywall.tsx
-msgid "Start using AMD"
-msgstr "Почати користуватися AMD"
+msgid "Start using AMD Bot"
+msgstr "Почати користуватися AMD Bot"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14278,8 +14278,8 @@ msgstr "Підтримка за $25 на місяць"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Support AMD"
-msgstr "Підтримати AMD"
+msgid "Support AMD Bot"
+msgstr "Підтримати AMD Bot"
 
 #: apps/mobile/app/(settings)/model-settings.tsx
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
@@ -14438,12 +14438,12 @@ msgid "Test connection"
 msgstr "Перевірити з'єднання"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Thanks for being an early user. Running AMD in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
-msgstr "Дякуємо, що ви з нами з самого початку. Хмарний AMD має реальну вартість, тому тепер він платний. Він і далі безплатний, якщо ви <0>розмістите його на власному сервері</0>."
+msgid "Thanks for being an early user. Running AMD Bot in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
+msgstr "Дякуємо, що ви з нами з самого початку. Хмарний AMD Bot має реальну вартість, тому тепер він платний. Він і далі безплатний, якщо ви <0>розмістите його на власному сервері</0>."
 
 #: apps/mobile/app/paywall.tsx
-msgid "Thanks for being an early user. Running AMD in the cloud has real costs, so it's now paid. It's still free if you self-host."
-msgstr "Дякуємо, що ви з нами з самого початку. Хмарний AMD має реальну вартість, тому тепер він платний. Він і далі безплатний, якщо ви розмістите його на власному сервері."
+msgid "Thanks for being an early user. Running AMD Bot in the cloud has real costs, so it's now paid. It's still free if you self-host."
+msgstr "Дякуємо, що ви з нами з самого початку. Хмарний AMD Bot має реальну вартість, тому тепер він платний. Він і далі безплатний, якщо ви розмістите його на власному сервері."
 
 #: apps/mobile/components/bots/bot-email.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
@@ -14451,16 +14451,16 @@ msgid "That address isn't available"
 msgstr "Ця адреса недоступна"
 
 #: apps/mobile/app/pair.tsx
-msgid "That doesn’t look like an AMD pairing link."
-msgstr "Це не схоже на посилання для спарювання AMD."
+msgid "That doesn’t look like an AMD Bot pairing link."
+msgstr "Це не схоже на посилання для спарювання AMD Bot."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That doesn’t look like a URL"
 msgstr "Це не схоже на URL"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "That isn't a bot export from AMD."
-msgstr "Це не експорт бота з AMD."
+msgid "That isn't a bot export from AMD Bot."
+msgstr "Це не експорт бота з AMD Bot."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 msgid "That isn't a Grok Bot export. Choose the .zip or paste the Bot's whole reply."
@@ -14471,8 +14471,8 @@ msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "Це не експорт Grok Bot. Вставте всю відповідь бота."
 
 #: apps/mobile/lib/api/endpoint.ts
-msgid "That URL did not look like an AMD server"
-msgstr "Цей URL не схожий на сервер AMD"
+msgid "That URL did not look like an AMD Bot server"
+msgstr "Цей URL не схожий на сервер AMD Bot"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -14652,8 +14652,8 @@ msgstr "Токен входу прострочено або відкликано
 
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
-msgid "The transcript will be removed from AMD."
-msgstr "Транскрипт буде вилучено з AMD."
+msgid "The transcript will be removed from AMD Bot."
+msgstr "Транскрипт буде вилучено з AMD Bot."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14846,8 +14846,8 @@ msgstr "Ця адреса вже має обліковий запис. Увій�
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "This export is newer than AMD can read. Update AMD and try again."
-msgstr "Цей експорт новіший, ніж AMD може прочитати. Оновіть AMD і спробуйте ще раз."
+msgid "This export is newer than AMD Bot can read. Update AMD Bot and try again."
+msgstr "Цей експорт новіший, ніж AMD Bot може прочитати. Оновіть AMD Bot і спробуйте ще раз."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
@@ -15044,8 +15044,8 @@ msgid "This server did not request browser authorization."
 msgstr "Цей сервер не просив авторизації в браузері."
 
 #: apps/web/src/pages/routines/routine-editor/mcp-event-fields.tsx
-msgid "This server has no events AMD can watch"
-msgstr "Цей сервер не має подій, які AMD може відстежувати"
+msgid "This server has no events AMD Bot can watch"
+msgstr "Цей сервер не має подій, які AMD Bot може відстежувати"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "This server is already connected. Disconnect it first to authorize again."
@@ -15076,8 +15076,8 @@ msgstr "Цей простір має власне сховище. Його бо�
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
-msgid "This subscription sign-in is not available in AMD yet. Use a deployment credential or choose another provider."
-msgstr "Цей вхід за підпискою поки недоступний у AMD. Використайте облікові дані розгортання або виберіть іншого постачальника."
+msgid "This subscription sign-in is not available in AMD Bot yet. Use a deployment credential or choose another provider."
+msgstr "Цей вхід за підпискою поки недоступний у AMD Bot. Використайте облікові дані розгортання або виберіть іншого постачальника."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
@@ -15634,8 +15634,8 @@ msgid "Update progress"
 msgstr "Перебіг оновлення"
 
 #: apps/web/src/lib/integrations/meeting-calendar-connect.ts
-msgid "Update AMD to connect your calendar from the desktop app."
-msgstr "Оновіть AMD, щоб під'єднати календар із застосунку для комп'ютера."
+msgid "Update AMD Bot to connect your calendar from the desktop app."
+msgstr "Оновіть AMD Bot, щоб під'єднати календар із застосунку для комп'ютера."
 
 #: apps/mobile/lib/api/client-update.ts
 #: apps/web/src/lib/platform/client-update.ts
@@ -15820,8 +15820,8 @@ msgstr "Для паролів використовуйте захищене вв
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "Use AMD credits"
-msgstr "Використати кредити AMD"
+msgid "Use AMD Bot credits"
+msgstr "Використати кредити AMD Bot"
 
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Use space default"
@@ -16128,8 +16128,8 @@ msgstr "З поверненням"
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Welcome to AMD"
-msgstr "Вітаємо в AMD"
+msgid "Welcome to AMD Bot"
+msgstr "Вітаємо в AMD Bot"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
@@ -16141,8 +16141,8 @@ msgstr "Що може використовувати цей простір?"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "What do you most want AMD to help with?"
-msgstr "З чим ви найбільше хочете, щоб AMD допомагав?"
+msgid "What do you most want AMD Bot to help with?"
+msgstr "З чим ви найбільше хочете, щоб AMD Bot допомагав?"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "What do you want me on first?"

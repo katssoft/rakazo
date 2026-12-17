@@ -147,7 +147,7 @@ export function useOnboardingModel({
             ),
         }),
       ),
-      ...(billingEnabled ? [{ value: CREDITS_OPTION, label: t`AI included with AMD` }] : []),
+      ...(billingEnabled ? [{ value: CREDITS_OPTION, label: t`AI included with AMD Bot` }] : []),
     ];
     const rest = popularModelProvidersFirst(
       providers

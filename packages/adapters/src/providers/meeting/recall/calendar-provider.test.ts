@@ -44,7 +44,7 @@ function schedule(emulator: RecallCalendarEmulator, event: MeetingCalendarEvent,
     event.startsAt,
     {
       sessionId: "fixture-session",
-      botName: "Atlas · AMD",
+      botName: "Atlas · AMD Bot",
       meetingUrl: event.meetingUrl,
       platform,
       expiresAt: event.endsAt,

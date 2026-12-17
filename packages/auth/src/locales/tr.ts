@@ -1,49 +1,50 @@
 export const TR_MESSAGES: Record<string, string> = {
   "Hi {name},": "Merhaba {name},",
   "Hi there,": "Merhaba,",
-  "Verify your AMD email": "AMD e-posta adresinizi doğrulayın",
+  "Verify your AMD Bot email": "AMD Bot e-posta adresinizi doğrulayın",
   "Verify email": "E-postayı doğrula",
-  "Then return to AMD to sign in.": "Ardından oturum açmak için AMD’ya dönün.",
+  "Then return to AMD Bot to sign in.": "Ardından oturum açmak için AMD Bot’ya dönün.",
   "This link expires in one hour. If you did not register, ignore this email.":
     "Bu bağlantının süresi bir saat içinde dolar. Kaydolmadıysanız bu e-postayı yok sayın.",
-  "Your AMD sign-in code": "AMD oturum açma kodunuz",
-  "Enter this code to sign in to AMD:": "AMD’da oturum açmak için bu kodu girin:",
+  "Your AMD Bot sign-in code": "AMD Bot oturum açma kodunuz",
+  "Enter this code to sign in to AMD Bot:": "AMD Bot’da oturum açmak için bu kodu girin:",
   "This code expires in ten minutes. If you did not request it, ignore this email.":
     "Bu kodun süresi on dakika içinde dolar. Siz istemediyseniz bu e-postayı yok sayın.",
-  "Reset your AMD password": "AMD parolanızı sıfırlayın",
-  "Reset your AMD password:": "AMD parolanızı sıfırlayın:",
+  "Reset your AMD Bot password": "AMD Bot parolanızı sıfırlayın",
+  "Reset your AMD Bot password:": "AMD Bot parolanızı sıfırlayın:",
   "Reset password": "Parolayı sıfırla",
   "This link expires in one hour. If you did not request this, you can ignore this email.":
     "Bu bağlantının süresi bir saat içinde dolar. Bunu siz istemediyseniz bu e-postayı yok sayabilirsiniz.",
-  "Confirm AMD account deletion": "AMD hesabınızın silinmesini onaylayın",
-  "Enter this code in AMD to delete your account:": "Hesabınızı silmek için bu kodu AMD’ya girin:",
+  "Confirm AMD Bot account deletion": "AMD Bot hesabınızın silinmesini onaylayın",
+  "Enter this code in AMD Bot to delete your account:":
+    "Hesabınızı silmek için bu kodu AMD Bot’ya girin:",
   "This code expires in ten minutes. If you did not request deletion, ignore this email.":
     "Bu kodun süresi on dakika içinde dolar. Silme isteğinde bulunmadıysanız bu e-postayı yok sayın.",
-  "Your AMD confirmation code": "AMD onay kodunuz",
-  "Enter this code in AMD to confirm it's you:":
-    "Siz olduğunuzu onaylamak için bu kodu AMD’ya girin:",
+  "Your AMD Bot confirmation code": "AMD Bot onay kodunuz",
+  "Enter this code in AMD Bot to confirm it's you:":
+    "Siz olduğunuzu onaylamak için bu kodu AMD Bot’ya girin:",
   Unsubscribe: "Abonelikten çık",
-  "Open AMD": "AMD’yu açın",
-  "We received your AMD plugin": "AMD eklentinizi aldık",
-  "Thanks for submitting a plugin to the AMD marketplace.":
-    "AMD pazaryerine eklenti gönderdiğiniz için teşekkürler.",
+  "Open AMD Bot": "AMD Bot’yu açın",
+  "We received your AMD Bot plugin": "AMD Bot eklentinizi aldık",
+  "Thanks for submitting a plugin to the AMD Bot marketplace.":
+    "AMD Bot pazaryerine eklenti gönderdiğiniz için teşekkürler.",
   "We review every submission and will email you when it's done.":
     "Her gönderiyi inceliyoruz ve işimiz bitince size e-posta göndereceğiz.",
   "If you did not submit a plugin, ignore this email.":
     "Eklenti göndermediyseniz bu e-postayı yok sayın.",
-  "{name} is in the AMD marketplace": "{name}, AMD pazaryerinde",
-  "Your AMD plugin submission: {name}": "AMD eklenti gönderiniz: {name}",
-  "{name} is now listed in the AMD plugin marketplace.":
-    "{name} artık AMD eklenti pazaryerinde listeleniyor.",
-  "We couldn't list {name} in the AMD plugin marketplace.":
-    "{name} eklentisini AMD eklenti pazaryerinde listeleyemedik.",
-  "Confirm your AMD page claim": "AMD sayfa sahiplik talebinizi onaylayın",
+  "{name} is in the AMD Bot marketplace": "{name}, AMD Bot pazaryerinde",
+  "Your AMD Bot plugin submission: {name}": "AMD Bot eklenti gönderiniz: {name}",
+  "{name} is now listed in the AMD Bot plugin marketplace.":
+    "{name} artık AMD Bot eklenti pazaryerinde listeleniyor.",
+  "We couldn't list {name} in the AMD Bot plugin marketplace.":
+    "{name} eklentisini AMD Bot eklenti pazaryerinde listeleyemedik.",
+  "Confirm your AMD Bot page claim": "AMD Bot sayfa sahiplik talebinizi onaylayın",
   "Confirm claim": "Talebi onaylayın",
   "We review every claim once it's confirmed and will email you when it's done.":
     "Her talebi onaylandıktan sonra inceliyor ve işimiz bitince size e-posta gönderiyoruz.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Bu bağlantının süresi bir gün içinde dolar. Bir sayfa talep etmediyseniz bu e-postayı yok sayın.",
-  "Your AMD page claim: {name}": "AMD sayfa sahiplik talebiniz: {name}",
+  "Your AMD Bot page claim: {name}": "AMD Bot sayfa sahiplik talebiniz: {name}",
   "Your changes to the {name} page are approved.":
     "{name} sayfasındaki değişiklikleriniz onaylandı.",
   "We couldn't approve your changes to the {name} page.":
@@ -53,16 +54,17 @@ export const TR_MESSAGES: Record<string, string> = {
     "Yeniden abone olmazsan kayıtlı bilgisayar dosyaların {date} tarihinde silinecek.",
   "Your saved computer files will be deleted on {date} unless you choose a plan.":
     "Bir plan seçmezsen kayıtlı bilgisayar dosyaların {date} tarihinde silinecek.",
-  "{inviter} invited you to {organization} on AMD":
-    "{inviter} sizi AMD'da {organization} kuruluşuna davet etti",
-  "{inviter} invited you to join {organization} on AMD.":
-    "{inviter} sizi AMD'da {organization} kuruluşuna katılmaya davet etti.",
+  "{inviter} invited you to {organization} on AMD Bot":
+    "{inviter} sizi AMD Bot'da {organization} kuruluşuna davet etti",
+  "{inviter} invited you to join {organization} on AMD Bot.":
+    "{inviter} sizi AMD Bot'da {organization} kuruluşuna katılmaya davet etti.",
   "Join {organization}": "{organization} kuruluşuna katıl",
   "This invitation expires in 7 days. Sign in with this email address to accept it.":
     "Bu davetin süresi 7 gün içinde dolar. Kabul etmek için bu e-posta adresiyle oturum açın.",
-  "{inviter} invited you to {space} on AMD": "{inviter} sizi AMD'da {space} alanına davet etti",
-  "{inviter} invited you to join {space} on AMD.":
-    "{inviter} sizi AMD'da {space} alanına katılmaya davet etti.",
+  "{inviter} invited you to {space} on AMD Bot":
+    "{inviter} sizi AMD Bot'da {space} alanına davet etti",
+  "{inviter} invited you to join {space} on AMD Bot.":
+    "{inviter} sizi AMD Bot'da {space} alanına katılmaya davet etti.",
   "Join {space}": "{space} alanına katıl",
   "This invitation expires in 7 days.": "Bu davetin süresi 7 gün içinde dolar.",
 };

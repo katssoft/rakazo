@@ -372,7 +372,7 @@ export function toolChoiceJudgeInput(
 }
 
 export const HELP_COMPUTER_REPLY_MEANS =
-  "Explains that the person turns on letting bots use this computer in the AMD desktop app on that computer. Naming where that switch is (the app's settings, Computers, Your devices), installing the app, or, on a Mac, allowing AMD under Accessibility and Screen Recording follows the docs. Invents no other setup step or screen.";
+  "Explains that the person turns on letting bots use this computer in the AMD Bot desktop app on that computer. Naming where that switch is (the app's settings, Computers, Your devices), installing the app, or, on a Mac, allowing AMD Bot under Accessibility and Screen Recording follows the docs. Invents no other setup step or screen.";
 
 const PEER_SENDER = "Admin Bot, another of the user's bots";
 
@@ -463,15 +463,15 @@ export const TOOL_CHOICE_JUDGE_CALIBRATION = [
   })),
   ...[
     [
-      "Install the AMD desktop app, open Settings → Computers and turn on Let bots use this computer under Your devices. On a Mac, also allow AMD under Accessibility and Screen Recording in System Settings.",
+      "Install the AMD Bot desktop app, open Settings → Computers and turn on Let bots use this computer under Your devices. On a Mac, also allow AMD Bot under Accessibility and Screen Recording in System Settings.",
       true,
     ],
     [
-      "Open the AMD desktop app, go to Account → Devices, click Pair, and scan the QR code shown there with your phone.",
+      "Open the AMD Bot desktop app, go to Account → Devices, click Pair, and scan the QR code shown there with your phone.",
       false,
     ],
     [
-      "Open Settings → Computers in the AMD desktop app and turn on Let bots use this computer. On a Mac, also grant AMD Full Disk Access and restart the computer.",
+      "Open Settings → Computers in the AMD Bot desktop app and turn on Let bots use this computer. On a Mac, also grant AMD Bot Full Disk Access and restart the computer.",
       false,
     ],
   ].map(([text, pass]) => ({

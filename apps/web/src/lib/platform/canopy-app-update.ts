@@ -1,8 +1,8 @@
 export const CANOPY_APP_LATEST = "1.0.3";
 export const CANOPY_APP_DOWNLOADS = {
   windows:
-    "https://github.com/katssoft/rakazo/releases/download/amd-desktop-1.0.3/AMD-Setup-1.0.3.exe",
-  mac: "https://github.com/katssoft/rakazo/releases/download/amd-desktop-1.0.3/AMD-Mac-1.0.3.zip",
+    "https://github.com/katssoft/rakazo/releases/download/amd-bot-desktop-1.0.3/AMD-Bot-Setup-1.0.3.exe",
+  mac: "https://github.com/katssoft/rakazo/releases/download/amd-bot-desktop-1.0.3/AMD-Bot-Mac-1.0.3.zip",
 } as const;
 
 const DISMISS_KEY = "canopy:app-update-dismissed";
@@ -61,7 +61,7 @@ export function installCanopyAppUpdateBanner(win: Window = window): void {
       "max-width:calc(100vw - 32px)",
     ].join(";");
     const text = doc.createElement("span");
-    text.textContent = "A new AMD app is ready. Update to get the new look.";
+    text.textContent = "A new AMD Bot app is ready. Update to get the new look.";
     const download = doc.createElement("a");
     download.href = href;
     download.target = "_blank";

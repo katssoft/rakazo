@@ -228,7 +228,7 @@ export class CalendarAuthorization {
             ) {
               throw new ClientError(
                 "SERVICE_UNAVAILABLE",
-                "Calendar sign-in could not be confirmed. Check the connection in AMD.",
+                "Calendar sign-in could not be confirmed. Check the connection in AMD Bot.",
                 undefined,
                 { cause: error },
               );

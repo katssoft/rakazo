@@ -316,7 +316,7 @@ export default function Paywall() {
         </View>
         <View style={styles.footer}>
           <NativeActionButton
-            label={started === "byok" ? t`Connect your AI` : t`Start using AMD`}
+            label={started === "byok" ? t`Connect your AI` : t`Start using AMD Bot`}
             onPress={() => {
               router.back();
               if (started === "byok") router.push("/models");
@@ -435,13 +435,13 @@ export default function Paywall() {
           {status.freePeriodEnded ? (
             <>
               <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-                {t`Thanks for being an early user. Running AMD in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
+                {t`Thanks for being an early user. Running AMD Bot in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
               </Text>
               <LegalLink label={t`Self-hosting guide`} url={SELF_HOST_URL} />
             </>
           ) : !dismissible && monthlyPrice ? (
             <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-              {t`A subscription is required to use AMD.`}
+              {t`A subscription is required to use AMD Bot.`}
             </Text>
           ) : null}
         </View>

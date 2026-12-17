@@ -136,7 +136,7 @@ test("imports an OpenClaw folder and another assistant's document as new bots", 
   const panel = await openImport(page);
   // One step at a time: only where the agent comes from, with no Back on the first step.
   await expect(panel.getByRole("button")).toHaveCount(6);
-  for (const name of ["OpenClaw", "Hermes", "Grok Bot", "AMD", "Another assistant"]) {
+  for (const name of ["OpenClaw", "Hermes", "Grok Bot", "AMD Bot", "Another assistant"]) {
     await expect(origin(panel, name)).toBeVisible();
   }
   await captureScreenshot(page, testInfo, "agent-import-choose");
@@ -203,7 +203,7 @@ test("imports an OpenClaw folder and another assistant's document as new bots", 
   await expect(mcp.getByRole("checkbox", { name: "docs" })).toBeChecked();
   await expect(mcp.getByText("Credentials: Authorization", { exact: true })).toBeVisible();
   await expect(mcp.getByRole("checkbox", { name: "files" })).toBeDisabled();
-  await expect(mcp.getByText("Not supported in AMD", { exact: true })).toBeVisible();
+  await expect(mcp.getByText("Not supported in AMD Bot", { exact: true })).toBeVisible();
   await captureScreenshot(page, testInfo, "agent-import-compatibility");
   // Choices made before the opt-in survive it, in both directions.
   const nameBox = homePreview.getByRole("textbox", { name: "Name" });
@@ -296,8 +296,8 @@ test("imports an OpenClaw folder and another assistant's document as new bots", 
   }
   await preview.getByRole("button", { name: "Not imported", exact: true }).click();
   await expect(preview.getByTestId("agent-import-skipped").getByRole("listitem")).toHaveText([
-    /IDENTITY\.md: Emoji\s*Not used by AMD/,
-    /TOOLS\.md\s*Not used by AMD/,
+    /IDENTITY\.md: Emoji\s*Not used by AMD Bot/,
+    /TOOLS\.md\s*Not used by AMD Bot/,
   ]);
   // IDENTITY.md names and describes the bot; it is not part of its instructions.
   await expect(preview.getByRole("textbox", { name: "Name" })).toHaveValue("Pebble");
@@ -656,7 +656,7 @@ test("restores explicit groups and opt-in workspace files from a Grok Bot export
   expect(ops?.members.map((member) => member.name)).toEqual(["Ada", "Ben"]);
 });
 
-test("imports bots from their AMD exports", async ({ page, browser }, testInfo) => {
+test("imports bots from their AMD Bot exports", async ({ page, browser }, testInfo) => {
   const stamp = Date.now();
   // Bots set up and exported in another account, as a bot's Export saves them.
   const elsewhere = await browser.newContext();
@@ -781,12 +781,12 @@ test("imports bots from their AMD exports", async ({ page, browser }, testInfo) 
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
   const panel = await openImport(page);
-  await origin(panel, "AMD").click();
+  await origin(panel, "AMD Bot").click();
   const rakazo = panel.getByTestId("agent-import-rakazo");
   const chooser = rakazo.getByTestId("agent-import-rakazo-file");
   await chooser.setInputFiles(write("notes.json", { title: "Garden notes", items: [] }));
   await expect(panel.getByTestId("agent-import-error")).toHaveText(
-    "That isn't a bot export from AMD.",
+    "That isn't a bot export from AMD Bot.",
   );
   await captureScreenshot(page, testInfo, "agent-import-rakazo-not-export");
   await chooser.setInputFiles(write("juniper-export.json", juniper));
@@ -834,7 +834,7 @@ test("imports bots from their AMD exports", async ({ page, browser }, testInfo) 
     bot: { ...otter.bot, name: "Heron", instructions: "x".repeat(BOT_INSTRUCTIONS_MAX_LENGTH + 1) },
   };
   const again = await openImport(page);
-  await origin(again, "AMD").click();
+  await origin(again, "AMD Bot").click();
   const batch = again.getByTestId("agent-import-rakazo");
   const files = batch.getByTestId("agent-import-rakazo-file");
   await files.setInputFiles(
@@ -874,7 +874,7 @@ test("imports bots from their AMD exports", async ({ page, browser }, testInfo) 
 
   // The .zip of both garden bots lists each of them, ticked.
   const fromZip = await openImport(page);
-  await origin(fromZip, "AMD").click();
+  await origin(fromZip, "AMD Bot").click();
   const zipBatch = fromZip.getByTestId("agent-import-rakazo");
   await zipBatch.getByTestId("agent-import-rakazo-file").setInputFiles(zipped);
   for (const name of ["Juniper", "Otter"]) {

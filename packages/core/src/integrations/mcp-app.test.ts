@@ -11,7 +11,7 @@ import {
 } from "./mcp-app.js";
 
 describe("MCP app domains", () => {
-  it("keeps public https origins and drops what could reach the person's network or AMD", () => {
+  it("keeps public https origins and drops what could reach the person's network or AMD Bot", () => {
     expect(
       mcpAppDomains(
         [

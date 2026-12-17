@@ -32,7 +32,7 @@ export function homeDeletionEmail(
               date,
             })}
       </Text>
-      <Button href={appUrl}>{say("Open AMD")}</Button>
+      <Button href={appUrl}>{say("Open AMD Bot")}</Button>
     </>,
   );
 }

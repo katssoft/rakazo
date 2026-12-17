@@ -2040,7 +2040,7 @@ describe("composio tool mapping", () => {
     ).toEqual(["first"]);
   });
 
-  it("only fetches live Composio slugs when an AMD row is still pending or errored", () => {
+  it("only fetches live Composio slugs when an AMD Bot row is still pending or errored", () => {
     expect(needsLivePluginSync([{ status: "connected" }, { status: "revoked" }])).toBe(false);
     expect(needsLivePluginSync([{ status: "pending" }])).toBe(true);
     expect(needsLivePluginSync([{ status: "error" }])).toBe(true);
@@ -2055,7 +2055,7 @@ describe("composio tool mapping", () => {
     ).toEqual([{ provider: "github", displayName: "GitHub" }]);
   });
 
-  it("plans DB sync when Composio is connected but AMD is still pending", () => {
+  it("plans DB sync when Composio is connected but AMD Bot is still pending", () => {
     expect(
       planLiveConnectionSync(
         [

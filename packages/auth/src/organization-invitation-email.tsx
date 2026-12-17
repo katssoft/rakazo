@@ -16,9 +16,9 @@ export function organizationInvitationEmail(
   return message(
     to,
     locale,
-    say("{inviter} invited you to {organization} on AMD", values),
+    say("{inviter} invited you to {organization} on AMD Bot", values),
     <>
-      <Text>{say("{inviter} invited you to join {organization} on AMD.", values)}</Text>
+      <Text>{say("{inviter} invited you to join {organization} on AMD Bot.", values)}</Text>
       <Button href={invitation.url}>{say("Join {organization}", values)}</Button>
       <FinePrint>
         {say("This invitation expires in 7 days. Sign in with this email address to accept it.")}
@@ -41,9 +41,9 @@ export function spaceInvitationEmail(
   return message(
     to,
     locale,
-    say("{inviter} invited you to {space} on AMD", values),
+    say("{inviter} invited you to {space} on AMD Bot", values),
     <>
-      <Text>{say("{inviter} invited you to join {space} on AMD.", values)}</Text>
+      <Text>{say("{inviter} invited you to join {space} on AMD Bot.", values)}</Text>
       <Button href={invitation.url}>{say("Join {space}", values)}</Button>
       <FinePrint>{say("This invitation expires in 7 days.")}</FinePrint>
     </>,

@@ -276,10 +276,10 @@ export function verificationEmail(
   return message(
     email,
     locale,
-    say("Verify your AMD email"),
+    say("Verify your AMD Bot email"),
     <>
       <Button href={url}>{say("Verify email")}</Button>
-      <Text>{say("Then return to AMD to sign in.")}</Text>
+      <Text>{say("Then return to AMD Bot to sign in.")}</Text>
       <FinePrint>
         {say("This link expires in one hour. If you did not register, ignore this email.")}
       </FinePrint>
@@ -296,9 +296,9 @@ export function signInCodeEmail(
   return message(
     email,
     locale,
-    say("Your AMD sign-in code"),
+    say("Your AMD Bot sign-in code"),
     <>
-      <Text>{say("Enter this code to sign in to AMD:")}</Text>
+      <Text>{say("Enter this code to sign in to AMD Bot:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say("This code expires in ten minutes. If you did not request it, ignore this email.")}
@@ -316,10 +316,10 @@ export function passwordResetEmail(
   return message(
     user.email,
     locale,
-    say("Reset your AMD password"),
+    say("Reset your AMD Bot password"),
     <>
       <Text>{greeting(say, user.name)}</Text>
-      <Text>{say("Reset your AMD password:")}</Text>
+      <Text>{say("Reset your AMD Bot password:")}</Text>
       <Button href={resetUrl}>{say("Reset password")}</Button>
       <FinePrint>
         {say(
@@ -339,9 +339,9 @@ export function accountDeletionEmail(
   return message(
     email,
     locale,
-    say("Confirm AMD account deletion"),
+    say("Confirm AMD Bot account deletion"),
     <>
-      <Text>{say("Enter this code in AMD to delete your account:")}</Text>
+      <Text>{say("Enter this code in AMD Bot to delete your account:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say(
@@ -361,9 +361,9 @@ export function identityCodeEmail(
   return message(
     email,
     locale,
-    say("Your AMD confirmation code"),
+    say("Your AMD Bot confirmation code"),
     <>
-      <Text>{say("Enter this code in AMD to confirm it's you:")}</Text>
+      <Text>{say("Enter this code in AMD Bot to confirm it's you:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say("This code expires in ten minutes. If you did not request it, ignore this email.")}

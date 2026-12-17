@@ -390,12 +390,12 @@ describe("loadEnv", () => {
       loadEnv({
         ...base,
         SMTP_URL: " smtps://user:secret@smtp.example.test:465 ",
-        EMAIL_FROM: " AMD <no-reply@example.test> ",
+        EMAIL_FROM: " AMD Bot <no-reply@example.test> ",
         EMAIL_EMULATOR: "true",
       }),
     ).toMatchObject({
       smtpUrl: "smtps://user:secret@smtp.example.test:465",
-      emailFrom: "AMD <no-reply@example.test>",
+      emailFrom: "AMD Bot <no-reply@example.test>",
       emailEmulator: true,
     });
     expect(

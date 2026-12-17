@@ -553,7 +553,7 @@ export function ModelCreditsSettings({
             })
           }
         >
-          <Trans>Use AMD credits</Trans>
+          <Trans>Use AMD Bot credits</Trans>
         </Button>
       ) : null}
       {status.canManage && status.funding !== "byok" && (!recurring || status.cancelAtPeriodEnd) ? (

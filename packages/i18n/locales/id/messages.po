@@ -1118,8 +1118,8 @@ msgid "A selected workspace file cannot be imported. Untick it and try again."
 msgstr "Salah satu file ruang kerja yang dipilih tidak bisa diimpor. Hapus centangnya lalu coba lagi."
 
 #: apps/mobile/app/paywall.tsx
-msgid "A subscription is required to use AMD."
-msgstr "Langganan diperlukan untuk menggunakan AMD."
+msgid "A subscription is required to use AMD Bot."
+msgstr "Langganan diperlukan untuk menggunakan AMD Bot."
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -1764,8 +1764,8 @@ msgid "Allow phones to connect"
 msgstr "Izinkan ponsel terhubung"
 
 #: apps/web/src/lib/calls/dictation.ts
-msgid "Allow AMD to use Speech Recognition and the microphone in System Settings."
-msgstr "Izinkan AMD menggunakan Pengenalan Suara dan mikrofon di Pengaturan Sistem."
+msgid "Allow AMD Bot to use Speech Recognition and the microphone in System Settings."
+msgstr "Izinkan AMD Bot menggunakan Pengenalan Suara dan mikrofon di Pengaturan Sistem."
 
 #: apps/mobile/lib/calls/call-session.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -3333,12 +3333,12 @@ msgstr "Pilih folder"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
-msgid "Choose how to use AMD"
-msgstr "Pilih cara menggunakan AMD"
+msgid "Choose how to use AMD Bot"
+msgstr "Pilih cara menggunakan AMD Bot"
 
 #: apps/mobile/lib/api/client-update.ts
-msgid "Choose where you installed AMD."
-msgstr "Pilih lokasi tempat Anda menginstal AMD."
+msgid "Choose where you installed AMD Bot."
+msgstr "Pilih lokasi tempat Anda menginstal AMD Bot."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -3900,8 +3900,8 @@ msgstr "Hubungkan AI Anda"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
-msgid "Connect your own API key in Models or choose AMD credits in Billing."
-msgstr "Hubungkan kunci API Anda sendiri di Model atau pilih kredit AMD di Penagihan."
+msgid "Connect your own API key in Models or choose AMD Bot credits in Billing."
+msgstr "Hubungkan kunci API Anda sendiri di Model atau pilih kredit AMD Bot di Penagihan."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -6979,8 +6979,8 @@ msgid "Ends {day}"
 msgstr "Berakhir {day}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying AMD?"
-msgstr "Menikmati AMD?"
+msgid "Enjoying AMD Bot?"
+msgstr "Menikmati AMD Bot?"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
@@ -7941,8 +7941,8 @@ msgstr "Cara upgrade"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "How will you use AMD?"
-msgstr "Bagaimana Anda akan menggunakan AMD?"
+msgid "How will you use AMD Bot?"
+msgstr "Bagaimana Anda akan menggunakan AMD Bot?"
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 msgid "http://127.0.0.1:8000/v1"
@@ -8093,8 +8093,8 @@ msgid "In the meeting"
 msgstr "Dalam rapat"
 
 #: apps/mobile/app/pair.tsx
-msgid "In the AMD desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
-msgstr "Di aplikasi desktop AMD, buka Pengaturan → Komputer → Akses ponsel untuk memindai kode QR atau tempel tautan pemasangan di bawah."
+msgid "In the AMD Bot desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
+msgstr "Di aplikasi desktop AMD Bot, buka Pengaturan → Komputer → Akses ponsel untuk memindai kode QR atau tempel tautan pemasangan di bawah."
 
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -8110,8 +8110,8 @@ msgid "In use"
 msgstr "Sedang digunakan"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
-msgid "In your browser, sign in and paste this code when asked. Then return to AMD."
-msgstr "Di browser Anda, masuk lalu tempel kode ini saat diminta. Kemudian kembali ke AMD."
+msgid "In your browser, sign in and paste this code when asked. Then return to AMD Bot."
+msgstr "Di browser Anda, masuk lalu tempel kode ini saat diminta. Kemudian kembali ke AMD Bot."
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Inactive"
@@ -10250,8 +10250,8 @@ msgid "Not in {organizationName}. They'll only see this Space."
 msgstr "Tidak ada di {organizationName}. Mereka hanya akan melihat Ruang ini."
 
 #: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not in AMD's catalog"
-msgstr "Tidak ada di katalog AMD"
+msgid "Not in AMD Bot's catalog"
+msgstr "Tidak ada di katalog AMD Bot"
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -10279,13 +10279,13 @@ msgid "Not on an HTTPS site"
 msgstr "Bukan di situs HTTPS"
 
 #: apps/web/src/pages/plugins/source-form.tsx
-msgid "Not reviewed by AMD. Only add it if you trust this address."
-msgstr "Tidak ditinjau oleh AMD. Hanya tambahkan jika Anda memercayai alamat ini."
+msgid "Not reviewed by AMD Bot. Only add it if you trust this address."
+msgstr "Tidak ditinjau oleh AMD Bot. Hanya tambahkan jika Anda memercayai alamat ini."
 
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
-msgid "Not reviewed by AMD. Review the source before adding."
-msgstr "Tidak ditinjau oleh AMD. Tinjau sumbernya sebelum menambahkan."
+msgid "Not reviewed by AMD Bot. Review the source before adding."
+msgstr "Tidak ditinjau oleh AMD Bot. Tinjau sumbernya sebelum menambahkan."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -10311,12 +10311,12 @@ msgstr "Tidak terkirim. Ketuk untuk coba lagi"
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not supported in AMD"
-msgstr "Tidak didukung di AMD"
+msgid "Not supported in AMD Bot"
+msgstr "Tidak didukung di AMD Bot"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
-msgid "Not used by AMD"
-msgstr "Tidak digunakan oleh AMD"
+msgid "Not used by AMD Bot"
+msgstr "Tidak digunakan oleh AMD Bot"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -10489,8 +10489,8 @@ msgid "Only enter a code {host} sent you."
 msgstr "Hanya masukkan kode yang dikirimkan {host} kepada Anda."
 
 #: apps/mobile/app/pair.tsx
-msgid "Only for AMD running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Hanya untuk AMD yang berjalan secara lokal di komputer Anda. Jika Anda menggunakan server, masukkan alamatnya di layar sebelumnya."
+msgid "Only for AMD Bot running locally on your computer. If you use a server, enter its address on the previous screen instead."
+msgstr "Hanya untuk AMD Bot yang berjalan secara lokal di komputer Anda. Jika Anda menggunakan server, masukkan alamatnya di layar sebelumnya."
 
 #: apps/mobile/components/routines/routine-email-trigger.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -10648,8 +10648,8 @@ msgstr "Buka foto {0} dari {1}"
 #: apps/web/src/pages/auth/JoinOrganization.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
-msgid "Open AMD"
-msgstr "Buka AMD"
+msgid "Open AMD Bot"
+msgstr "Buka AMD Bot"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Open settings"
@@ -11575,27 +11575,27 @@ msgstr "Kutipan"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "AMD"
-msgstr "AMD"
+msgid "AMD Bot"
+msgstr "AMD Bot"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
-msgid "AMD credits"
-msgstr "Kredit AMD"
+msgid "AMD Bot credits"
+msgstr "Kredit AMD Bot"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "AMD is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "AMD gratis untuk di-host sendiri. Jika Anda ingin mendukungnya, pelanggan dapat mengirim email ke support@rakazo.com untuk bantuan."
+msgid "AMD Bot is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
+msgstr "AMD Bot gratis untuk di-host sendiri. Jika Anda ingin mendukungnya, pelanggan dapat mengirim email ke support@rakazo.com untuk bantuan."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for AMD."
-msgstr "rakazo-shared dan ID yang diawali bot- dicadangkan untuk AMD."
+msgid "rakazo-shared and IDs starting with bot- are reserved for AMD Bot."
+msgstr "rakazo-shared dan ID yang diawali bot- dicadangkan untuk AMD Bot."
 
 #: apps/mobile/app/(settings)/account.tsx
-msgid "Rate AMD"
-msgstr "Beri nilai AMD"
+msgid "Rate AMD Bot"
+msgstr "Beri nilai AMD Bot"
 
 #. placeholder {0}: number.format(rating)
 #: apps/mobile/components/thread/products-block.tsx
@@ -11673,8 +11673,8 @@ msgid "Recall from banks"
 msgstr "Ingat dari bank"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "Recall from this peer; save to AMD’s own peers."
-msgstr "Ingat dari rekan ini; simpan ke rekan AMD sendiri."
+msgid "Recall from this peer; save to AMD Bot’s own peers."
+msgstr "Ingat dari rekan ini; simpan ke rekan AMD Bot sendiri."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -12496,8 +12496,8 @@ msgstr "Kembali ke kotak masuk"
 
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
-msgid "Return to AMD"
-msgstr "Kembali ke AMD"
+msgid "Return to AMD Bot"
+msgstr "Kembali ke AMD Bot"
 
 #. placeholder {0}: bot.name
 #. placeholder {0}: row.name
@@ -13318,8 +13318,8 @@ msgid "Set on its server."
 msgstr "Diatur di servernya."
 
 #: apps/web/src/pages/auth/Auth.tsx
-msgid "Set up AMD"
-msgstr "Siapkan AMD"
+msgid "Set up AMD Bot"
+msgstr "Siapkan AMD Bot"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -13651,8 +13651,8 @@ msgstr "Masuk ke {0} lagi"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
-msgid "Sign in to AMD"
-msgstr "Masuk ke AMD"
+msgid "Sign in to AMD Bot"
+msgstr "Masuk ke AMD Bot"
 
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Sign in to the desktop app on a computer to let your bots use it."
@@ -13691,8 +13691,8 @@ msgid "Sign up"
 msgstr "Daftar"
 
 #: apps/mobile/app/sign-in.tsx
-msgid "Sign up for AMD"
-msgstr "Daftar ke AMD"
+msgid "Sign up for AMD Bot"
+msgstr "Daftar ke AMD Bot"
 
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Sign-in button label"
@@ -14086,8 +14086,8 @@ msgid "Start the connection from your MCP client."
 msgstr "Mulai koneksi dari klien MCP Anda."
 
 #: apps/mobile/app/paywall.tsx
-msgid "Start using AMD"
-msgstr "Mulai gunakan AMD"
+msgid "Start using AMD Bot"
+msgstr "Mulai gunakan AMD Bot"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14277,8 +14277,8 @@ msgstr "Dukung seharga $25 / bulan"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Support AMD"
-msgstr "Dukung AMD"
+msgid "Support AMD Bot"
+msgstr "Dukung AMD Bot"
 
 #: apps/mobile/app/(settings)/model-settings.tsx
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
@@ -14437,12 +14437,12 @@ msgid "Test connection"
 msgstr "Uji koneksi"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Thanks for being an early user. Running AMD in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
-msgstr "Terima kasih telah menjadi pengguna awal. Menjalankan AMD di cloud membutuhkan biaya nyata, sehingga kini berbayar. Layanan ini tetap gratis jika Anda <0>self-host</0>."
+msgid "Thanks for being an early user. Running AMD Bot in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
+msgstr "Terima kasih telah menjadi pengguna awal. Menjalankan AMD Bot di cloud membutuhkan biaya nyata, sehingga kini berbayar. Layanan ini tetap gratis jika Anda <0>self-host</0>."
 
 #: apps/mobile/app/paywall.tsx
-msgid "Thanks for being an early user. Running AMD in the cloud has real costs, so it's now paid. It's still free if you self-host."
-msgstr "Terima kasih telah menjadi pengguna awal. Menjalankan AMD di cloud membutuhkan biaya nyata, sehingga kini berbayar. Layanan ini tetap gratis jika Anda self-host."
+msgid "Thanks for being an early user. Running AMD Bot in the cloud has real costs, so it's now paid. It's still free if you self-host."
+msgstr "Terima kasih telah menjadi pengguna awal. Menjalankan AMD Bot di cloud membutuhkan biaya nyata, sehingga kini berbayar. Layanan ini tetap gratis jika Anda self-host."
 
 #: apps/mobile/components/bots/bot-email.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
@@ -14450,16 +14450,16 @@ msgid "That address isn't available"
 msgstr "Alamat tersebut tidak tersedia"
 
 #: apps/mobile/app/pair.tsx
-msgid "That doesn’t look like an AMD pairing link."
-msgstr "Sepertinya ini bukan tautan pemasangan AMD."
+msgid "That doesn’t look like an AMD Bot pairing link."
+msgstr "Sepertinya ini bukan tautan pemasangan AMD Bot."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That doesn’t look like a URL"
 msgstr "Itu tidak terlihat seperti URL"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "That isn't a bot export from AMD."
-msgstr "Itu bukan ekspor bot dari AMD."
+msgid "That isn't a bot export from AMD Bot."
+msgstr "Itu bukan ekspor bot dari AMD Bot."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 msgid "That isn't a Grok Bot export. Choose the .zip or paste the Bot's whole reply."
@@ -14470,8 +14470,8 @@ msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "Itu bukan ekspor Bot Grok. Tempel seluruh balasan Bot."
 
 #: apps/mobile/lib/api/endpoint.ts
-msgid "That URL did not look like an AMD server"
-msgstr "URL tersebut tidak terlihat seperti server AMD"
+msgid "That URL did not look like an AMD Bot server"
+msgstr "URL tersebut tidak terlihat seperti server AMD Bot"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -14651,8 +14651,8 @@ msgstr "Token masuk kedaluwarsa atau dicabut. Hubungkan kembali penyedia model t
 
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
-msgid "The transcript will be removed from AMD."
-msgstr "Transkrip akan dihapus dari AMD."
+msgid "The transcript will be removed from AMD Bot."
+msgstr "Transkrip akan dihapus dari AMD Bot."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14845,8 +14845,8 @@ msgstr "Email ini sudah memiliki akun. Masuk dengan cara yang sama seperti sebel
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "This export is newer than AMD can read. Update AMD and try again."
-msgstr "Ekspor ini lebih baru daripada yang dapat dibaca AMD. Perbarui AMD dan coba lagi."
+msgid "This export is newer than AMD Bot can read. Update AMD Bot and try again."
+msgstr "Ekspor ini lebih baru daripada yang dapat dibaca AMD Bot. Perbarui AMD Bot dan coba lagi."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
@@ -15043,8 +15043,8 @@ msgid "This server did not request browser authorization."
 msgstr "Server ini tidak meminta otorisasi browser."
 
 #: apps/web/src/pages/routines/routine-editor/mcp-event-fields.tsx
-msgid "This server has no events AMD can watch"
-msgstr "Server ini tidak memiliki acara yang dapat dipantau AMD"
+msgid "This server has no events AMD Bot can watch"
+msgstr "Server ini tidak memiliki acara yang dapat dipantau AMD Bot"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "This server is already connected. Disconnect it first to authorize again."
@@ -15075,8 +15075,8 @@ msgstr "Ruang ini menyimpan brankasnya sendiri. Botnya menyimpan dan menggunakan
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
-msgid "This subscription sign-in is not available in AMD yet. Use a deployment credential or choose another provider."
-msgstr "Masuk dengan langganan ini belum tersedia di AMD. Gunakan kredensial penerapan atau pilih penyedia lain."
+msgid "This subscription sign-in is not available in AMD Bot yet. Use a deployment credential or choose another provider."
+msgstr "Masuk dengan langganan ini belum tersedia di AMD Bot. Gunakan kredensial penerapan atau pilih penyedia lain."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
@@ -15633,8 +15633,8 @@ msgid "Update progress"
 msgstr "Progres pembaruan"
 
 #: apps/web/src/lib/integrations/meeting-calendar-connect.ts
-msgid "Update AMD to connect your calendar from the desktop app."
-msgstr "Perbarui AMD untuk menghubungkan kalender Anda dari aplikasi desktop."
+msgid "Update AMD Bot to connect your calendar from the desktop app."
+msgstr "Perbarui AMD Bot untuk menghubungkan kalender Anda dari aplikasi desktop."
 
 #: apps/mobile/lib/api/client-update.ts
 #: apps/web/src/lib/platform/client-update.ts
@@ -15819,8 +15819,8 @@ msgstr "Gunakan input terproteksi untuk kata sandi."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "Use AMD credits"
-msgstr "Gunakan kredit AMD"
+msgid "Use AMD Bot credits"
+msgstr "Gunakan kredit AMD Bot"
 
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Use space default"
@@ -16127,8 +16127,8 @@ msgstr "Selamat datang kembali"
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Welcome to AMD"
-msgstr "Selamat datang di AMD"
+msgid "Welcome to AMD Bot"
+msgstr "Selamat datang di AMD Bot"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
@@ -16140,8 +16140,8 @@ msgstr "Apa yang dapat digunakan ruang ini?"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "What do you most want AMD to help with?"
-msgstr "Dalam hal apa Anda paling ingin dibantu oleh AMD?"
+msgid "What do you most want AMD Bot to help with?"
+msgstr "Dalam hal apa Anda paling ingin dibantu oleh AMD Bot?"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "What do you want me on first?"

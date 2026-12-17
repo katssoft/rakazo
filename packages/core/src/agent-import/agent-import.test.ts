@@ -1219,7 +1219,7 @@ describe("reading a chosen folder", () => {
   });
 });
 
-describe("an AMD bot's export", () => {
+describe("an AMD Bot's export", () => {
   const exported = {
     version: 1,
     exportedAt: "2026-11-20T09:00:00.000Z",
@@ -1278,7 +1278,7 @@ describe("an AMD bot's export", () => {
     );
   });
 
-  it("refuses versioned JSON without an AMD export manifest", () => {
+  it("refuses versioned JSON without an AMD Bot export manifest", () => {
     expect(() => readRakazoBotExport('{"version":2}')).toThrow("not_export");
   });
 

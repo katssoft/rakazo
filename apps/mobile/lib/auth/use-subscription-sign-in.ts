@@ -87,7 +87,7 @@ export function useSubscriptionSignIn({
     clearFeedback();
     let error = t`Could not copy the code. Try again.`;
     try {
-      // Finish copying while AMD is still in the foreground, before switching apps.
+      // Finish copying while AMD Bot is still in the foreground, before switching apps.
       if (login.mode === "device-code") {
         const copied = await Clipboard.setStringAsync(login.userCode);
         if (oauthLoginIdRef.current !== loginId) return;

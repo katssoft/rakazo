@@ -66,7 +66,7 @@ export function RedeemPage() {
         }}
       >
         <Button type="submit" size="xl" className={submitClass}>
-          <Trans>Open AMD</Trans>
+          <Trans>Open AMD Bot</Trans>
         </Button>
       </AuthFrame>
     );

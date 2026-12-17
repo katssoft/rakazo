@@ -59,14 +59,14 @@ export const honchoMemory: MemoryProviderDefinition = {
         label: "User peer",
         kind: "text",
         required: false,
-        description: "Recall from this peer; save to AMD’s own peers.",
+        description: "Recall from this peer; save to AMD Bot’s own peers.",
         maxLength: 512,
         checks: [
           RESOURCE_ID,
           {
-            // AMD writes to these peers, so they cannot be read as the user's own peer.
+            // AMD Bot writes to these peers, so they cannot be read as the user's own peer.
             pattern: UNRESERVED_HONCHO_PEER_PATTERN,
-            message: "rakazo-shared and IDs starting with bot- are reserved for AMD.",
+            message: "rakazo-shared and IDs starting with bot- are reserved for AMD Bot.",
           },
         ],
         advanced: true,

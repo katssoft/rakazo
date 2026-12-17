@@ -6,13 +6,13 @@ export const meetingPage = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMD</title>
+<title>AMD Bot</title>
 <link rel="stylesheet" href="${MEETING_MEDIA_PATH}/tile.css">
 <script src="${MEETING_MEDIA_PATH}/bridge.js" defer></script>
 </head>
 <body>
 <main>
-  <img src="${MEETING_MEDIA_PATH}/mark.webp" alt="AMD" width="96" height="96">
+  <img src="${MEETING_MEDIA_PATH}/mark.webp" alt="AMD Bot" width="96" height="96">
   <h1></h1>
 </main>
 </body>
@@ -184,7 +184,7 @@ async function start() {
   const response = await fetch(base + "/session", { headers, credentials: "omit" });
   if (!response.ok || closed) return;
   const session = await response.json();
-  document.querySelector("h1").textContent = session.botName + " · AMD";
+  document.querySelector("h1").textContent = session.botName + " · AMD Bot";
   if (!session.voice) return;
 
   step = "microphone";

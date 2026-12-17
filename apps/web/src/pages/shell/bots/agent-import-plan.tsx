@@ -130,10 +130,10 @@ export function AgentImportPlanReview({
   };
   const skipReason = (reason: AgentImportSkipReason) =>
     ({
-      runtime: t`Not used by AMD`,
+      runtime: t`Not used by AMD Bot`,
       invalid_skill: t`Not a valid skill`,
       builtin: t`Built-in`,
-      unsupported: t`Not supported in AMD`,
+      unsupported: t`Not supported in AMD Bot`,
       connected: t`Already connected`,
       invalid_file: t`Could not read these files`,
       default: defaultNote,

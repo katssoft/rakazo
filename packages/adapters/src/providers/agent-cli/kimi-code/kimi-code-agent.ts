@@ -21,7 +21,7 @@ function kimiCodeAgentFile(instructions: string, toolServer: string): string {
   return [
     "---",
     "name: agent",
-    "description: AMD bot",
+    "description: AMD Bot",
     "override: true",
     `tools: ["${kimiToolName(toolServer, "*")}"]`,
     "---",
@@ -32,7 +32,7 @@ function kimiCodeAgentFile(instructions: string, toolServer: string): string {
 
 /**
  * The turn's config: the profile's model settings, plus a rule that lets the tool server's tools
- * run without Kimi Code asking first. AMD approves its own tools, and any other request stops
+ * run without Kimi Code asking first. AMD Bot approves its own tools, and any other request stops
  * the turn.
  */
 async function kimiCodeConfig(profileConfig: string, toolServer: string): Promise<string> {
@@ -68,7 +68,7 @@ export function kimiToolName(server: string, tool: string): string {
  * Kimi Code takes its system prompt and tool list only from its home folder, so each turn gets a
  * home of its own: the profile's model settings, a link to the profile's sign-in so refreshed
  * tokens are kept, and the turn's agent file. The operator signs in once, or adds a provider to
- * the profile's config.toml, as the user that runs the AMD worker.
+ * the profile's config.toml, as the user that runs the AMD Bot worker.
  */
 export const kimiCodeAgent: AcpAgentDescriptor = {
   id: KIMI_CODE_CLI_PROVIDER_ID,
@@ -76,8 +76,8 @@ export const kimiCodeAgent: AcpAgentDescriptor = {
   command: "kimi",
   acceptsImages: true,
   notInstalled:
-    "Kimi Code is not installed on this server. Install it for the user that runs the AMD worker.",
-  signIn: `Run \`KIMI_CODE_HOME="$HOME/${PROFILE_DIRECTORY}" kimi login\` as the user that runs the AMD worker.`,
+    "Kimi Code is not installed on this server. Install it for the user that runs the AMD Bot worker.",
+  signIn: `Run \`KIMI_CODE_HOME="$HOME/${PROFILE_DIRECTORY}" kimi login\` as the user that runs the AMD Bot worker.`,
   async launch({ files, instructions, toolServer, env }) {
     const profile = await privateProfile(PROFILE_DIRECTORY, "Kimi Code");
     const home = join(files, "kimi-home");

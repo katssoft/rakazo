@@ -114,7 +114,7 @@ test("Included AI is chosen like a provider, with nothing else to fill in", asyn
     timeout: 20_000,
   });
   const creditsOption = page.getByRole("button", {
-    name: "AI included with AMD",
+    name: "AI included with AMD Bot",
     exact: true,
   });
   await expect(creditsOption).toBeVisible();

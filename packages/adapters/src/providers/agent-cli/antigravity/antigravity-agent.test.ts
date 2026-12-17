@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 describe("antigravityAgent", () => {
-  it("turns off every built-in tool and adds AMD's instructions to each session", () => {
+  it("turns off every built-in tool and adds AMD Bot's instructions to each session", () => {
     expect(
       antigravityAgent.sessionMeta?.({ instructions: "You are Pip.", toolServer: "rakazo" }),
     ).toEqual({
@@ -37,7 +37,7 @@ describe("antigravityAgent", () => {
     });
   });
 
-  it("recognizes a call to AMD's tools with or without the CLI's mcp_ prefix", () => {
+  it("recognizes a call to AMD Bot's tools with or without the CLI's mcp_ prefix", () => {
     const reported = (title: string) =>
       antigravityAgent.reportedToolName?.({ sessionUpdate: "tool_call", title });
     const askUser = antigravityAgent.toolCallName("rakazo", "ask_user");

@@ -386,7 +386,7 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
     url: "https://api.githubcopilot.com/mcp/readonly",
     featured: true,
     credentialHelpUrl:
-      "https://github.com/settings/personal-access-tokens/new?name=AMD&description=Read+repositories%2C+issues%2C+and+pull+requests&expires_in=90&contents=read&issues=read&pull_requests=read",
+      "https://github.com/settings/personal-access-tokens/new?name=AMD+Bot&description=Read+repositories%2C+issues%2C+and+pull+requests&expires_in=90&contents=read&issues=read&pull_requests=read",
   },
   {
     id: "linear",

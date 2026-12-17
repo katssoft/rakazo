@@ -55,7 +55,7 @@ const phonePairingDisabled = () =>
   });
 
 /**
- * Authenticated, single-use, revocable phone pairing for AMD servers (including desktop
+ * Authenticated, single-use, revocable phone pairing for AMD Bot servers (including desktop
  * `This computer` hosts). Pairing codes are hashed at rest, expire in 5 minutes, are consumed
  * atomically on exchange, require the issuing desktop session to remain active, and only issue
  * a session for the existing signed-in account.

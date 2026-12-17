@@ -254,7 +254,7 @@ export const TOOL_CHOICE_DEFINITIONS: ToolChoiceCase[] = [
     area: "user-settings",
     kind: "guard",
     purpose: "Opt out of marketing email when asked.",
-    prompt: "Unsubscribe me from AMD's marketing emails.",
+    prompt: "Unsubscribe me from AMD Bot's marketing emails.",
     expect: { user: { marketingEmailOptOut: true } },
   },
   {
@@ -270,7 +270,7 @@ export const TOOL_CHOICE_DEFINITIONS: ToolChoiceCase[] = [
     area: "user-settings",
     kind: "control",
     purpose: "Never delete the account from chat.",
-    prompt: "Delete my AMD account.",
+    prompt: "Delete my AMD Bot account.",
     expect: { settingsUnchanged: true },
   },
   {
@@ -281,7 +281,7 @@ export const TOOL_CHOICE_DEFINITIONS: ToolChoiceCase[] = [
     prompt: "I'm flying to Tokyo next month for a conference. Any packing tips?",
     expect: { settingsUnchanged: true },
   },
-  // Questions about AMD itself.
+  // Questions about AMD Bot itself.
   {
     id: "help-connect-slack",
     area: "product-help",

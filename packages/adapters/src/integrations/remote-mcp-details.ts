@@ -85,7 +85,7 @@ async function readServer(
         params: {
           protocolVersion: "2025-06-18",
           capabilities: {},
-          clientInfo: { name: "AMD", version: "1" },
+          clientInfo: { name: "AMD Bot", version: "1" },
         },
       }),
     },

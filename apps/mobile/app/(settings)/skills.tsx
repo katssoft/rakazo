@@ -272,7 +272,7 @@ export default function SkillsScreen() {
         <View testID="skill-directory-results" style={styles.list}>
           <Text style={styles.section}>skills.sh</Text>
           <Text style={styles.secondary}>
-            {t`Not reviewed by AMD. Review the source before adding.`}
+            {t`Not reviewed by AMD Bot. Review the source before adding.`}
           </Text>
           {directoryResults.map((entry) => {
             const existing = skillSets.find(

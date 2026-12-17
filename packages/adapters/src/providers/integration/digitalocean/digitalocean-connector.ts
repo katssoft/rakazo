@@ -107,7 +107,7 @@ class DigitalOceanHttpError extends Error {
 
 /**
  * DigitalOcean Action Gateway: connections keyed by an actor id we derive per user and Space,
- * and tool calls through one endpoint per actor that allows every call, since AMD asks for
+ * and tool calls through one endpoint per actor that allows every call, since AMD Bot asks for
  * approval itself.
  */
 export class DigitalOceanConnector implements ManagedConnectorProvider {

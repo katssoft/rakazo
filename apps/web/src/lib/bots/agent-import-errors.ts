@@ -58,15 +58,15 @@ export function grokBotErrorText(code: GrokBotExportErrorCode): string {
     case "too_large":
       return t`This export is too large to import.`;
     case "newer_version":
-      return t`This export is newer than AMD can read. Update AMD and try again.`;
+      return t`This export is newer than AMD Bot can read. Update AMD Bot and try again.`;
   }
 }
 
 export function rakazoExportErrorText(code: GrokBotExportErrorCode): string {
-  return code === "not_export" ? t`That isn't a bot export from AMD.` : grokBotErrorText(code);
+  return code === "not_export" ? t`That isn't a bot export from AMD Bot.` : grokBotErrorText(code);
 }
 
-/** A refused AMD bot import, in words that fit its one block of instructions. */
+/** A refused AMD Bot import, in words that fit its one block of instructions. */
 export function rakazoImportErrorText(error: unknown): string | undefined {
   return agentImportErrorReason(error) === "instructions_too_long"
     ? t`Its instructions are longer than a bot can have.`

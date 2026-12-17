@@ -1,4 +1,4 @@
-// Embedded from the public AMD brand mark so the camera tile needs only the API host.
+// Embedded from the public AMD Bot brand mark so the camera tile needs only the API host.
 export const meetingBrand = Uint8Array.from(
   Buffer.from(
     "UklGRpgKAABXRUJQVlA4IIwKAACQLwCdASpgAGAAPkkcjEQioaEWPSV0KASEtQBgixWsv0m/Xfjl7V1m/u/4n50dEtiL1JeEB1NvMB+xv7Ve9F6Jf8j6gH9Z" +

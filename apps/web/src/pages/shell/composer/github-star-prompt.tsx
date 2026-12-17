@@ -57,7 +57,7 @@ function GitHubStarPrompt() {
     >
       <p className="flex items-center gap-2 text-body font-medium">
         <Star aria-hidden className="size-4 fill-current text-warning" strokeWidth={1.75} />
-        <Trans>Enjoying AMD?</Trans>
+        <Trans>Enjoying AMD Bot?</Trans>
       </p>
       <FormActions className="mt-3">
         <Button variant="ghost" onClick={close}>

@@ -167,7 +167,7 @@ async function requestConnection(
         }
       }
       // Fresh approval cycle: the old invite row would swallow the new request.
-      // Reply-only channels keep the approval prompt inside AMD.
+      // Reply-only channels keep the approval prompt inside AMD Bot.
       if (sendInviteDm) {
         await delivery.recordIn(
           tx,

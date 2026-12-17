@@ -100,7 +100,7 @@ export async function createDirectory(
     };
   };
   return betterAuth({
-    appName: "AMD",
+    appName: "AMD Bot",
     logger: options.logger,
     secret: options.secret,
     baseURL: options.baseURL,

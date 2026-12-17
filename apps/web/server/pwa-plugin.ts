@@ -17,8 +17,8 @@ export function webManifest() {
   }));
   return {
     id: "/",
-    name: "AMD",
-    short_name: "AMD",
+    name: "AMD Bot",
+    short_name: "AMD Bot",
     description: "Your team of always-on agents.",
     start_url: "/",
     scope: "/",

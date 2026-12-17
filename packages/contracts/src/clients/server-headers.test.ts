@@ -13,7 +13,7 @@ describe("server request headers", () => {
     expect(serverHeadersFromRows([])).toEqual({});
   });
 
-  it("refuses headers AMD or the transport own, without echoing values", () => {
+  it("refuses headers AMD Bot or the transport own, without echoing values", () => {
     for (const name of ["Authorization", "Cookie", "Origin", "X-Rakazo-Space-Id", "Host"]) {
       expect(() => serverHeadersFromRows([{ name, value: "secret" }])).toThrow(
         /^Invalid custom headers$/,

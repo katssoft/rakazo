@@ -252,7 +252,7 @@ export function SourceFormView({
             />
             {unreviewed ? (
               <FieldDescription>
-                <Trans>Not reviewed by AMD. Only add it if you trust this address.</Trans>
+                <Trans>Not reviewed by AMD Bot. Only add it if you trust this address.</Trans>
               </FieldDescription>
             ) : null}
           </Field>

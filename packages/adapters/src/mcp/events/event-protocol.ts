@@ -136,7 +136,7 @@ export class EventProtocol {
           ...params,
           _meta: {
             "io.modelcontextprotocol/protocolVersion": PROTOCOL,
-            "io.modelcontextprotocol/clientInfo": { name: "AMD", version: "1.0.0" },
+            "io.modelcontextprotocol/clientInfo": { name: "AMD Bot", version: "1.0.0" },
             "io.modelcontextprotocol/clientCapabilities": { extensions: { [EXTENSION]: {} } },
           },
         },

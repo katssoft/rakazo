@@ -80,7 +80,7 @@ describe("marketplace RPC", () => {
     const { client } = setup([approved]);
     const result = await client(actor).marketplace.catalog({ query: "notes" });
     expect(result.entries.map((row) => [row.registry, row.description])).toEqual([
-      ["AMD", "Reviewed notes."],
+      ["AMD Bot", "Reviewed notes."],
       ["Cursor", ""],
     ]);
   });

@@ -1679,7 +1679,7 @@ describe("userTurnInstructions", () => {
       archiveBot,
       "Connected plugins: none",
       "Agent skills",
-      expect.stringContaining("read the AMD skill"),
+      expect.stringContaining("read the AMD Bot skill"),
       "Taught skills",
       ...stableTail,
       "Group context",

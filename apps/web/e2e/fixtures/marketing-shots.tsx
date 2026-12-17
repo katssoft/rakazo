@@ -286,7 +286,8 @@ const subscriptionCatalog: ModelCatalogEntry[] = [
     providerName: "OpenAI Codex",
     id: "gpt-6.1-sol",
     label: "GPT-6.1 Sol",
-    billing: "Sign in with ChatGPT Plus or Pro. Uses your OpenAI subscription. AMD does not pay.",
+    billing:
+      "Sign in with ChatGPT Plus or Pro. Uses your OpenAI subscription. AMD Bot does not pay.",
     auth: "oauth",
     oauthLabel: "Sign in with ChatGPT",
     authHint: "ChatGPT Plus/Pro",
@@ -300,7 +301,7 @@ const subscriptionCatalog: ModelCatalogEntry[] = [
     providerName: "xAI",
     id: "grok-4.6",
     label: "grok-4.6",
-    billing: "Sign in with SuperGrok or X Premium, or paste an xAI API key. AMD does not pay.",
+    billing: "Sign in with SuperGrok or X Premium, or paste an xAI API key. AMD Bot does not pay.",
     auth: "both",
     oauthLabel: "Sign in with SuperGrok or X Premium",
     authHint: "SuperGrok / key",

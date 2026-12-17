@@ -751,7 +751,7 @@ code-b
         toolCalls: [
           {
             name: "destination.write",
-            args: { collection: "notes", title: "AMD result", body: prompt },
+            args: { collection: "notes", title: "AMD Bot result", body: prompt },
           },
         ],
         complete: true,
