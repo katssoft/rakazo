@@ -926,7 +926,7 @@ export function AuthFrame({
               className="hidden h-12 w-auto dark:block"
             />
             <p className="mt-2 text-sm text-muted-foreground">
-              <Trans>Powered by Midas AI Labs</Trans>
+              <Trans>Powered by Midas AI</Trans>
             </p>
             <h1
               aria-live="polite"

@@ -596,7 +596,7 @@ function ShellSidebarFooter({
       />
       {!mini ? (
         <p className="-mt-2 px-2.5 pb-2 text-center text-xs text-muted-foreground">
-          <Trans>Powered by Midas AI Labs</Trans>
+          <Trans>AMD Bot · Powered by Midas AI</Trans>
         </p>
       ) : null}
       {droppedAccount && userId ? (
